@@ -1,0 +1,244 @@
+{
+  "name": "UAS Response Latency Index",
+  "version": "1.0",
+  "released": "2026-12-12",
+  "citation": "Hernandez, C.R. (2026) UAS Response Latency Index, dataset version 1.0 (2026-12-12). Available at: https://omniomega-ui.github.io/uas-response-latency-index/",
+  "paper": "https://cesarhernandezomega.com/research/response-latency/",
+  "bands": {
+    "defense": {
+      "A": "response initiated within 60 s of detection",
+      "B": "1 to 10 min",
+      "C": "more than 10 min",
+      "F": "no meaningful response before the threat took effect"
+    },
+    "civilian": {
+      "A": "within 2 min of the call or detection",
+      "B": "2 to 15 min",
+      "C": "15 min to 1 h",
+      "D": "more than 1 h",
+      "F": "no meaningful response before the threat took effect or ended"
+    }
+  },
+  "incidents": [
+    {
+      "id": "UAS-001",
+      "date": "2024-01-28",
+      "timeline": [
+        {
+          "when": "Night of Jan 27–28, 2024",
+          "stage": "Detection",
+          "text": "Radar shows unknown tracks south of the outpost.",
+          "url": null
+        },
+        {
+          "when": "Minutes before impact",
+          "stage": "Decision",
+          "text": "The crew judges the tracks too far away, too slow, or possibly birds or trash while recovering a U.S. surveillance drone.",
+          "url": null
+        },
+        {
+          "when": "No T1",
+          "stage": "Response",
+          "text": "No take-cover order is issued; no warning, protective or mitigation action occurs.",
+          "url": null
+        },
+        {
+          "when": "Impact",
+          "stage": "Outcome",
+          "text": "Three U.S. soldiers killed and more than 40 wounded.",
+          "url": "https://stripes.com/theaters/middle_east/2025-04-06/army-report-failures-tower-22-attack-17388003.html"
+        }
+      ],
+      "domain": "defense",
+      "location": "Tower 22, Jordan",
+      "lat": 33.32,
+      "lon": 38.69,
+      "incident_type": "one_way_attack_drone",
+      "detection_latency_s": null,
+      "decision_latency_s": null,
+      "execution_latency_s": null,
+      "total_latency_s": null,
+      "band": "F",
+      "within_window": "no",
+      "outcome": "threat_succeeded",
+      "triad_lens": "skeptic",
+      "latency_basis": "No warning, protective or mitigation action before impact.",
+      "detection_description": "Radar showed unknown tracks south of the outpost; the night crew judged them too far away, too slow, or possibly birds or trash while recovering a U.S. surveillance drone.",
+      "response_description": "No take-cover order was issued. Three soldiers were killed and more than 40 wounded. Latency lived in the decision stage: the threat was on a screen but never assessed.",
+      "source": "Stars and Stripes (2025), Army investigation report"
+    },
+    {
+      "id": "UAS-002",
+      "date": "2018-10-01",
+      "date_label": "2018–present (program avg.)",
+      "timeline": [
+        {
+          "when": "T0",
+          "stage": "Detection",
+          "text": "A 911 call comes in; a drone teleoperator listens to the live call.",
+          "url": null
+        },
+        {
+          "when": "Before dispatch completes",
+          "stage": "Decision",
+          "text": "The teleoperator launches without waiting for dispatch.",
+          "url": null
+        },
+        {
+          "when": "~110 s average",
+          "stage": "Response",
+          "text": "The drone arrives on scene and streams video to responding officers (about 93 s when first on scene).",
+          "url": "https://chulavistaca.gov/home/showpublisheddocument/28297/638568956323730000"
+        }
+      ],
+      "domain": "civilian",
+      "location": "Chula Vista, California (DFR program)",
+      "lat": 32.6401,
+      "lon": -117.0842,
+      "incident_type": "drone_as_first_responder",
+      "detection_latency_s": null,
+      "decision_latency_s": null,
+      "execution_latency_s": null,
+      "total_latency_s": 110,
+      "band": "A",
+      "within_window": "yes",
+      "outcome": "no_harm",
+      "triad_lens": "accelerationist",
+      "latency_basis": "Average drone arrival after the 911 call, about 110 seconds (about 93 seconds when first on scene).",
+      "detection_description": "Teleoperators listen to live 911 calls and launch before dispatch is complete.",
+      "response_description": "Warning and protective information delivered in under two minutes. Gains came from workflow redesign rather than better perception.",
+      "source": "Chula Vista Police Department (2024)"
+    },
+    {
+      "id": "UAS-003",
+      "date": "2018-12-19",
+      "timeline": [
+        {
+          "when": "Dec 19, 2018, just after 9 p.m.",
+          "stage": "Detection",
+          "text": "First drone sighting near the runway.",
+          "url": null
+        },
+        {
+          "when": "Within minutes",
+          "stage": "Protective action",
+          "text": "The runway is closed (Band A for protective action).",
+          "url": "https://www.euronews.com/2018/12/20/britain-s-gatwick-airport-shut-down-after-drones-spotted-over-n950266"
+        },
+        {
+          "when": "Dec 19–21",
+          "stage": "Execution gap",
+          "text": "Repeated sightings keep the runway closed for about 33 hours; more than 100,000 travellers affected.",
+          "url": null
+        },
+        {
+          "when": "Dec 21",
+          "stage": "Resolution",
+          "text": "Flights resume; no operator is ever identified (Band D for resolution).",
+          "url": "https://flightsafety.org/gatwick-reopens-after-drone-siege/"
+        }
+      ],
+      "domain": "civilian",
+      "location": "Gatwick Airport, UK",
+      "lat": 51.1537,
+      "lon": -0.1821,
+      "incident_type": "airspace_incursion",
+      "detection_latency_s": null,
+      "decision_latency_s": null,
+      "execution_latency_s": null,
+      "total_latency_s": 118800,
+      "band": "D",
+      "band_note": "Protective action Band A; resolution Band D",
+      "within_window": "no",
+      "outcome": "threat_escaped",
+      "triad_lens": "safetyist",
+      "latency_basis": "Resolution latency: the runway closed within minutes, but repeated sightings kept it closed for about 33 hours.",
+      "detection_description": "First sighting shortly after 9 p.m. on December 19; the runway closed immediately.",
+      "response_description": "More than 100,000 travellers affected; no operator was ever identified. Latency lived in execution and authority: there was no ready means to locate or mitigate the drone.",
+      "source": "Flight Safety Foundation (2018); NBC News (2018)"
+    },
+    {
+      "id": "UAS-004",
+      "date": "2024-11-20",
+      "timeline": [
+        {
+          "when": "Mid-November 2024",
+          "stage": "Detection",
+          "text": "Residents begin reporting drone sightings across New Jersey.",
+          "url": null
+        },
+        {
+          "when": "Nov 20",
+          "stage": "Decision",
+          "text": "The FBI opens an investigation and receives more than 5,000 tips.",
+          "url": null
+        },
+        {
+          "when": "Dec 17",
+          "stage": "Attribution",
+          "text": "Federal agencies assess most sightings as lawful drones or manned aircraft and ask Congress to extend and expand counter-drone authority.",
+          "url": "https://www.faa.gov/newsroom/dhs-fbi-faa-dod-joint-statement-ongoing-response-reported-drone-sightings"
+        }
+      ],
+      "domain": "civilian",
+      "location": "New Jersey, United States",
+      "lat": 40.0583,
+      "lon": -74.4057,
+      "incident_type": "unexplained_sightings",
+      "detection_latency_s": null,
+      "decision_latency_s": null,
+      "execution_latency_s": null,
+      "total_latency_s": 2419200,
+      "band": "D",
+      "within_window": "no",
+      "outcome": "unknown",
+      "triad_lens": "skeptic",
+      "latency_basis": "Attribution latency: about four weeks from the FBI investigation (November 20) to the federal assessment (December 17).",
+      "detection_description": "Sightings from mid-November; the FBI received more than 5,000 tips.",
+      "response_description": "Federal agencies assessed most sightings as lawful drones or manned aircraft and urged Congress to extend and expand counter-drone authorities. Latency lived in authority: local agencies could not lawfully mitigate.",
+      "source": "FBI, DHS, FAA and DoD joint statement (December 2024)"
+    },
+    {
+      "id": "UAS-005",
+      "date": "2025-09-22",
+      "timeline": [
+        {
+          "when": "Sep 22, 2025, about 8:30 p.m.",
+          "stage": "Detection",
+          "text": "Several large drones are observed near the airport.",
+          "url": null
+        },
+        {
+          "when": "Within minutes",
+          "stage": "Protective action",
+          "text": "The airport closes and flights are diverted (Band A for protective action).",
+          "url": null
+        },
+        {
+          "when": "About 12:20 a.m.",
+          "stage": "Resolution",
+          "text": "Activity ends on its own terms with no mitigation (Band D for resolution).",
+          "url": "https://www.rnz.co.nz/news/world/573883/drones-disrupt-flights-at-copenhagen-oslo-airports"
+        }
+      ],
+      "domain": "civilian",
+      "location": "Copenhagen Airport, Denmark",
+      "lat": 55.618,
+      "lon": 12.656,
+      "incident_type": "airspace_incursion",
+      "detection_latency_s": null,
+      "decision_latency_s": null,
+      "execution_latency_s": null,
+      "total_latency_s": 13800,
+      "band": "D",
+      "band_note": "Protective action Band A; resolution Band D",
+      "within_window": "no",
+      "outcome": "threat_escaped",
+      "triad_lens": "safetyist",
+      "latency_basis": "Resolution latency: about four hours (from about 8:30 p.m. to about 12:20 a.m.) with no mitigation.",
+      "detection_description": "Several large drones observed from about 8:30 p.m.; the airport closed and flights were diverted.",
+      "response_description": "Activity ended around 12:20 a.m. on its own terms. Denmark's prime minister called it the most serious attack on Danish critical infrastructure to date.",
+      "source": "Reuters (2025)"
+    }
+  ]
+}

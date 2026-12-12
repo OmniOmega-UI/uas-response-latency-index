@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UAS Response Latency Index + Agentic Crisis Planner</title>
+<title>UAS Response Latency Index · Cesar R. Hernandez</title>
+<meta name="description" content="How long does it take to respond once a drone is detected? A research index that grades real counter-drone incidents A to F by response latency." />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
@@ -14,35 +15,42 @@
 <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
 <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=Encode+Sans+Semi+Expanded:wght@500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
-  html, body, #root, * {
-    font-family: 'Courier New', Courier, monospace !important;
-  }
-  body {
-    background: #0a0a0a;
-    color: #ffffff;
-    margin: 0;
-    padding: 0;
-  }
-  table, th, td, button, input, textarea, select {
-    font-family: 'Courier New', Courier, monospace !important;
-  }
-  .leaflet-container {
-    background: #1a1a1a;
-    font-family: 'Courier New', Courier, monospace !important;
-  }
-  .mono {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-  }
-  /* Scrollbar */
+  :root{--bg:#161718;--char:#1f2022;--line:#34353a;--red:#ff0037;--muted:#9a9ba0;
+    --sans:'Encode Sans',system-ui,sans-serif;--wide:'Encode Sans Semi Expanded','Encode Sans',sans-serif;--serif:'Libre Caslon Text',Georgia,serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+  html, body, #root { font-family: var(--sans); }
+  body { background: var(--bg); color: #f2f2f3; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  table, th, td, button, input, textarea, select { font-family: var(--sans); }
+  h1, h2, .serif { font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: 0; }
+  .kicker { font-family: var(--wide); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+  .leaflet-container { background: #1f2022; font-family: var(--sans); }
+  .leaflet-top, .leaflet-bottom { z-index: 500; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  /* brand red over Tailwind reds */
+  .bg-red-600 { background-color: #e0002f !important; }
+  .hover\:bg-red-500:hover { background-color: #c8002a !important; }
+  .border-red-700 { border-color: #b8002a !important; }
+  .border-red-500 { border-color: var(--red) !important; }
+  .text-red-500 { color: #ff3355 !important; }
+  .text-red-400 { color: #ff4d6a !important; }
+  .text-red-300 { color: #ff7a90 !important; }
+  .text-gray-500 { color: #8a8b90 !important; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid #ff4d6a; outline-offset: 2px; }
+  input[type=range] { accent-color: var(--red); width: 100%; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #0a0a0a; }
-  ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #555; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #34353a; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #55565b; }
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
-  input::placeholder, textarea::placeholder { color: #666; }
+  input::placeholder, textarea::placeholder { color: #77787d; }
+  .skip { position:absolute; left:16px; top:-60px; z-index:2000; background:#fff; color:#161718; padding:10px 14px; font:600 12px var(--wide); letter-spacing:.08em; text-transform:uppercase }
+  .skip:focus { top: 12px; }
+  @media (max-width: 640px){ table { font-size: 12px; } }
 </style>
 </head>
 <body>
@@ -65,6 +73,7 @@ const DEFAULT_BACKEND_URL = "";
 
 // Read ?backend=https://... from the URL on first load. Lets you share a link
 // like https://your.site/?backend=https://your-worker.workers.dev
+const IS_ADMIN = (() => { try { return new URL(window.location.href).searchParams.has("admin"); } catch { return false; } })();
 function readBackendFromUrl() {
   try {
     const u = new URL(window.location.href);
@@ -110,20 +119,20 @@ const formatTimestamp = (d) => {
 /* Seed data: U.S. Drone Programs                                     */
 /* ------------------------------------------------------------------ */
 const SEED_PROGRAMS = [
-  { city: "Chula Vista",   state: "CA", lat: 32.6401, lon: -117.0842, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "sUAS News" },
-  { city: "El Segundo",    state: "CA", lat: 33.9192, lon: -118.4165, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "DroneLife" },
-  { city: "Reno",          state: "NV", lat: 39.5296, lon: -119.8138, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "Google News" },
-  { city: "Brookhaven",    state: "GA", lat: 33.8651, lon:  -84.3366, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "sUAS News" },
-  { city: "Norfolk",       state: "VA", lat: 36.8508, lon:  -76.2859, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "Unmanned Airspace" },
-  { city: "Fort Wayne",    state: "IN", lat: 41.0793, lon:  -85.1394, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "DroneLife" },
-  { city: "Las Vegas",     state: "NV", lat: 36.1699, lon: -115.1398, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "Google News" },
-  { city: "Beverly Hills", state: "CA", lat: 34.0736, lon: -118.4004, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "sUAS News" },
-  { city: "Arlington",     state: "TX", lat: 32.7357, lon:  -97.1081, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "DroneLife" },
+  { city: "Chula Vista",   state: "CA", lat: 32.6401, lon: -117.0842, agency: "Police Department", program_type: "DFR",          avg_response_min: 1.8, source_name: "sUAS News", source_url: "https://chulavistaca.gov/home/showpublisheddocument/28297/638568956323730000" },
+  { city: "El Segundo",    state: "CA", lat: 33.9192, lon: -118.4165, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "DroneLife" },
+  { city: "Reno",          state: "NV", lat: 39.5296, lon: -119.8138, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "Google News" },
+  { city: "Brookhaven",    state: "GA", lat: 33.8651, lon:  -84.3366, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "sUAS News" },
+  { city: "Norfolk",       state: "VA", lat: 36.8508, lon:  -76.2859, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "Unmanned Airspace" },
+  { city: "Fort Wayne",    state: "IN", lat: 41.0793, lon:  -85.1394, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "DroneLife" },
+  { city: "Las Vegas",     state: "NV", lat: 36.1699, lon: -115.1398, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "Google News" },
+  { city: "Beverly Hills", state: "CA", lat: 34.0736, lon: -118.4004, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "sUAS News" },
+  { city: "Arlington",     state: "TX", lat: 32.7357, lon:  -97.1081, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "DroneLife" },
   { city: "Memphis",       state: "TN", lat: 35.1495, lon:  -90.0490, agency: "Police Department", program_type: "Municipal UAS", avg_response_min: null, source_name: "Google News" },
   { city: "Louisville",    state: "KY", lat: 38.2527, lon:  -85.7585, agency: "Fire Department",   program_type: "Municipal UAS", avg_response_min: null, source_name: "Unmanned Airspace" },
   { city: "Orlando",       state: "FL", lat: 28.5383, lon:  -81.3792, agency: "Fire Department",   program_type: "Municipal UAS", avg_response_min: null, source_name: "sUAS News" },
   { city: "Phoenix",       state: "AZ", lat: 33.4484, lon: -112.0740, agency: "Fire Department",   program_type: "Municipal UAS", avg_response_min: null, source_name: "DroneLife" },
-  { city: "San Diego",     state: "CA", lat: 32.7157, lon: -117.1611, agency: "Police Department", program_type: "DFR",          avg_response_min: 2.5, source_name: "Google News" },
+  { city: "San Diego",     state: "CA", lat: 32.7157, lon: -117.1611, agency: "Police Department", program_type: "DFR",          avg_response_min: null, source_name: "Google News" },
   { city: "Dallas",        state: "TX", lat: 32.7767, lon:  -96.7970, agency: "Fire Department",   program_type: "Municipal UAS", avg_response_min: null, source_name: "sUAS News" },
 ];
 
@@ -144,13 +153,18 @@ const buildSeedWithTimestamps = () => {
   const now = Date.now();
   return SEED_PROGRAMS.map((p, i) => ({
     ...p,
-    extracted_at: new Date(now - i * 47 * 60 * 1000).toISOString(),
+    extracted_at: null,
+    seed: true,
   }));
 };
 
 /* ------------------------------------------------------------------ */
 /* Seed data: Incidents                                               */
 /* ------------------------------------------------------------------ */
+/* Dataset version: bump on every change to SEED_INCIDENTS and log it in CHANGELOG.md */
+const DATASET = { version: "1.0", released: "2026-12-12", url: "https://omniomega-ui.github.io/uas-response-latency-index/", paper: "https://cesarhernandezomega.com/research/response-latency/" };
+const CITATION = `Hernandez, C.R. (2026) UAS Response Latency Index, dataset version ${DATASET.version} (${DATASET.released}). Available at: ${DATASET.url}`;
+
 /* Latency windows and A-F bands (paper, Table 2) */
 const WINDOW_S = { defense: 60, civilian: 120 };
 const windowOf = (domain) => WINDOW_S[domain] || 60;
@@ -165,32 +179,33 @@ const isNum = (v) => typeof v === "number" && Number.isFinite(v);
    total_latency_s is the latency the paper bands: time to a meaningful response for Chula Vista,
    and resolution latency for the airport and New Jersey cases. Tower 22 had no response (Band F).
    Stage-level detection/decision/execution splits are not in the public record and are left blank. */
+window.__UAS_SEED = null;
 const SEED_INCIDENTS = [
-  { id: "UAS-001", date: "2024-01-28", domain: "defense",  location: "Tower 22, Jordan", lat: 33.32, lon: 38.69, incident_type: "one_way_attack_drone",
+  { id: "UAS-001", date: "2024-01-28", timeline: [{"when": "Night of Jan 27–28, 2024", "stage": "Detection", "text": "Radar shows unknown tracks south of the outpost.", "url": null}, {"when": "Minutes before impact", "stage": "Decision", "text": "The crew judges the tracks too far away, too slow, or possibly birds or trash while recovering a U.S. surveillance drone.", "url": null}, {"when": "No T1", "stage": "Response", "text": "No take-cover order is issued; no warning, protective or mitigation action occurs.", "url": null}, {"when": "Impact", "stage": "Outcome", "text": "Three U.S. soldiers killed and more than 40 wounded.", "url": "https://stripes.com/theaters/middle_east/2025-04-06/army-report-failures-tower-22-attack-17388003.html"}], domain: "defense",  location: "Tower 22, Jordan", lat: 33.32, lon: 38.69, incident_type: "one_way_attack_drone",
     detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: null, band: "F", within_window: "no", outcome: "threat_succeeded", triad_lens: "skeptic",
     latency_basis: "No warning, protective or mitigation action before impact.",
     detection_description: "Radar showed unknown tracks south of the outpost; the night crew judged them too far away, too slow, or possibly birds or trash while recovering a U.S. surveillance drone.",
     response_description: "No take-cover order was issued. Three soldiers were killed and more than 40 wounded. Latency lived in the decision stage: the threat was on a screen but never assessed.",
     source: "Stars and Stripes (2025), Army investigation report" },
-  { id: "UAS-002", date: "2018-10-01", date_label: "2018–present (program avg.)", domain: "civilian", location: "Chula Vista, California (DFR program)", lat: 32.6401, lon: -117.0842, incident_type: "drone_as_first_responder",
+  { id: "UAS-002", date: "2018-10-01", date_label: "2018–present (program avg.)", timeline: [{"when": "T0", "stage": "Detection", "text": "A 911 call comes in; a drone teleoperator listens to the live call.", "url": null}, {"when": "Before dispatch completes", "stage": "Decision", "text": "The teleoperator launches without waiting for dispatch.", "url": null}, {"when": "~110 s average", "stage": "Response", "text": "The drone arrives on scene and streams video to responding officers (about 93 s when first on scene).", "url": "https://chulavistaca.gov/home/showpublisheddocument/28297/638568956323730000"}], domain: "civilian", location: "Chula Vista, California (DFR program)", lat: 32.6401, lon: -117.0842, incident_type: "drone_as_first_responder",
     detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 110, band: "A", within_window: "yes", outcome: "no_harm", triad_lens: "accelerationist",
     latency_basis: "Average drone arrival after the 911 call, about 110 seconds (about 93 seconds when first on scene).",
     detection_description: "Teleoperators listen to live 911 calls and launch before dispatch is complete.",
     response_description: "Warning and protective information delivered in under two minutes. Gains came from workflow redesign rather than better perception.",
     source: "Chula Vista Police Department (2024)" },
-  { id: "UAS-003", date: "2018-12-19", domain: "civilian", location: "Gatwick Airport, UK", lat: 51.1537, lon: -0.1821, incident_type: "airspace_incursion",
+  { id: "UAS-003", date: "2018-12-19", timeline: [{"when": "Dec 19, 2018, just after 9 p.m.", "stage": "Detection", "text": "First drone sighting near the runway.", "url": null}, {"when": "Within minutes", "stage": "Protective action", "text": "The runway is closed (Band A for protective action).", "url": "https://www.euronews.com/2018/12/20/britain-s-gatwick-airport-shut-down-after-drones-spotted-over-n950266"}, {"when": "Dec 19–21", "stage": "Execution gap", "text": "Repeated sightings keep the runway closed for about 33 hours; more than 100,000 travellers affected.", "url": null}, {"when": "Dec 21", "stage": "Resolution", "text": "Flights resume; no operator is ever identified (Band D for resolution).", "url": "https://flightsafety.org/gatwick-reopens-after-drone-siege/"}], domain: "civilian", location: "Gatwick Airport, UK", lat: 51.1537, lon: -0.1821, incident_type: "airspace_incursion",
     detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 118800, band: "D", band_note: "Protective action Band A; resolution Band D", within_window: "no", outcome: "threat_escaped", triad_lens: "safetyist",
     latency_basis: "Resolution latency: the runway closed within minutes, but repeated sightings kept it closed for about 33 hours.",
     detection_description: "First sighting shortly after 9 p.m. on December 19; the runway closed immediately.",
     response_description: "More than 100,000 travellers affected; no operator was ever identified. Latency lived in execution and authority: there was no ready means to locate or mitigate the drone.",
-    source: "BBC reporting; UK government review" },
-  { id: "UAS-004", date: "2024-11-20", domain: "civilian", location: "New Jersey, United States", lat: 40.0583, lon: -74.4057, incident_type: "unexplained_sightings",
+    source: "Flight Safety Foundation (2018); NBC News (2018)" },
+  { id: "UAS-004", date: "2024-11-20", timeline: [{"when": "Mid-November 2024", "stage": "Detection", "text": "Residents begin reporting drone sightings across New Jersey.", "url": null}, {"when": "Nov 20", "stage": "Decision", "text": "The FBI opens an investigation and receives more than 5,000 tips.", "url": null}, {"when": "Dec 17", "stage": "Attribution", "text": "Federal agencies assess most sightings as lawful drones or manned aircraft and ask Congress to extend and expand counter-drone authority.", "url": "https://www.faa.gov/newsroom/dhs-fbi-faa-dod-joint-statement-ongoing-response-reported-drone-sightings"}], domain: "civilian", location: "New Jersey, United States", lat: 40.0583, lon: -74.4057, incident_type: "unexplained_sightings",
     detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 2419200, band: "D", within_window: "no", outcome: "unknown", triad_lens: "skeptic",
     latency_basis: "Attribution latency: about four weeks from the FBI investigation (November 20) to the federal assessment (December 17).",
     detection_description: "Sightings from mid-November; the FBI received more than 5,000 tips.",
     response_description: "Federal agencies assessed most sightings as lawful drones or manned aircraft and urged Congress to extend and expand counter-drone authorities. Latency lived in authority: local agencies could not lawfully mitigate.",
     source: "FBI, DHS, FAA and DoD joint statement (December 2024)" },
-  { id: "UAS-005", date: "2025-09-22", domain: "civilian", location: "Copenhagen Airport, Denmark", lat: 55.618, lon: 12.656, incident_type: "airspace_incursion",
+  { id: "UAS-005", date: "2025-09-22", timeline: [{"when": "Sep 22, 2025, about 8:30 p.m.", "stage": "Detection", "text": "Several large drones are observed near the airport.", "url": null}, {"when": "Within minutes", "stage": "Protective action", "text": "The airport closes and flights are diverted (Band A for protective action).", "url": null}, {"when": "About 12:20 a.m.", "stage": "Resolution", "text": "Activity ends on its own terms with no mitigation (Band D for resolution).", "url": "https://www.rnz.co.nz/news/world/573883/drones-disrupt-flights-at-copenhagen-oslo-airports"}], domain: "civilian", location: "Copenhagen Airport, Denmark", lat: 55.618, lon: 12.656, incident_type: "airspace_incursion",
     detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 13800, band: "D", band_note: "Protective action Band A; resolution Band D", within_window: "no", outcome: "threat_escaped", triad_lens: "safetyist",
     latency_basis: "Resolution latency: about four hours (from about 8:30 p.m. to about 12:20 a.m.) with no mitigation.",
     detection_description: "Several large drones observed from about 8:30 p.m.; the airport closed and flights were diverted.",
@@ -202,7 +217,7 @@ const SEED_INCIDENTS = [
 /* UI primitives                                                      */
 /* ------------------------------------------------------------------ */
 const Card = ({ children, className = "" }) => (
-  <div className={`bg-[#1a1a1a] border border-[#333] rounded-md ${className}`}>{children}</div>
+  <div className={`bg-[#1f2022] border border-[#34353a] rounded-md ${className}`}>{children}</div>
 );
 const Metric = ({ label, value, accent }) => (
   <Card className="p-4">
@@ -212,7 +227,7 @@ const Metric = ({ label, value, accent }) => (
 );
 const SectionTitle = ({ children, sub }) => (
   <div className="mb-3">
-    <h2 className="text-xl font-bold text-white">{children}</h2>
+    <h2 className="text-2xl text-white">{children}</h2>
     {sub ? <p className="text-sm text-gray-400 mt-1">{sub}</p> : null}
   </div>
 );
@@ -227,8 +242,8 @@ const InfoBox = ({ tone = "blue", children }) => {
 const Btn = ({ children, onClick, variant = "primary", className = "", type = "button" }) => {
   const styles = {
     primary:   "bg-red-600 hover:bg-red-500 text-white border border-red-700",
-    secondary: "bg-[#1a1a1a] hover:bg-[#222] text-white border border-[#333]",
-    ghost:     "bg-transparent hover:bg-[#1a1a1a] text-white border border-[#333]",
+    secondary: "bg-[#1f2022] hover:bg-[#2a2b2e] text-white border border-[#34353a]",
+    ghost:     "bg-transparent hover:bg-[#1f2022] text-white border border-[#34353a]",
   };
   return (
     <button type={type} onClick={onClick}
@@ -239,17 +254,17 @@ const Btn = ({ children, onClick, variant = "primary", className = "", type = "b
 };
 const Input = (props) => (
   <input {...props}
-    className={`bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-white text-sm w-full focus:outline-none focus:border-red-500 ${props.className || ""}`} />
+    className={`bg-[#161718] border border-[#34353a] rounded px-3 py-2 text-white text-sm w-full focus:outline-none focus:border-red-500 ${props.className || ""}`} />
 );
 const Select = ({ children, ...props }) => (
   <select {...props}
-    className={`bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-red-500 ${props.className || ""}`}>
+    className={`bg-[#161718] border border-[#34353a] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-red-500 ${props.className || ""}`}>
     {children}
   </select>
 );
 const Textarea = (props) => (
   <textarea {...props}
-    className={`bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-white text-sm w-full focus:outline-none focus:border-red-500 ${props.className || ""}`} />
+    className={`bg-[#161718] border border-[#34353a] rounded px-3 py-2 text-white text-sm w-full focus:outline-none focus:border-red-500 ${props.className || ""}`} />
 );
 
 /* ------------------------------------------------------------------ */
@@ -257,11 +272,11 @@ const Textarea = (props) => (
 /* ------------------------------------------------------------------ */
 const Tabs = ({ value, onChange }) => {
   const tabs = [
-    { key: "latency", label: "📡 UAS Latency Index" },
-    { key: "planner", label: "🏙️ Agentic Crisis Planner" },
+    { key: "latency", label: "Latency Index" },
+    { key: "planner", label: "Agentic Crisis Planner" },
   ];
   return (
-    <div className="flex gap-6 border-b border-[#333] px-6">
+    <div className="flex gap-6 border-b border-[#34353a] px-6">
       {tabs.map(t => (
         <button key={t.key} onClick={() => onChange(t.key)}
           className={`py-3 text-sm font-medium transition-colors border-b-2 -mb-px ${
@@ -338,7 +353,7 @@ const LeafletMap = ({ id, center, zoom, markers, heatmap, viewMode = "markers", 
     <div className="relative">
       <div id={id} ref={ref} style={{ height: `${height}px`, width: "100%", borderRadius: 6, border: "1px solid #333" }} />
       {legend ? (
-        <div className="absolute bottom-2 right-2 bg-[#0a0a0a]/90 border border-[#333] rounded p-2 text-xs space-y-1 z-[500]">
+        <div className="absolute bottom-2 right-2 bg-[#161718]/90 border border-[#34353a] rounded p-2 text-xs space-y-1 z-[500]">
           {legend.map((l, i) => (
             <div key={i} className="flex items-center gap-2">
               <span style={{ width: 10, height: 10, borderRadius: "50%", background: l.color, display: "inline-block" }} />
@@ -365,12 +380,12 @@ const SearchableTable = ({ rows, columns, search, setSearch, placeholder = "Sear
   return (
     <div className="space-y-2">
       <Input value={search} onChange={e => setSearch(e.target.value)} placeholder={placeholder} />
-      <div className="overflow-x-auto border border-[#333] rounded">
+      <div className="overflow-x-auto border border-[#34353a] rounded">
         <table className="w-full text-sm">
-          <thead className="bg-[#1a1a1a]">
+          <thead className="bg-[#1f2022]">
             <tr>
               {columns.map(c => (
-                <th key={c.key} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{c.label}</th>
+                <th key={c.key} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#34353a]">{c.label}</th>
               ))}
             </tr>
           </thead>
@@ -378,7 +393,7 @@ const SearchableTable = ({ rows, columns, search, setSearch, placeholder = "Sear
             {filtered.length === 0 ? (
               <tr><td colSpan={columns.length} className="px-3 py-6 text-center text-gray-500">{emptyText}</td></tr>
             ) : filtered.map((r, i) => (
-              <tr key={i} className="bg-[#111] border-b border-[#222] hover:bg-[#181818]">
+              <tr key={i} className="bg-[#1b1c1e] border-b border-[#2a2b2e] hover:bg-[#26272a]">
                 {columns.map(c => (
                   <td key={c.key} className="px-3 py-2 text-gray-200 mono">
                     {c.render ? c.render(r) : safe(r[c.key])}
@@ -944,7 +959,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
       <SectionTitle sub={backendUrl
         ? "Reads pre-classified items from your Cloudflare Worker, which polls 9 RSS feeds on a cron schedule and runs Claude classification server-side. No API key needed in the browser."
         : "A live agent fetches real RSS items from defense, OSINT, wire, and trade press feeds, then classifies them with Claude. Items with parsed coordinates and an explicit response time are appended to the global Incident Log below."}>
-        🛰️ Defense & Conflict-Zone Drone Feed {backendUrl ? "(Backend)" : "(Live)"}
+        Defense & Conflict-Zone Drone Feed {backendUrl ? "(Backend)" : "(Live)"}
         {backendUrl
           ? <span className="ml-2 text-[10px] uppercase tracking-wider text-green-400 bg-green-950/40 border border-green-700 rounded px-2 py-0.5 align-middle">backend · no key needed</span>
           : <span className="ml-2 text-[10px] uppercase tracking-wider text-yellow-400 bg-yellow-950/40 border border-yellow-700 rounded px-2 py-0.5 align-middle">live · uses your API key</span>}
@@ -965,7 +980,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
               {keyJustSaved ? <span className="ml-2 text-green-400 text-xs">just saved</span> : null}
             </div>
             <button onClick={() => { setApiKey(""); setDraftKey(""); }}
-              className="text-xs text-gray-400 hover:text-red-300 border border-[#333] rounded px-2 py-1">Clear key</button>
+              className="text-xs text-gray-400 hover:text-red-300 border border-[#34353a] rounded px-2 py-1">Clear key</button>
           </div>
         ) : (
           <div>
@@ -992,7 +1007,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
                     setTimeout(() => setKeyJustSaved(false), 2500);
                   }
                 }}
-                className="flex-1 bg-[#0a0a0a] border border-yellow-700 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-400"
+                className="flex-1 bg-[#161718] border border-yellow-700 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-400"
               />
               <button type="submit"
                 className="bg-yellow-600 hover:bg-yellow-500 text-black font-bold rounded px-4 py-2 text-sm whitespace-nowrap">Save key</button>
@@ -1058,11 +1073,11 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
         {error ? <div className="mt-2 text-red-400 text-xs whitespace-pre-wrap">{error}</div> : null}
         <div className="mt-3 flex items-center gap-3 flex-wrap">
           <button onClick={runDiagnostics} disabled={diagRunning}
-            className="text-xs border border-[#333] hover:border-white text-gray-200 hover:text-white rounded px-3 py-1.5 disabled:opacity-50">
+            className="text-xs border border-[#34353a] hover:border-white text-gray-200 hover:text-white rounded px-3 py-1.5 disabled:opacity-50">
             {diagRunning ? "🔍 Testing…" : "🔍 Test connection"}
           </button>
           <button onClick={downloadTranscript} disabled={!transcript.length}
-            className="text-xs border border-[#333] hover:border-white text-gray-200 hover:text-white rounded px-3 py-1.5 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="text-xs border border-[#34353a] hover:border-white text-gray-200 hover:text-white rounded px-3 py-1.5 disabled:opacity-30 disabled:cursor-not-allowed"
             title={transcript.length ? `${transcript.length} agent calls captured` : "Run a sweep first to capture a transcript"}>
             ⬇ Download Agent Transcript ({transcript.length})
           </button>
@@ -1114,7 +1129,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
           ) : (
             <div className="space-y-1 text-xs mono max-h-[420px] overflow-y-auto">
               {liveFeed.map((it, i) => (
-                <div key={i} className="border-b border-[#222] py-1 text-gray-300">
+                <div key={i} className="border-b border-[#2a2b2e] py-1 text-gray-300">
                   <span className={
                     it.origin === "acled" ? "text-orange-400"
                     : it.origin === "gdelt" ? "text-purple-400"
@@ -1146,14 +1161,14 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
               Conflict-Zone Map
               {totalFatalities > 0 ? <span className="ml-2 text-xs text-yellow-400 font-normal">· {totalFatalities.toLocaleString()} fatalities indexed</span> : null}
             </div>
-            <div className="inline-flex border border-[#333] rounded overflow-hidden text-xs">
+            <div className="inline-flex border border-[#34353a] rounded overflow-hidden text-xs">
               {[
                 { key: "markers",  label: "Markers" },
                 { key: "heatmap",  label: "Heatmap" },
                 { key: "both",     label: "Both" },
               ].map(opt => (
                 <button key={opt.key} onClick={() => setMapView(opt.key)}
-                  className={`px-3 py-1 transition-colors ${mapView === opt.key ? "bg-red-600 text-white" : "bg-[#0a0a0a] text-gray-300 hover:bg-[#1a1a1a]"}`}>
+                  className={`px-3 py-1 transition-colors ${mapView === opt.key ? "bg-red-600 text-white" : "bg-[#161718] text-gray-300 hover:bg-[#1f2022]"}`}>
                   {opt.label}
                 </button>
               ))}
@@ -1214,7 +1229,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
                 <CartesianGrid stroke="#222" strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} />
                 <YAxis type="category" dataKey="zone" stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} width={180} interval={0} />
-                <Tooltip contentStyle={{ background: "#0a0a0a", border: "1px solid #333", color: "#fff" }} formatter={(v) => [`${v} fatalities`, ""]} />
+                <Tooltip contentStyle={{ background: "#161718", border: "1px solid #333", color: "#fff" }} formatter={(v) => [`${v} fatalities`, ""]} />
                 <Bar dataKey="fatalities" fill="#fde047">
                   {topFatalZones.map((_, i) => <Cell key={i} fill={i === 0 ? "#fde047" : i < 3 ? "#f97316" : "#ef4444"} />)}
                 </Bar>
@@ -1229,6 +1244,8 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
     </section>
   );
 }
+
+window.__UAS_SEED = SEED_INCIDENTS;
 
 /* ------------------------------------------------------------------ */
 /* Latency Compression Timeline component                             */
@@ -1274,7 +1291,7 @@ function LatencyCompressionTimeline({ incidents }) {
     if (!active || !payload || !payload.length) return null;
     const p = payload[0].payload;
     return (
-      <div className="bg-[#0a0a0a] border border-[#333] rounded p-2 text-xs text-gray-200">
+      <div className="bg-[#161718] border border-[#34353a] rounded p-2 text-xs text-gray-200">
         <div className="font-bold text-white">{p.id}</div>
         <div>{p.date} · {p.domain}</div>
         <div>{p.location}</div>
@@ -1286,7 +1303,7 @@ function LatencyCompressionTimeline({ incidents }) {
   return (
     <section>
       <SectionTitle sub='As timelines compress from minutes to seconds across both civilian and defense domains, effectiveness shifts from perception to coordination — making response latency the critical metric for evaluating AI systems in practice. Each dot is one incident. The red line is the 60-second defense standard; the shaded band is the calculated 5-to-15-second close-range window; the orange line is the 2-minute civilian Band A threshold.'>
-        📉 Latency Compression Timeline — Engagement Window Over Time
+        Latency over time
       </SectionTitle>
 
       {total === 0 ? (
@@ -1350,7 +1367,7 @@ function LatencyCompressionTimeline({ incidents }) {
                   <CartesianGrid stroke="#222" strokeDasharray="3 3" />
                   <XAxis dataKey="band" stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} />
                   <YAxis stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} allowDecimals={false} />
-                  <Tooltip contentStyle={{ background: "#0a0a0a", border: "1px solid #333", color: "#fff" }} />
+                  <Tooltip contentStyle={{ background: "#161718", border: "1px solid #333", color: "#fff" }} />
                   <Legend wrapperStyle={{ color: "#ccc" }} />
                   <Bar dataKey="defense" stackId="a" fill="#3b82f6" name="defense" />
                   <Bar dataKey="civilian" stackId="a" fill="#f97316" name="civilian" />
@@ -1370,10 +1387,111 @@ function LatencyCompressionTimeline({ incidents }) {
 /* ------------------------------------------------------------------ */
 /* TAB 1 — UAS Latency Index                                          */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Warning-time calculator: time to impact = detection distance / speed */
+/* ------------------------------------------------------------------ */
+function WarningCalculator() {
+  const [dist, setDist] = useState(360);
+  const [kmh, setKmh] = useState(130);
+  const ms = kmh / 3.6;
+  const secs = dist / ms;
+  const MAX = 90;
+  const pos = Math.min(100, (secs / MAX) * 100);
+  const verdict = secs < 15 ? "Inside the close-range window: there is no time for a human approval chain."
+    : secs <= 60 ? "Inside the Army's 60-second drill standard: only pre-authorized responses fit."
+    : "Beyond 60 seconds: there is room for a deliberate decision.";
+  const presetsD = [["Hearing range", 150], ["Acoustic detector", 450], ["Short-range radar", 1500]];
+  const presetsV = [["Slow FPV", 100], ["Standard FPV", 130], ["Fast FPV", 150], ["Racing build", 250]];
+  return (
+    <section aria-labelledby="calc-h">
+      <SectionTitle sub="Time to impact equals detection distance divided by speed. Move the sliders to see how much warning a defender actually gets. This is a calculation, not a measurement.">
+        <span id="calc-h">How much warning is there?</span>
+      </SectionTitle>
+      <Card className="p-5">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-5">
+            <div>
+              <label htmlFor="calc-d" className="flex justify-between text-sm text-gray-300"><span>Detection distance</span><span className="mono text-white">{dist} m</span></label>
+              <input id="calc-d" type="range" min="50" max="2000" step="10" value={dist} onChange={e => setDist(Number(e.target.value))} />
+              <div className="flex flex-wrap gap-2 mt-2">{presetsD.map(([l, v]) => <button key={l} onClick={() => setDist(v)} className="text-xs border border-[#34353a] rounded px-2 py-1 text-gray-300 hover:text-white">{l} · {v} m</button>)}</div>
+            </div>
+            <div>
+              <label htmlFor="calc-v" className="flex justify-between text-sm text-gray-300"><span>Drone speed</span><span className="mono text-white">{kmh} km/h · {ms.toFixed(0)} m/s</span></label>
+              <input id="calc-v" type="range" min="40" max="300" step="5" value={kmh} onChange={e => setKmh(Number(e.target.value))} />
+              <div className="flex flex-wrap gap-2 mt-2">{presetsV.map(([l, v]) => <button key={l} onClick={() => setKmh(v)} className="text-xs border border-[#34353a] rounded px-2 py-1 text-gray-300 hover:text-white">{l} · {v}</button>)}</div>
+            </div>
+          </div>
+          <div className="flex flex-col justify-center">
+            <div className="kicker">Warning time</div>
+            <div className="serif text-6xl text-white mt-1" aria-live="polite">{secs < 100 ? secs.toFixed(1) : Math.round(secs)}<span className="text-2xl text-gray-400"> s</span></div>
+            <div className="relative h-9 mt-5 rounded bg-[#26272a] overflow-hidden" aria-hidden="true">
+              <div className="absolute inset-y-0" style={{ left: `${5/MAX*100}%`, width: `${10/MAX*100}%`, background: "rgba(255,255,255,.10)", borderLeft: "1px dashed #8a8b90", borderRight: "1px dashed #8a8b90" }} />
+              <div className="absolute inset-y-0" style={{ left: `${30/MAX*100}%`, width: `${30/MAX*100}%`, background: "rgba(255,0,55,.12)", borderLeft: "1px dashed #ff0037", borderRight: "1px dashed #ff0037" }} />
+              <div className="absolute inset-y-0 w-[3px] bg-white transition-all" style={{ left: `calc(${pos}% - 1px)` }} />
+            </div>
+            <div className="flex justify-between text-[11px] mono text-gray-500 mt-1"><span>0 s</span><span>15</span><span>30</span><span>60</span><span>90 s+</span></div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-400 mt-2">
+              <span><span className="inline-block w-3 h-2 align-middle mr-1" style={{ background: "rgba(255,255,255,.25)" }} />5–15 s close range (calculated)</span>
+              <span><span className="inline-block w-3 h-2 align-middle mr-1" style={{ background: "rgba(255,0,55,.5)" }} />30–60 s detected at range (CALL 2026)</span>
+            </div>
+            <p className="text-sm text-gray-200 mt-4">{verdict}</p>
+          </div>
+        </div>
+        <p className="text-[11px] text-gray-500 mt-4">Speeds: standard FPV drones fly at about 100 to 150 km/h (Defense Express, 2024). Distances: tactical acoustic detectors are rated at about 150 to 450 m (Militarnyi, 2026). Assumes a straight run at constant speed.</p>
+      </Card>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Submit an incident (email; reviewed before it enters the index)    */
+/* ------------------------------------------------------------------ */
+function SubmitIncident() {
+  const blank = { what: "", where: "", when: "", detected: "", responded: "", resolved: "", source: "", name: "" };
+  const [f, setF] = useState(blank);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const ok = f.what.trim() && f.where.trim() && f.source.trim();
+  const body = `Incident submission for the UAS Response Latency Index (v${DATASET.version})%0D%0A%0D%0A` + [
+    ["What happened", f.what], ["Where", f.where], ["When", f.when], ["First detection (T0)", f.detected],
+    ["First meaningful response (T1)", f.responded], ["Resolution", f.resolved], ["Source link(s)", f.source], ["Submitted by", f.name],
+  ].map(([k, v]) => `${k}: ${encodeURIComponent(v || "")}`).join("%0D%0A");
+  const href = `mailto:ch@omnixsystems.ai?subject=${encodeURIComponent("UAS Latency Index: incident submission")}&body=${body}`;
+  const field = (k, label, ph, wide) => (
+    <label className={`block ${wide ? "md:col-span-2" : ""}`}>
+      <span className="text-xs uppercase tracking-wider text-gray-400">{label}</span>
+      <Input value={f[k]} onChange={set(k)} placeholder={ph} className="w-full mt-1" />
+    </label>
+  );
+  return (
+    <section aria-labelledby="submit-h">
+      <SectionTitle sub="Know of an incident with a documented timeline? Send it in. Every submission is checked against its sources before it enters the index, and accepted incidents are credited in the changelog.">
+        <span id="submit-h">Submit an incident</span>
+      </SectionTitle>
+      <Card className="p-5">
+        <div className="grid md:grid-cols-2 gap-4">
+          {field("what", "What happened *", "e.g. Drone sightings closed a regional airport", true)}
+          {field("where", "Where *", "City, country")}
+          {field("when", "When", "Date, and time if known")}
+          {field("detected", "First detection (T0)", "When and how it was first detected")}
+          {field("responded", "First meaningful response (T1)", "Warning, closure, intercept…")}
+          {field("resolved", "Resolution", "When the threat ended or was attributed")}
+          {field("name", "Your name (optional)", "For credit in the changelog")}
+          {field("source", "Source link(s) *", "News report, official statement, or filing", true)}
+        </div>
+        <div className="flex items-center gap-3 mt-4 flex-wrap">
+          {ok ? <a href={href} className="px-3 py-2 rounded text-sm font-medium bg-red-600 hover:bg-red-500 text-white border border-red-700">Send submission by email</a>
+              : <span className="px-3 py-2 rounded text-sm border border-[#34353a] text-gray-500">Fill in the starred fields to send</span>}
+          <span className="text-xs text-gray-500">Opens your email app addressed to ch@omnixsystems.ai.</span>
+        </div>
+      </Card>
+    </section>
+  );
+}
+
 function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const [programs, setPrograms] = useState(buildSeedWithTimestamps());
   const [incidents, setIncidents] = useState(SEED_INCIDENTS);
-  const [lastSweep, setLastSweep] = useState(new Date());
+  const [lastSweep, setLastSweep] = useState(null);
   const [progSearch, setProgSearch] = useState("");
   const [incSearch, setIncSearch] = useState("");
   const [domainFilter, setDomainFilter] = useState("all");
@@ -1423,11 +1541,8 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         setUsSweepError(`Backend fetch failed: ${e.message || e}`);
       }
     } else {
-      // Browser mode: just perturb timestamps so the feed feels live (illustrative only)
-      setPrograms(prev => prev.map((p, i) => ({
-        ...p,
-        extracted_at: new Date(Date.now() - i * 33 * 60 * 1000).toISOString(),
-      })));
+      setUsSweepError("Live sweeps are not connected yet. This list is a curated seed; scheduled live updates are coming.");
+      return;
     }
     setLastSweep(new Date());
   };
@@ -1442,7 +1557,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   /* Live extraction feed (most recent 10) */
   const liveFeed = useMemo(() => {
     return [...programs]
-      .sort((a, b) => new Date(b.extracted_at) - new Date(a.extracted_at))
+      .sort((a, b) => (b.extracted_at ? Date.parse(b.extracted_at) : 0) - (a.extracted_at ? Date.parse(a.extracted_at) : 0))
       .slice(0, 10);
   }, [programs]);
 
@@ -1504,10 +1619,19 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
     return true;
   });
 
+  const downloadIncidentsJSON = () => {
+    const payload = { name: "UAS Response Latency Index", version: DATASET.version, released: DATASET.released, citation: CITATION, paper: DATASET.paper, incidents };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `uas-latency-index-v${DATASET.version}.json`; a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const downloadIncidentsCSV = () => {
     const cols = ["id","date","domain","location","lat","lon","incident_type",
       "detection_latency_s","decision_latency_s","execution_latency_s","total_latency_s",
-      "band","latency_basis","within_window","outcome","triad_lens","detection_description","response_description","source"];
+      "band","latency_basis","date_label","within_window","outcome","triad_lens","detection_description","response_description","source"];
     const csv = [
       cols.join(","),
       ...incidents.map(i => cols.map(c => {
@@ -1519,7 +1643,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "uas_incidents.csv"; a.click();
+    a.href = url; a.download = `uas-latency-index-v${DATASET.version}.csv`; a.click();
     URL.revokeObjectURL(url);
   };
 
@@ -1542,11 +1666,12 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
 
   /* Render */
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
+      <WarningCalculator />
       {/* ----- Section 1: Agentic Open-Source Scanner ----- */}
       <section>
-        <SectionTitle sub="A live agent scans public RSS feeds (Google News, sUAS News, DroneLife, Unmanned Airspace) for U.S. cities operating municipal drone programs. Click Re-run Sweep to fetch the latest reporting.">
-          🔍 Agentic Open-Source Scanner — U.S. Drone Programs
+        <SectionTitle sub={backendUrl ? "A live agent scans public feeds (Google News, sUAS News, DroneLife, Unmanned Airspace) for U.S. cities operating municipal drone programs." : "A curated seed list of U.S. cities with police or fire drone programs. Response times are shown only where a program has published one; scheduled live updates from public news feeds are coming."}>
+          U.S. drone programs
         </SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3 items-stretch">
@@ -1562,9 +1687,9 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         </div>
 
         <div className="mt-3 flex items-center gap-2 text-sm text-gray-300 flex-wrap">
-          <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 8px #22c55e", display: "inline-block" }} />
+          <span style={{ width: 10, height: 10, borderRadius: "50%", background: backendUrl ? "#22c55e" : "#8a8b90", display: "inline-block" }} />
           <span>
-            Agent status: {backendUrl ? "live (backend)" : "seed only"} · Last sweep at {formatTimestamp(lastSweep)} · {sourcesTracked} sources monitored · {programsIndexed} records in index
+            Status: {backendUrl ? "live (backend)" : "curated seed list, not a live sweep"}{lastSweep ? ` · Last sweep ${formatTimestamp(lastSweep)}` : ""} · {programsIndexed} programs listed
             {programs.filter(p => p.live).length > 0 ? <span className="text-green-400 ml-1">· {programs.filter(p => p.live).length} live</span> : null}
           </span>
         </div>
@@ -1572,12 +1697,12 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
           <Card className="p-3">
-            <div className="text-sm font-medium text-white mb-2">Live Extraction Feed</div>
+            <div className="text-sm font-medium text-white mb-2">{backendUrl ? "Live extraction feed" : "Program list (seed)"}</div>
             <div className="space-y-1 text-xs mono max-h-[420px] overflow-y-auto">
               {liveFeed.map((p, i) => (
-                <div key={i} className="border-b border-[#222] py-1 text-gray-300">
+                <div key={i} className="border-b border-[#2a2b2e] py-1 text-gray-300">
                   {p.live ? <span className="text-[10px] uppercase tracking-wider text-green-400 border border-green-700 bg-green-950/40 rounded px-1 mr-1">live</span> : null}
-                  <span className="text-gray-500">{formatTimestamp(p.extracted_at)}</span>
+                  <span className="text-gray-500">{p.extracted_at ? formatTimestamp(p.extracted_at) : "seed"}</span>
                   {" · "}
                   <span className="text-white">{safe(p.city)}, {safe(p.state)}</span>
                   {" · "}
@@ -1617,14 +1742,14 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
               { key: "program_type",    label: "Program Type" },
               { key: "avg_response_min",label: "Avg Response (min)", render: r => r.avg_response_min == null ? "Unknown" : Number(r.avg_response_min).toFixed(2) },
               { key: "source_name",     label: "Source", render: r => <a href={r.source_url || programSourceUrl(r)} target="_blank" rel="noreferrer" className="text-red-400 hover:text-red-300 underline">{safe(r.source_name)}</a> },
-              { key: "extracted_at",    label: "Extracted At", render: r => formatTimestamp(r.extracted_at) },
+              { key: "extracted_at",    label: "Added", render: r => r.extracted_at ? formatTimestamp(r.extracted_at) : "seed list" },
             ]}
           />
         </div>
       </section>
 
       {/* ----- Section 1.5: Live Defense / Conflict-Zone Drone Feed ----- */}
-      <DefenseFeedScanner apiKey={apiKey} setApiKey={setApiKey} model={model} backendUrl={backendUrl} appendIncidents={appendIncidents} />
+      {(IS_ADMIN || backendUrl) ? <DefenseFeedScanner apiKey={apiKey} setApiKey={setApiKey} model={model} backendUrl={backendUrl} appendIncidents={appendIncidents} /> : null}
 
       {/* ----- Section 2: Latency Snapshot ----- */}
       <section>
@@ -1681,18 +1806,18 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
       {/* ----- Section 4: What Would an Agentic System Have Changed? ----- */}
       <section>
         <SectionTitle>What Would an Agentic System Have Changed?</SectionTitle>
-        <div className="overflow-x-auto border border-[#333] rounded">
+        <div className="overflow-x-auto border border-[#34353a] rounded">
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a]">
+            <thead className="bg-[#1f2022]">
               <tr>
                 {["Incident ID","Location","Domain","Current Latency","Agentic Estimate","Time Saved","Meets Window"].map(h => (
-                  <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{h}</th>
+                  <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#34353a]">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {agenticRows.map(r => (
-                <tr key={r.id} className="bg-[#111] border-b border-[#222] hover:bg-[#181818]">
+                <tr key={r.id} className="bg-[#1b1c1e] border-b border-[#2a2b2e] hover:bg-[#26272a]">
                   <td className="px-3 py-2 mono text-white">{r.id}</td>
                   <td className="px-3 py-2 mono">{safe(r.location)}</td>
                   <td className="px-3 py-2 mono">{safe(r.domain)}</td>
@@ -1731,14 +1856,16 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
             <option value="skeptic">skeptic</option>
           </Select>
           <Input value={incSearch} onChange={e => setIncSearch(e.target.value)} placeholder="Search incidents…" className="max-w-md" />
-          <Btn onClick={downloadIncidentsCSV} variant="secondary">⬇ Download all incidents (CSV)</Btn>
+          <Btn onClick={downloadIncidentsCSV} variant="secondary">Download CSV (v{DATASET.version})</Btn>
+          <Btn onClick={downloadIncidentsJSON} variant="secondary">Download JSON (v{DATASET.version})</Btn>
+          <a href="https://github.com/OmniOmega-UI/uas-response-latency-index/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-white underline">Changelog</a>
         </div>
-        <div className="overflow-x-auto border border-[#333] rounded">
+        <div className="overflow-x-auto border border-[#34353a] rounded">
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a]">
+            <thead className="bg-[#1f2022]">
               <tr>
                 {["", "ID","Date","Domain","Location","Type","Det (s)","Dec (s)","Exec (s)","Latency · Band","Within","Outcome","Triad"].map(h => (
-                  <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{h}</th>
+                  <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#34353a]">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -1747,7 +1874,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                 <tr><td colSpan={13} className="px-3 py-6 text-center text-gray-500">No matching incidents.</td></tr>
               ) : logFiltered.map(i => (
                 <React.Fragment key={i.id}>
-                  <tr className="bg-[#111] border-b border-[#222] hover:bg-[#181818]">
+                  <tr className="bg-[#1b1c1e] border-b border-[#2a2b2e] hover:bg-[#26272a]">
                     <td className="px-3 py-2">
                       <button onClick={() => setExpandedRow(expandedRow === i.id ? null : i.id)} className="text-gray-400 hover:text-white">
                         {expandedRow === i.id ? "▼" : "▶"}
@@ -1767,8 +1894,22 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                     <td className="px-3 py-2 mono">{safe(i.triad_lens)}</td>
                   </tr>
                   {expandedRow === i.id ? (
-                    <tr className="bg-[#0d0d0d] border-b border-[#222]">
+                    <tr className="bg-[#18191b] border-b border-[#2a2b2e]">
                       <td colSpan={13} className="px-6 py-4 text-sm text-gray-300 space-y-2">
+                        {Array.isArray(i.timeline) && i.timeline.length ? (
+                          <div>
+                            <span className="text-gray-500 uppercase text-xs tracking-wider">Timeline</span>
+                            <ol className="mt-2 border-l border-[#34353a] ml-1">
+                              {i.timeline.map((s, k) => (
+                                <li key={k} className="relative pl-5 pb-3">
+                                  <span className="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full" style={{ background: k === i.timeline.length - 1 ? "#ff0037" : "#9a9ba0" }} />
+                                  <div className="text-xs mono text-gray-400">{s.when} · <span className="text-white">{s.stage}</span></div>
+                                  <div className="text-sm text-gray-200">{s.text}{s.url ? <> <a href={s.url} target="_blank" rel="noreferrer" className="text-red-400 underline whitespace-nowrap">source ↗</a></> : null}</div>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        ) : null}
                         <div><span className="text-gray-500 uppercase text-xs tracking-wider">Detection</span><br/>{safe(i.detection_description)}</div>
                         <div><span className="text-gray-500 uppercase text-xs tracking-wider">Response</span><br/>{safe(i.response_description)}</div>
                         <div><span className="text-gray-500 uppercase text-xs tracking-wider">Latency basis</span><br/>{safe(i.latency_basis)}{i.band_note ? ` (${i.band_note})` : ""}</div>
@@ -1815,12 +1956,12 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                   <span className="font-medium">{s.label}</span>
                   <span className="text-xs text-gray-400">median {isNum(s.stats.avg) ? fmtDur(s.stats.avg) : "n/a"}{s.stats.untimed ? ` · ${s.stats.untimed} with no response` : ""} · n={s.stats.count}</span>
                 </summary>
-                <div className="px-4 pb-4 text-sm text-gray-300 space-y-2 border-t border-[#222]">
+                <div className="px-4 pb-4 text-sm text-gray-300 space-y-2 border-t border-[#2a2b2e]">
                   <div className="pt-3">
                     <div className="text-xs uppercase text-gray-500 tracking-wider mb-1">Outcome breakdown</div>
                     <div className="flex flex-wrap gap-2 mono">
                       {Object.entries(s.stats.outcomes).map(([k, v]) => (
-                        <span key={k} className="bg-[#111] border border-[#333] rounded px-2 py-1">{k}: {v}</span>
+                        <span key={k} className="bg-[#1b1c1e] border border-[#34353a] rounded px-2 py-1">{k}: {v}</span>
                       ))}
                       {Object.keys(s.stats.outcomes).length === 0 ? <span className="text-gray-500">No data</span> : null}
                     </div>
@@ -1839,12 +1980,12 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
       {/* ----- Section 7: AI Triad Reference Table ----- */}
       <section>
         <SectionTitle>AI Triad Reference Table</SectionTitle>
-        <div className="overflow-x-auto border border-[#333] rounded">
+        <div className="overflow-x-auto border border-[#34353a] rounded">
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a]">
+            <thead className="bg-[#1f2022]">
               <tr>
                 {["Perspective","What They Measure","What They Miss","How Latency Fixes It"].map(h => (
-                  <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{h}</th>
+                  <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#34353a]">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -1854,7 +1995,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                 ["Safetyist","Error rates and compliance","Timing of response","Latency adds temporal accountability"],
                 ["Skeptic","Interpretability and trust","Execution speed","Latency measures whether interpretation leads to action"],
               ].map((row, i) => (
-                <tr key={i} className="bg-[#111] border-b border-[#222]">
+                <tr key={i} className="bg-[#1b1c1e] border-b border-[#2a2b2e]">
                   {row.map((cell, j) => (
                     <td key={j} className={`px-3 py-2 ${j === 0 ? "text-white font-medium" : "text-gray-300"}`}>{cell}</td>
                   ))}
@@ -1866,8 +2007,10 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
       </section>
 
       {/* ----- Section 8: Methodology and Limitations ----- */}
+      <SubmitIncident />
+
       <section>
-        <SectionTitle>Methodology and Limitations</SectionTitle>
+        <SectionTitle>Methodology and limitations</SectionTitle>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="p-4">
             <div className="text-sm font-medium text-white mb-2">Methodology</div>
@@ -2078,18 +2221,18 @@ function PlannerTab() {
         </Card>
 
         {initiatives.length > 0 ? (
-          <div className="mt-4 overflow-x-auto border border-[#333] rounded">
+          <div className="mt-4 overflow-x-auto border border-[#34353a] rounded">
             <table className="w-full text-sm">
-              <thead className="bg-[#1a1a1a]">
+              <thead className="bg-[#1f2022]">
                 <tr>
                   {["Initiative","Type","Current (min)","Geography","Peak/day","Notes"].map(h => (
-                    <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{h}</th>
+                    <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#34353a]">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {initiatives.map((r, i) => (
-                  <tr key={i} className="bg-[#111] border-b border-[#222]">
+                  <tr key={i} className="bg-[#1b1c1e] border-b border-[#2a2b2e]">
                     <td className="px-3 py-2 text-white">{safe(r.initiative_name)}</td>
                     <td className="px-3 py-2">{safe(r.incident_type)}</td>
                     <td className="px-3 py-2 mono">{num(r.current_avg_response_minutes)}</td>
@@ -2141,13 +2284,13 @@ function PlannerTab() {
 
       <section>
         <SectionTitle>Agentic Performance Prediction</SectionTitle>
-        <div className="overflow-x-auto border border-[#333] rounded">
+        <div className="overflow-x-auto border border-[#34353a] rounded">
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a]">
+            <thead className="bg-[#1f2022]">
               <tr>
                 {["Initiative","Current (min)","DFR (min)","Agentic v1 (min)","Agentic v2 (min)","Agentic v3 (min)","Agentic v4 (min)","Minutes Saved","% Improvement","Annual Time Saved (min)"]
                   .map((h, i) => (
-                  <th key={h} className={`text-left px-3 py-2 font-medium border-b border-[#333] ${i === 6 ? "text-red-400" : "text-gray-300"}`}>{h}</th>
+                  <th key={h} className={`text-left px-3 py-2 font-medium border-b border-[#34353a] ${i === 6 ? "text-red-400" : "text-gray-300"}`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -2155,7 +2298,7 @@ function PlannerTab() {
               {predictions.length === 0 ? (
                 <tr><td colSpan={10} className="px-3 py-6 text-center text-gray-500">Add or upload at least one initiative.</td></tr>
               ) : predictions.map((p, i) => (
-                <tr key={i} className="bg-[#111] border-b border-[#222] hover:bg-[#181818]">
+                <tr key={i} className="bg-[#1b1c1e] border-b border-[#2a2b2e] hover:bg-[#26272a]">
                   <td className="px-3 py-2 text-white">{safe(p.initiative_name)}</td>
                   <td className="px-3 py-2 mono">{num(p.current_avg_response_minutes)}</td>
                   <td className="px-3 py-2 mono">{num(p.dfr)}</td>
@@ -2181,7 +2324,7 @@ function PlannerTab() {
                   <CartesianGrid stroke="#222" strokeDasharray="3 3" />
                   <XAxis dataKey="name" stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} angle={-15} textAnchor="end" height={60} />
                   <YAxis stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} label={{ value: "minutes", angle: -90, position: "insideLeft", fill: "#888" }} />
-                  <Tooltip contentStyle={{ background: "#0a0a0a", border: "1px solid #333", color: "#fff" }} />
+                  <Tooltip contentStyle={{ background: "#161718", border: "1px solid #333", color: "#fff" }} />
                   <Legend wrapperStyle={{ color: "#ccc" }} />
                   <Bar dataKey="Current" fill="#ef4444" />
                   <Bar dataKey="DFR" fill="#3b82f6" />
@@ -2201,7 +2344,7 @@ function PlannerTab() {
               <span className="font-medium">Memo (auto-generated)</span>
               <span className="text-xs text-gray-400">{reportOpen ? "Hide ▼" : "Show ▶"}</span>
             </summary>
-            <div className="px-4 pb-4 border-t border-[#222]">
+            <div className="px-4 pb-4 border-t border-[#2a2b2e]">
               <div className="flex items-center gap-2 my-3">
                 <Btn onClick={copyReport} variant="secondary">📋 Copy Report Text</Btn>
                 {copied ? <span className="text-xs text-green-400">Copied!</span> : null}
@@ -2246,7 +2389,7 @@ function ApiKeyBar({ apiKey, setApiKey, model, setModel, backendUrl, setBackendU
   const masked = apiKey ? apiKey.slice(0, 8) + "…" + apiKey.slice(-4) : "";
   const hasBackend = !!backendUrl;
   return (
-    <div id="api-key-bar" className="border-b border-[#222] bg-[#0d0d0d] sticky top-0 z-[1000] shadow-lg">
+    <div id="api-key-bar" className="border-b border-[#2a2b2e] bg-[#18191b] sticky top-0 z-[1100] shadow-lg">
       <div className="px-6 py-2 flex items-center gap-3 text-xs flex-wrap">
         <span className="text-gray-400 uppercase tracking-wider">Mode</span>
         {hasBackend ? (
@@ -2256,7 +2399,7 @@ function ApiKeyBar({ apiKey, setApiKey, model, setModel, backendUrl, setBackendU
         ) : (
           <span className="text-yellow-400">⚠ no backend, no key — agent disabled (click Configure →)</span>
         )}
-        <button onClick={() => setOpen(o => !o)} className={`ml-auto rounded px-2 py-1 border ${(apiKey || hasBackend) ? "text-gray-300 hover:text-white border-[#333]" : "text-yellow-300 border-yellow-700 bg-yellow-950/40 hover:bg-yellow-900/50"}`}>
+        <button onClick={() => setOpen(o => !o)} className={`ml-auto rounded px-2 py-1 border ${(apiKey || hasBackend) ? "text-gray-300 hover:text-white border-[#34353a]" : "text-yellow-300 border-yellow-700 bg-yellow-950/40 hover:bg-yellow-900/50"}`}>
           {open ? "Hide" : "Configure"}
         </button>
       </div>
@@ -2267,9 +2410,9 @@ function ApiKeyBar({ apiKey, setApiKey, model, setModel, backendUrl, setBackendU
             <div className="flex gap-2">
               <input type="text" value={backendUrl} onChange={e => setBackendUrl(e.target.value.trim().replace(/\/+$/, ""))}
                 placeholder="https://uas-latency-agent.your-subdomain.workers.dev"
-                className="flex-1 bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-green-500" />
+                className="flex-1 bg-[#161718] border border-[#34353a] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-green-500" />
               {backendUrl ? (
-                <button onClick={() => setBackendUrl("")} className="text-xs text-gray-300 hover:text-red-300 border border-[#333] rounded px-2 py-1 whitespace-nowrap">Clear</button>
+                <button onClick={() => setBackendUrl("")} className="text-xs text-gray-300 hover:text-red-300 border border-[#34353a] rounded px-2 py-1 whitespace-nowrap">Clear</button>
               ) : null}
             </div>
             <div className="text-[11px] text-gray-500 mt-1">
@@ -2286,14 +2429,14 @@ function ApiKeyBar({ apiKey, setApiKey, model, setModel, backendUrl, setBackendU
                 <input type={show ? "text" : "password"} value={apiKey} onChange={e => setApiKey(e.target.value)}
                   placeholder={hasBackend ? "(not needed when backend is set)" : "sk-ant-…"}
                   disabled={hasBackend}
-                  className="flex-1 bg-[#0a0a0a] border border-[#333] rounded-l px-3 py-2 text-white text-sm focus:outline-none focus:border-red-500 disabled:opacity-40" />
-                <button onClick={() => setShow(s => !s)} className="border border-l-0 border-[#333] px-3 text-xs text-gray-300 hover:text-white rounded-r">{show ? "hide" : "show"}</button>
+                  className="flex-1 bg-[#161718] border border-[#34353a] rounded-l px-3 py-2 text-white text-sm focus:outline-none focus:border-red-500 disabled:opacity-40" />
+                <button onClick={() => setShow(s => !s)} className="border border-l-0 border-[#34353a] px-3 text-xs text-gray-300 hover:text-white rounded-r">{show ? "hide" : "show"}</button>
               </div>
             </div>
             <div>
               <label className="text-[10px] uppercase tracking-wider text-gray-500">Model (browser mode)</label>
               <select value={model} onChange={e => setModel(e.target.value)} disabled={hasBackend}
-                className="bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-red-500 disabled:opacity-40">
+                className="bg-[#161718] border border-[#34353a] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-red-500 disabled:opacity-40">
                 <option value="claude-haiku-4-5-20251001">claude-haiku-4-5 (fast / cheap)</option>
                 <option value="claude-sonnet-4-6">claude-sonnet-4-6 (balanced)</option>
                 <option value="claude-opus-4-6">claude-opus-4-6 (best quality)</option>
@@ -2315,20 +2458,44 @@ function App() {
   const [model, setModel] = useState("claude-haiku-4-5-20251001");
   const [backendUrl, setBackendUrl] = useState(readBackendFromUrl());
   return (
-    <div className="min-h-screen" style={{ background: "#0a0a0a" }}>
-      <div className="border-b border-[#222]">
-        <div className="px-6 pt-5 pb-2">
-          <div className="text-xs uppercase tracking-widest text-gray-500">Research Preview</div>
-          <h1 className="text-3xl font-bold text-white mt-1">UAS Response Latency Index <span className="text-red-500">+</span> Agentic Crisis Planner</h1>
+    <div className="min-h-screen" style={{ background: "#161718" }}>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="border-b border-[#2a2b2e]">
+        <div className="px-6 py-4 flex items-center justify-between max-w-[1400px] mx-auto">
+          <a href="https://cesarhernandezomega.com" className="text-xs font-semibold tracking-[.22em] uppercase text-white" style={{ fontFamily: "var(--wide)" }}>Cesar R. Hernandez <span style={{ color: "#ff0037" }}>/</span></a>
+          <nav className="flex gap-5 text-xs uppercase tracking-[.16em] text-gray-400" style={{ fontFamily: "var(--wide)" }}>
+            <a href={DATASET.paper} className="hover:text-white">The paper</a>
+            <a href="https://cesarhernandezomega.com/#research" className="hover:text-white hidden sm:inline">Research</a>
+          </nav>
+        </div>
+        <div className="px-6 pt-6 pb-8 max-w-[1400px] mx-auto">
+          <div className="kicker">Research tool · Dataset v{DATASET.version} · Updated {new Date(DATASET.released + "T12:00:00Z").toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}</div>
+          <h1 className="text-4xl md:text-5xl text-white mt-3 leading-tight">UAS Response Latency Index</h1>
+          <p className="text-base md:text-lg text-gray-300 mt-4 max-w-[820px] leading-relaxed">
+            Most drone-defense systems are judged by what they can see. This index measures what matters when lives are on the line: the time from first detection to the first meaningful response. It grades real incidents from A to F, separately for defense and civilian settings, and shows where the delay actually lived.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 mt-5">
+            <a href={DATASET.paper} className="px-4 py-2 rounded text-sm font-medium bg-red-600 hover:bg-red-500 text-white border border-red-700">Read the paper →</a>
+            <details className="text-sm">
+              <summary className="px-4 py-2 rounded border border-[#34353a] text-gray-200 hover:text-white inline-block">Cite this index</summary>
+              <div className="mt-2 max-w-[760px] bg-[#1f2022] border border-[#34353a] rounded p-3 text-gray-300">
+                <p className="text-sm">{CITATION}</p>
+                <button onClick={() => { try { navigator.clipboard.writeText(CITATION); } catch (e) {} }} className="mt-2 text-xs underline text-gray-400 hover:text-white">Copy citation</button>
+              </div>
+            </details>
+          </div>
         </div>
         <Tabs value={tab} onChange={setTab} />
-      </div>
-      <ApiKeyBar apiKey={apiKey} setApiKey={setApiKey} model={model} setModel={setModel} backendUrl={backendUrl} setBackendUrl={setBackendUrl} />
-      <main className="px-6 py-6 max-w-[1400px] mx-auto">
+      </header>
+      {(IS_ADMIN) ? <ApiKeyBar apiKey={apiKey} setApiKey={setApiKey} model={model} setModel={setModel} backendUrl={backendUrl} setBackendUrl={setBackendUrl} /> : null}
+      <main id="main" className="px-6 py-8 max-w-[1400px] mx-auto">
         {tab === "latency" ? <UASLatencyTab apiKey={apiKey} setApiKey={setApiKey} model={model} backendUrl={backendUrl} /> : <PlannerTab />}
       </main>
-      <footer className="px-6 py-6 text-xs text-gray-500 border-t border-[#222]">
-        Illustrative research preview · Courier New · dark mode · all data is local to this page.
+      <footer className="px-6 py-6 text-xs text-gray-500 border-t border-[#2a2b2e]">
+        <div className="max-w-[1400px] mx-auto flex flex-wrap gap-x-6 gap-y-2 justify-between">
+          <span>UAS Response Latency Index · dataset v{DATASET.version} · companion to <a href={DATASET.paper} className="underline hover:text-white">“Response Latency in UAS Systems”</a></span>
+          <span><a href="https://cesarhernandezomega.com" className="underline hover:text-white">cesarhernandezomega.com</a> · <a href="mailto:ch@omnixsystems.ai" className="underline hover:text-white">ch@omnixsystems.ai</a></span>
+        </div>
       </footer>
     </div>
   );
