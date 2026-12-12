@@ -1517,7 +1517,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         setPrograms(prev => {
           const seen = new Set(prev.map(x => `${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`));
           const add = p.programs.filter(x => !seen.has(`${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`))
-            .map(x => ({ ...x, extracted_at: x.first_seen, live: true, avg_response_min: null }));
+            .map(x => ({ ...x, extracted_at: x.published || x.first_seen, live: true, avg_response_min: null }));
           return [...prev, ...add];
         });
       }
