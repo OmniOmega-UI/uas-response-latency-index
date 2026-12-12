@@ -1,18 +1,19 @@
 {
-  "updated_at": "2026-12-12T05:40:43.423Z",
+  "updated_at": "2026-12-12T22:02:51.292Z",
   "method": "keyword rules + U.S. city gazetteer (no AI)",
+  "ai": null,
   "sources": [
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 45
+      "items": 47
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=police%20drone%20program%20launches+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 57
+      "items": 60
     },
     {
       "source": "Google News",
@@ -24,13 +25,13 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 47
+      "items": 45
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=counter-drone%20incident+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 51
+      "items": 55
     },
     {
       "source": "DroneLife",
@@ -59,13 +60,29 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 38
+      "ok": false,
+      "error": "HTTP 429"
     }
   ],
-  "articles_scanned": 273,
+  "articles_scanned": 252,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-XRwbGFjZS8",
+      "title": "SAFE Perimeter joins JIATF-401 C-UAS marketplace",
+      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/safe-perimeter-joins-jiatf-401-c-uas-marketplace/",
+      "outlet": "Unmanned Airspace",
+      "source": "Unmanned Airspace",
+      "published": "2026-12-12T11:12:39.000Z",
+      "first_seen": "2026-12-12T22:02:51.292Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": []
+    },
     {
       "id": "CAND-LWRyb25lLw",
       "title": "Gangs sentenced for smuggling contraband into UK prisons by drone",
@@ -190,6 +207,22 @@
       ]
     },
     {
+      "id": "CAND-hOQT9vYz01",
+      "title": "US forces reportedly repel suspected Iranian drone incursion at British air base",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWXdDSWFTbXVMbU5oYmYwNFdKeFpRM09mOGRoTmlncURscThCaEtEVEU3YlJfR29wVmlxSUlpam1TVm9aVlgwbVhESmJURWlGODU1eE5pVnlIZG1lcm44dVpOWktHSThXbHdDbllKVG9mNXByQzNfRlFaaVRVMGh4Z0wybkR0am1ad0NBMnRZQnV5eFNoanhrNVNZcUNwTkM2bGZrLURETjhlSU8ycFJpWTRHNA?oc=5",
+      "outlet": "Wisdom 92.1",
+      "source": "Google News",
+      "published": "2026-11-29T11:29:52.000Z",
+      "first_seen": "2026-12-12T22:02:51.292Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "british",
+      "reports": 1,
+      "related": []
+    },
+    {
       "id": "CAND-Y5bj9vYz01",
       "title": "Airport in western Germany suspends operations for several hours after drone spotted",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVllGTkNpcHVzUlZaaU43cV84SjlZcm9JT3JSQlR2X0NKTmhJSkJfaE1fakUtSVVLSTV5X3gyNGlJQkNubkpLSzlIYm50UHoycG5KYnBLcmJrMktjQzdHcGJDdzBhUWMzQUdrVnh3OWhDNnpqSFBNYm4wUEU0Tng1amFKVWZxajBtblEzSWk2M3d6QkVkRWdvV25pUDUtZTVESV9fa2N6ZUVTZ1piRjFiNGhFR3ZIRW9IdFgxWE9IT0FqS1c3OUhneDdrNHJHc3o1TVphY2lUQmpRQdIB3wFBVV95cUxQak11ZmthelVCU1ZxczNnbE15R2o4dVVPYlhzTHhkNmhBYVBuRjBRb1MxQllnUGtpSEN1bmRMUUlwaS1LaDZpLWVDZjlpTmI0QTlCMFRfMFFMeFF1bmRYM0xsN3EzcHN4WVR4aVJjQUh2cmV4YzhNTzhmQWs4ZndlaGx4ZnZfVUYzOTJSWi1LX3dRemhCeGxDWDluNXRzcGllcWFsS2FzeWgyNW1vbEFnWE5sbVEtTk5TYlhadVJPZnNSWW52UURRbWR2SVJXRDVPQllxOEJCdmNSclhZUF9n?oc=5",
@@ -229,6 +262,19 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-XRwbGFjZS8",
+      "title": "SAFE Perimeter joins JIATF-401 C-UAS marketplace",
+      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/safe-perimeter-joins-jiatf-401-c-uas-marketplace/",
+      "outlet": "Unmanned Airspace",
+      "source": "Unmanned Airspace",
+      "published": "2026-12-12T11:12:39.000Z",
+      "first_seen": "2026-12-12T22:02:51.292Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
     {
       "id": "CAND-LWRyb25lLw",
       "title": "Gangs sentenced for smuggling contraband into UK prisons by drone",
@@ -328,6 +374,19 @@
       "source": "Google News",
       "published": "2026-11-29T12:45:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "CAND-hOQT9vYz01",
+      "title": "US forces reportedly repel suspected Iranian drone incursion at British air base",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWXdDSWFTbXVMbU5oYmYwNFdKeFpRM09mOGRoTmlncURscThCaEtEVEU3YlJfR29wVmlxSUlpam1TVm9aVlgwbVhESmJURWlGODU1eE5pVnlIZG1lcm44dVpOWktHSThXbHdDbllKVG9mNXByQzNfRlFaaVRVMGh4Z0wybkR0am1ad0NBMnRZQnV5eFNoanhrNVNZcUNwTkM2bGZrLURETjhlSU8ycFJpWTRHNA?oc=5",
+      "outlet": "Wisdom 92.1",
+      "source": "Google News",
+      "published": "2026-11-29T11:29:52.000Z",
+      "first_seen": "2026-12-12T22:02:51.292Z",
       "place": null,
       "lat": null,
       "lon": null,
