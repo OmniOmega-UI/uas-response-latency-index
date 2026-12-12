@@ -78,6 +78,7 @@ function parseGDELT(text) {
 const PROGRAM_RX = /\b(drones? as (a )?first responders?|drone first responders?|DFR\b|drone (program|unit|team|fleet|pilot program)|(police|sheriff'?s?|fire|public safety)[- ](department )?drones?|drones? (to|will) (respond|answer) (to )?911|launches? drones?|adds? drones?)/i;
 const PROGRAM_NEG = /\b(ukraine|russia|israel|gaza|iran|china|military|army|navy|pentagon|missile|strike|attack|war|amazon|walmart|zipline|delivery|wing)\b/i;
 const INCIDENT_RX = /\b(drones?|UAS|UAV)\b[\s\S]{0,80}\b(airport|airspace|runway|flights?|stadium|base|prison|power plant|nuclear)\b|\b(airport|airspace|runway|flights?|stadium|base|prison)\b[\s\S]{0,80}\b(drones?|UAS|UAV)\b/i;
+const INCIDENT_NEG = /\b(wins?|awarded|contracts?|orders?|competition|tenders?|seeks?|solicits?|invites?|trials?|exercise|demonstrat\w*|unveils?|launches|showcases?|to build|plans?|funding|raises|acquires?|partners?|partnership|market|webinar|conference|expo)\b/i;
 const INCIDENT_ACT = /\b(closed|closure|shut|halted|suspended|grounded|diverted|delayed|sightings?|spotted|incursions?|intercepted|shot down|jammed|disabled|arrested|charged|counter[- ]drone|C-UAS)\b/i;
 const agencyOf = (t) => /\bsheriff/i.test(t) ? "Sheriff's Office" : /\bfire\b/i.test(t) ? "Fire Department" : /\b(police|PD\b|officers?)\b/i.test(t) ? "Police Department" : "Public Safety";
 const typeOf = (t) => /first responder|DFR\b|911/i.test(t) ? "DFR" : "Municipal UAS";
@@ -111,14 +112,16 @@ const status = [];
 const articles = [];
 for (const s of SOURCES) {
   try {
-    const body = await get(s.url);
+    let body;
+    try { body = await get(s.url); }
+    catch (e) { if (!/429|abort/i.test(String(e.message || e))) throw e; await new Promise(r => setTimeout(r, 8000)); body = await get(s.url); }
     const items = s.kind === "gdelt" ? parseGDELT(body) : parseRSS(body, s.name);
     articles.push(...items);
     status.push({ source: s.name, url: s.url, ok: true, items: items.length });
   } catch (e) {
     status.push({ source: s.name, url: s.url, ok: false, error: String(e.message || e) });
   }
-  await new Promise(r => setTimeout(r, 1200)); // be polite, GDELT rate-limits bursts
+  await new Promise(r => setTimeout(r, s.kind === "gdelt" ? 6000 : 1200)); // GDELT allows about one request every 5 s
 }
 
 // de-duplicate by URL and by normalized title
@@ -155,11 +158,12 @@ const programs = [...progMap.values()].sort((a, b) => Date.parse(b.first_seen) -
 
 // incident candidates (rolling window, review required)
 const prevC = await readJSON(path.join(OUT, "candidates.json"), { candidates: [] });
-const candMap = new Map(prevC.candidates.map(c => [c.url, c]));
+const candMap = new Map((prevC.raw || prevC.candidates).filter(c => !INCIDENT_NEG.test(c.title)).map(c => [c.url, (({ key, reports, related, ...rest }) => rest)(c)]));
 for (const a of uniq) {
   const text = `${a.title}. ${a.summary}`;
   if (!(INCIDENT_RX.test(text) && INCIDENT_ACT.test(text))) continue;
   if (PROGRAM_RX.test(a.title) && !INCIDENT_ACT.test(a.title)) continue;
+  if (INCIDENT_NEG.test(a.title)) continue;
   if (candMap.has(a.url)) continue;
   const c = findCity(text);
   candMap.set(a.url, { id: "CAND-" + Buffer.from(a.url).toString("base64url").slice(-10), title: a.title, url: a.url,
@@ -167,15 +171,28 @@ for (const a of uniq) {
     place: c ? `${c.name}, ${c.st}` : null, lat: c ? c.lat : null, lon: c ? c.lon : null, status: "pending_review" });
 }
 const cutoff = NOW.getTime() - 45 * 86400e3;
-const candidates = [...candMap.values()]
+const placeKey = (title) => {
+  const m = title.match(/([A-Z][\w'’.-]+(?:[\s\/-][A-Z][\w'’.-]+){0,2})\s+(?:International\s+)?(?:Airport|airport|Air Base|air base|Base|Prison|prison|Stadium|stadium)/);
+  if (m) return m[1].replace(/['’]s$/, "").toLowerCase().split(/[\s\/-]/)[0].replace(/[^a-z]/g, "");
+  const n = title.match(/\b(?:in|at|over|near)\s+([A-Z][a-z]+)/);
+  return n ? n[1].toLowerCase() : null;
+};
+const sorted = [...candMap.values()]
   .filter(c => Date.parse(c.published || c.first_seen) >= cutoff)
-  .sort((a, b) => Date.parse(b.published || b.first_seen) - Date.parse(a.published || a.first_seen))
-  .slice(0, 60);
+  .sort((a, b) => Date.parse(b.published || b.first_seen) - Date.parse(a.published || a.first_seen));
+const clusters = [];
+for (const c of sorted) {
+  const k = placeKey(c.title); const tc = Date.parse(c.published || c.first_seen);
+  const hit = k && clusters.find(x => x.key === k && Math.abs(Date.parse(x.published || x.first_seen) - tc) <= 4 * 86400e3);
+  if (hit) { hit.reports += 1; if (hit.related.length < 6) hit.related.push({ title: c.title, url: c.url, outlet: c.outlet }); }
+  else clusters.push({ ...c, key: k, reports: 1, related: [] });
+}
+const candidates = clusters.slice(0, 60);
 
+if (status.every(s => !s.ok)) { console.error("All sources failed; keeping previous data."); process.exit(1); }
 await fs.mkdir(OUT, { recursive: true });
 const meta = { updated_at: NOW.toISOString(), method: "keyword rules + U.S. city gazetteer (no AI)", sources: status, articles_scanned: uniq.length };
 await fs.writeFile(path.join(OUT, "programs.json"), JSON.stringify({ ...meta, new_this_run: newPrograms, programs }, null, 2));
-await fs.writeFile(path.join(OUT, "candidates.json"), JSON.stringify({ ...meta, note: "Possible incidents found in public news. Not part of the graded index until verified.", candidates }, null, 2));
+await fs.writeFile(path.join(OUT, "candidates.json"), JSON.stringify({ ...meta, note: "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.", candidates, raw: sorted.slice(0, 200) }, null, 2));
 console.log(`scanned ${uniq.length} articles · ${programs.length} programs (${newPrograms} new) · ${candidates.length} candidates`);
 for (const s of status) console.log(`${s.ok ? "ok " : "ERR"} ${s.source} ${s.ok ? s.items : s.error}`);
-if (status.every(s => !s.ok)) process.exit(1);
