@@ -172,7 +172,7 @@ const SEED_INCIDENTS = [
     detection_description: "Radar showed unknown tracks south of the outpost; the night crew judged them too far away, too slow, or possibly birds or trash while recovering a U.S. surveillance drone.",
     response_description: "No take-cover order was issued. Three soldiers were killed and more than 40 wounded. Latency lived in the decision stage: the threat was on a screen but never assessed.",
     source: "Stars and Stripes (2025), Army investigation report" },
-  { id: "UAS-002", date: "2024-01-01", domain: "civilian", location: "Chula Vista, California (DFR program)", lat: 32.6401, lon: -117.0842, incident_type: "drone_as_first_responder",
+  { id: "UAS-002", date: "2018-10-01", date_label: "2018–present (program avg.)", domain: "civilian", location: "Chula Vista, California (DFR program)", lat: 32.6401, lon: -117.0842, incident_type: "drone_as_first_responder",
     detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 110, band: "A", within_window: "yes", outcome: "no_harm", triad_lens: "accelerationist",
     latency_basis: "Average drone arrival after the 911 call, about 110 seconds (about 93 seconds when first on scene).",
     detection_description: "Teleoperators listen to live 911 calls and launch before dispatch is complete.",
@@ -289,9 +289,9 @@ const LeafletMap = ({ id, center, zoom, markers, heatmap, viewMode = "markers", 
     if (!ref.current || mapRef.current) return;
     const map = L.map(ref.current, { zoomControl: true, attributionControl: true })
       .setView(center, zoom);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap, &copy; CARTO',
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
     }).addTo(map);
     mapRef.current = map;
     layerRef.current = L.layerGroup().addTo(map);
@@ -1249,7 +1249,7 @@ function LatencyCompressionTimeline({ incidents }) {
         domain: i.domain,
         within_window: i.within_window,
         band: i.band || bandOf(i.total_latency_s, i.domain),
-        date: d.toISOString().slice(0, 10),
+        date: i.date_label || d.toISOString().slice(0, 10),
       };
       if (i.domain === "defense") defense.push(point);
       else if (i.domain === "civilian") civilian.push(point);
@@ -1527,12 +1527,14 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const triadStats = (lens) => {
     const subset = incidents.filter(i => i.triad_lens === lens);
     if (!subset.length) return { count: 0, avg: 0, outcomes: {}, positive: 0 };
-    const tsub = subset.filter(i => isNum(i.total_latency_s));
-    const avg = tsub.length ? tsub.reduce((a, b) => a + b.total_latency_s, 0) / tsub.length : null;
+    const tv = subset.filter(i => isNum(i.total_latency_s)).map(i => i.total_latency_s).sort((a, b) => a - b);
+    const avg = tv.length ? (tv.length % 2 ? tv[(tv.length - 1) / 2] : (tv[tv.length / 2 - 1] + tv[tv.length / 2]) / 2) : null;
+    const within = subset.filter(i => i.within_window === "yes").length;
+    const untimed = subset.length - tv.length;
     const outcomes = subset.reduce((acc, i) => { acc[i.outcome] = (acc[i.outcome] || 0) + 1; return acc; }, {});
     const positive = subset.filter(i => i.outcome === "threat_neutralized" || i.outcome === "no_harm").length;
     const escapedOrUnknown = subset.filter(i => i.outcome === "threat_escaped" || i.outcome === "unknown").length;
-    return { count: subset.length, avg, outcomes, positive, escapedOrUnknown };
+    return { count: subset.length, avg, outcomes, positive, escapedOrUnknown, within, untimed };
   };
   const accel = triadStats("accelerationist");
   const safety = triadStats("safetyist");
@@ -1683,7 +1685,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
           <table className="w-full text-sm">
             <thead className="bg-[#1a1a1a]">
               <tr>
-                {["Incident ID","Location","Domain","Current Latency (s)","Agentic Estimate (s)","Seconds Saved","Meets Window"].map(h => (
+                {["Incident ID","Location","Domain","Current Latency","Agentic Estimate","Time Saved","Meets Window"].map(h => (
                   <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{h}</th>
                 ))}
               </tr>
@@ -1694,9 +1696,9 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                   <td className="px-3 py-2 mono text-white">{r.id}</td>
                   <td className="px-3 py-2 mono">{safe(r.location)}</td>
                   <td className="px-3 py-2 mono">{safe(r.domain)}</td>
-                  <td className="px-3 py-2 mono">{num(r.total_latency_s, 1)}</td>
-                  <td className="px-3 py-2 mono">{num(r.agentic_estimate, 1)}</td>
-                  <td className="px-3 py-2 mono">{num(r.seconds_saved, 1)}</td>
+                  <td className="px-3 py-2 mono">{isNum(r.total_latency_s) ? fmtDur(r.total_latency_s) : "no response"}</td>
+                  <td className="px-3 py-2 mono">{fmtDur(r.agentic_estimate)}</td>
+                  <td className="px-3 py-2 mono">{fmtDur(r.seconds_saved)}</td>
                   <td className={`px-3 py-2 mono ${r.meets_window === "yes" ? "text-green-400" : "text-red-400"}`}>{r.meets_window}</td>
                 </tr>
               ))}
@@ -1752,7 +1754,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                       </button>
                     </td>
                     <td className="px-3 py-2 mono text-white">{i.id}</td>
-                    <td className="px-3 py-2 mono">{safe(i.date)}</td>
+                    <td className="px-3 py-2 mono">{safe(i.date_label || i.date)}</td>
                     <td className="px-3 py-2 mono">{safe(i.domain)}</td>
                     <td className="px-3 py-2 mono">{safe(i.location)}</td>
                     <td className="px-3 py-2 mono">{safe(i.incident_type)}</td>
@@ -1790,15 +1792,15 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
               key: "accelerationist",
               label: "Accelerationist",
               stats: accel,
-              finding: accel.avg < 30
-                ? "Consistent with accelerationist expectations."
-                : "Capability improvements did not produce fast response, suggesting coordination gaps remain.",
+              finding: accel.count
+                ? `${accel.within} of ${accel.count} accelerationist-tagged incident${accel.count === 1 ? "" : "s"} responded inside the domain window; speed came from workflow redesign rather than better sensors.`
+                : "No accelerationist-tagged incidents yet.",
             },
             {
               key: "safetyist",
               label: "Safetyist",
               stats: safety,
-              finding: `Safety-oriented responses achieved ${safety.count ? num((safety.positive/safety.count)*100, 1) : "Unknown"}% positive outcomes but averaged ${safety.count ? num(safety.avg, 1) : "Unknown"} seconds.`,
+              finding: `Safety-oriented responses achieved ${safety.count ? num((safety.positive/safety.count)*100, 1) : "Unknown"}% positive outcomes but took a median of ${fmtDur(safety.avg)} to resolve.`,
             },
             {
               key: "skeptic",
@@ -1811,7 +1813,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
               <details>
                 <summary className="px-4 py-3 flex items-center justify-between text-white">
                   <span className="font-medium">{s.label}</span>
-                  <span className="text-xs text-gray-400">avg {num(s.stats.avg, 1)}s · n={s.stats.count}</span>
+                  <span className="text-xs text-gray-400">median {isNum(s.stats.avg) ? fmtDur(s.stats.avg) : "n/a"}{s.stats.untimed ? ` · ${s.stats.untimed} with no response` : ""} · n={s.stats.count}</span>
                 </summary>
                 <div className="px-4 pb-4 text-sm text-gray-300 space-y-2 border-t border-[#222]">
                   <div className="pt-3">
