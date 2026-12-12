@@ -1,0 +1,368 @@
+{
+  "updated_at": "2026-12-12T05:37:45.397Z",
+  "method": "keyword rules + U.S. city gazetteer (no AI)",
+  "sources": [
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 45
+    },
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=police%20drone%20program%20launches+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 57
+    },
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=fire%20department%20drone%20program+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 64
+    },
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 48
+    },
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=counter-drone%20incident+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 51
+    },
+    {
+      "source": "DroneLife",
+      "url": "https://dronelife.com/feed/",
+      "ok": true,
+      "items": 10
+    },
+    {
+      "source": "sUAS News",
+      "url": "https://www.suasnews.com/feed/",
+      "ok": true,
+      "items": 10
+    },
+    {
+      "source": "Unmanned Airspace",
+      "url": "https://www.unmannedairspace.info/feed/",
+      "ok": true,
+      "items": 10
+    },
+    {
+      "source": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22police%20drone%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
+      "ok": false,
+      "error": "HTTP 429"
+    },
+    {
+      "source": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
+      "ok": true,
+      "items": 38
+    }
+  ],
+  "articles_scanned": 274,
+  "new_this_run": 13,
+  "programs": [
+    {
+      "city": "Renton",
+      "state": "WA",
+      "lat": 47.4829,
+      "lon": -122.2171,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "Renton Reporter",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWWYyUVEzd3E4TXJxeW1CZzFHWWRZMWJ1bXAtTVE5RFNuWkpCZ0VaVVpTcXZ4dGstRU9GWGUzeUwzNkVIaEVGTHFmYTI0QTJGNWRuZUFRZmRWWldBQXlHNFdGSVdrekxGR2xUbUJROEZsRlc0Q0ZZUl9mcXc3dWZJVE13WTFVLXhDLTU5bUlaOW5peGZfYzllWjlfUnk?oc=5",
+      "title": "Renton Police launch drone as first responder program",
+      "published": "2026-12-03T01:31:27.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Renton Police launch drone as first responder program",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWWYyUVEzd3E4TXJxeW1CZzFHWWRZMWJ1bXAtTVE5RFNuWkpCZ0VaVVpTcXZ4dGstRU9GWGUzeUwzNkVIaEVGTHFmYTI0QTJGNWRuZUFRZmRWWldBQXlHNFdGSVdrekxGR2xUbUJROEZsRlc0Q0ZZUl9mcXc3dWZJVE13WTFVLXhDLTU5bUlaOW5peGZfYzllWjlfUnk?oc=5",
+          "outlet": "Renton Reporter",
+          "published": "2026-12-03T01:31:27.000Z"
+        }
+      ]
+    },
+    {
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.7157,
+      "lon": -117.1647,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "NBC 7 San Diego",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaTFiaGpqaVRBS2l6My1jamtaME1qb1FCMkpCWV96bVdnUDRpRVpYMVk4eVp4SzhSRkNRVnVBdkVLcURzSWs1Vy1fQlpqOTRPWlZWenlxRjdfcllucmdIVDROdmdCdHd3dTNoT2x5NHlmZ1A0X3AtcXdmTlFwbklESHZMR25VRzJJTUtkNVJpOXZTMjl1U1ZYNlk1aDdMRkZTNFNTcjRFTUhqZGthdm9OM3BfZ9IBuwFBVV95cUxOdzA0Z05qX1FYODFIODhuWFZwNG9kb2lYWW1RdDhab09jRzhjT0dGTWNrY1Vpc05HdXRVNkNlUExMTjBCV2x4VXMzSXp2OGJFVTdoVlhINnJVY2VIRFhFVFNCZXVQZDR3QmhaY2pDaFZ5cWtxNDBhbFZMQ0xEM0MycTd4SlVybDcwYVFJR2pyTjVJZ1hDZkN4MzJKRUlFSzExcVlmV1liMWpVWWdNMmtaWnF2a3ZMdk04eWJZ?oc=5",
+      "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
+      "published": "2026-12-10T00:52:28.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaTFiaGpqaVRBS2l6My1jamtaME1qb1FCMkpCWV96bVdnUDRpRVpYMVk4eVp4SzhSRkNRVnVBdkVLcURzSWs1Vy1fQlpqOTRPWlZWenlxRjdfcllucmdIVDROdmdCdHd3dTNoT2x5NHlmZ1A0X3AtcXdmTlFwbklESHZMR25VRzJJTUtkNVJpOXZTMjl1U1ZYNlk1aDdMRkZTNFNTcjRFTUhqZGthdm9OM3BfZ9IBuwFBVV95cUxOdzA0Z05qX1FYODFIODhuWFZwNG9kb2lYWW1RdDhab09jRzhjT0dGTWNrY1Vpc05HdXRVNkNlUExMTjBCV2x4VXMzSXp2OGJFVTdoVlhINnJVY2VIRFhFVFNCZXVQZDR3QmhaY2pDaFZ5cWtxNDBhbFZMQ0xEM0MycTd4SlVybDcwYVFJR2pyTjVJZ1hDZkN4MzJKRUlFSzExcVlmV1liMWpVWWdNMmtaWnF2a3ZMdk04eWJZ?oc=5",
+          "outlet": "NBC 7 San Diego",
+          "published": "2026-12-10T00:52:28.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Knoxville",
+      "state": "TN",
+      "lat": 35.9606,
+      "lon": -83.9207,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "WBIR",
+      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPZkx2RXNkb19RT0E5bTViUW83ajBiVUtXdWhLVEVHTHZQSG1MaklXNEcxRE53bG53NnFaR050RXBvRHdfWmxzX1RKdmdrZGJtLWUxUTByN1A3TkdUU19VTDBYMi1VanZMRUJYMU9wT0dDeERoUWZsSXZQd1lKTXR6cXhXUTh3bHd3bThFSm1jZHRpT21QQjFmb1l6cXF3ZzJxejJZSHh5TndJQURhT091dmwya29wcHY0S3NMdVFVY2NBSVVwcFM2RFFxSjZWNWpueWsyVTJKdzE3eUFBcE16bGNNdDN1Q2c0T3ZZU1VrZ3MzZw?oc=5",
+      "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
+      "published": "2026-12-03T08:00:00.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPZkx2RXNkb19RT0E5bTViUW83ajBiVUtXdWhLVEVHTHZQSG1MaklXNEcxRE53bG53NnFaR050RXBvRHdfWmxzX1RKdmdrZGJtLWUxUTByN1A3TkdUU19VTDBYMi1VanZMRUJYMU9wT0dDeERoUWZsSXZQd1lKTXR6cXhXUTh3bHd3bThFSm1jZHRpT21QQjFmb1l6cXF3ZzJxejJZSHh5TndJQURhT091dmwya29wcHY0S3NMdVFVY2NBSVVwcFM2RFFxSjZWNWpueWsyVTJKdzE3eUFBcE16bGNNdDN1Q2c0T3ZZU1VrZ3MzZw?oc=5",
+          "outlet": "WBIR",
+          "published": "2026-12-03T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Naperville",
+      "state": "IL",
+      "lat": 41.7859,
+      "lon": -88.1473,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "Chicago Tribune",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMFp0X0l1bHgzRExiRkVQUzJoeUpzdHNNZ1BxVmVnejlEX0p6aDQwb2V4YUVLbDQweEJUQm1OR0lJM0ZFeHNOSGU3OHA3UktqYzJiNDUwTWFCZDlXeThuaXkwU21PYTBOU0ZuME1GWjR5UmN5Q09VOWsyZWVJVjE0RnVFSkJ1M1Z1S0E?oc=5",
+      "title": "Naperville police to launch Drone as First Responder program",
+      "published": "2026-12-10T19:24:58.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Naperville Police to Launch Drone First Responder Program by Early Summer 2027",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc3hLY0NrV1JKZ29SSDR1QzJWaEh5SHFlUE5zS2lQTTFjWEp5NzJERG90d2g2RmpOd1N0VzFZU0FaVzZfM1pjRGJ2TTlDRFBQNFU3Z05NLVFrcy11OUo0aGY2Ul90amQ4Tm1BZU13VTIyc1hUU0tFZS1fT2FhenBKNWJsTTdyU09maXV4Y0g3VEJ6ZE5COWJlZU9PaDRnQnR6Y1RCSDR3?oc=5",
+          "outlet": "Wisevoter",
+          "published": "2026-12-10T19:42:00.000Z"
+        },
+        {
+          "title": "Naperville police to launch Drone as First Responder program",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMFp0X0l1bHgzRExiRkVQUzJoeUpzdHNNZ1BxVmVnejlEX0p6aDQwb2V4YUVLbDQweEJUQm1OR0lJM0ZFeHNOSGU3OHA3UktqYzJiNDUwTWFCZDlXeThuaXkwU21PYTBOU0ZuME1GWjR5UmN5Q09VOWsyZWVJVjE0RnVFSkJ1M1Z1S0E?oc=5",
+          "outlet": "Chicago Tribune",
+          "published": "2026-12-10T19:24:58.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Bryan",
+      "state": "TX",
+      "lat": 30.6744,
+      "lon": -96.37,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "KWKT - FOX 44",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPOURZRXMwVENKVVJFZ013em1zeG4yMHp3Rnd1QkdBMkdHaUwtZ1FwZXdLQkdmbjg0S0tXaW1Tb1NoTl9aRndMY2Z6VmZWTXdGMFp5Mjh3TmlJdnlKXzBUTkJybGdmVnRUR1VaQmt4YW10dG85ZXRqdnJ2R3c1bU05M2Q4SElBTmdRT0tSUVcwNFEtelFhWVBld1dJM3pSMHJhbnZUMWNfWXJMazEx0gGyAUFVX3lxTE5fNzBsdElnc3NyY1VoRl83NFVHUV9YbklNLVBUWGlGSXJfTTdGTTA1T3lHMU5uTW96OERDaU5CYmJmQVFTT3RVcHRWLXgwUzhtNTg3TUUyMXZIbEdheVplZDJoVjVKWG9QeElsbGdFaTlXWGlBN3llZ3lzdFB5WjJXRlhNSGdGSW9CSXB5eUZsbUdIaXplN2FCR280Q0F6Ylc0SkI0N3NRRVN3SFREN3Z1aHc?oc=5",
+      "title": "Bryan Police to introduce Drone As First Responder program",
+      "published": "2026-12-09T17:17:51.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Bryan police will launch four-drone first responder program in 2027",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTzQ5N3l0ZVl0M3haR2dIWUVzM2xCNHdwdnlXNmZZckowdHNnYnBZRnhSZENpcGZPY0JXeWxQUWh0QlVBbWg2REZ6RjdzY0RxQzYzSmhvcWtfZjFNZWtka0FaWnFkTS1DckNFMG1aOUZ4Tl9fb0tGTnczbnVTTy1LcGZjNnUxRGNtc0tITmtSOS1mbWlvSmdEQUgyUjJ0dw?oc=5",
+          "outlet": "KBTX News 3",
+          "published": "2026-12-09T18:14:00.000Z"
+        },
+        {
+          "title": "Bryan Police to introduce Drone As First Responder program",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPOURZRXMwVENKVVJFZ013em1zeG4yMHp3Rnd1QkdBMkdHaUwtZ1FwZXdLQkdmbjg0S0tXaW1Tb1NoTl9aRndMY2Z6VmZWTXdGMFp5Mjh3TmlJdnlKXzBUTkJybGdmVnRUR1VaQmt4YW10dG85ZXRqdnJ2R3c1bU05M2Q4SElBTmdRT0tSUVcwNFEtelFhWVBld1dJM3pSMHJhbnZUMWNfWXJMazEx0gGyAUFVX3lxTE5fNzBsdElnc3NyY1VoRl83NFVHUV9YbklNLVBUWGlGSXJfTTdGTTA1T3lHMU5uTW96OERDaU5CYmJmQVFTT3RVcHRWLXgwUzhtNTg3TUUyMXZIbEdheVplZDJoVjVKWG9QeElsbGdFaTlXWGlBN3llZ3lzdFB5WjJXRlhNSGdGSW9CSXB5eUZsbUdIaXplN2FCR280Q0F6Ylc0SkI0N3NRRVN3SFREN3Z1aHc?oc=5",
+          "outlet": "KWKT - FOX 44",
+          "published": "2026-12-09T17:17:51.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Avondale",
+      "state": "AZ",
+      "lat": 33.4356,
+      "lon": -112.3496,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "KTAR News 92.3 FM",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5nUkN4MmhPZGY3YW5UbzJUMzU1emRLQ21kXzFlV3hyZjJOcnJMUGxPV25UNVZDZVc0b0kxYVhJdzhndWlSRjJ3LWZaNjJtSGlxSDc2ajBHLUNlYnZKMjVucklrRVVtMm10OWFz?oc=5",
+      "title": "Avondale police announces implementation of drone program",
+      "published": "2026-11-29T08:00:00.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Avondale police announces implementation of drone program",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5nUkN4MmhPZGY3YW5UbzJUMzU1emRLQ21kXzFlV3hyZjJOcnJMUGxPV25UNVZDZVc0b0kxYVhJdzhndWlSRjJ3LWZaNjJtSGlxSDc2ajBHLUNlYnZKMjVucklrRVVtMm10OWFz?oc=5",
+          "outlet": "KTAR News 92.3 FM",
+          "published": "2026-11-29T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Killeen",
+      "state": "TX",
+      "lat": 31.1171,
+      "lon": -97.7278,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "KWKT - FOX 44",
+      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLW9WenJOZE9vYVlHS1VrV05IWmpQbk8wbGVIaHlUU1ROLUZueVJGTF9NeXpmdjdzMVptLW80S3BUUTAtdUp5UC1sZXJBcUNkV3FoNmFPZXVwWTdUSzJ2VDhaV0Q1TVh0TlRkWXE2aHBpbnpnLU5Yei03UTNMem10WnZfUnZrNlpUUlVqQXM1Y1RRc0JXWEN4d1ZVbjBRN3lvNXFlR2xkOEdYanoyakhhNFVRYm9pTXBxVC1ndFFwMFfSAcYBQVVfeXFMTXpoRXRsT0VwRFo2bFk2TTY3eXhPd01CaV9yejA2U0JqUVMzTmh0ZnJVNFJwREJVRmpLV216ME5lc05mbW1rc1Z2b094UXJwYzJmWXZnRDRtcmRHdmNUY2xWX1NudzhzSWxPdzNzUUdfZy04Vy1OZk9PZUpTdkpTa29NdWRqQzYwWUVROUtJZ3ZmeDZ4X3ozSkFyM3BoclI2M1BfekJGX21pZlZJdGJkd3A1N3ZZMTF0SkQ3TTJESmxXdjI4cGdR?oc=5",
+      "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
+      "published": "2026-12-10T20:16:37.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLW9WenJOZE9vYVlHS1VrV05IWmpQbk8wbGVIaHlUU1ROLUZueVJGTF9NeXpmdjdzMVptLW80S3BUUTAtdUp5UC1sZXJBcUNkV3FoNmFPZXVwWTdUSzJ2VDhaV0Q1TVh0TlRkWXE2aHBpbnpnLU5Yei03UTNMem10WnZfUnZrNlpUUlVqQXM1Y1RRc0JXWEN4d1ZVbjBRN3lvNXFlR2xkOEdYanoyakhhNFVRYm9pTXBxVC1ndFFwMFfSAcYBQVVfeXFMTXpoRXRsT0VwRFo2bFk2TTY3eXhPd01CaV9yejA2U0JqUVMzTmh0ZnJVNFJwREJVRmpLV216ME5lc05mbW1rc1Z2b094UXJwYzJmWXZnRDRtcmRHdmNUY2xWX1NudzhzSWxPdzNzUUdfZy04Vy1OZk9PZUpTdkpTa29NdWRqQzYwWUVROUtJZ3ZmeDZ4X3ozSkFyM3BoclI2M1BfekJGX21pZlZJdGJkd3A1N3ZZMTF0SkQ3TTJESmxXdjI4cGdR?oc=5",
+          "outlet": "KWKT - FOX 44",
+          "published": "2026-12-10T20:16:37.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.1659,
+      "lon": -86.7844,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "Tennessee Conservative",
+      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxON0pQdUE2OHJjV0xuX0JlTUZoamNUN0lGZHoweC1SLUl6Wkl5WWQxMENMZFF3R1RIUTM5MDhDQVZXNFJTZ3VJT1Z2YURhR2hlQW1DaUc1MlhHbjlXVW5OVFRqRm5yanJqWlNxZkZXaDBtcTFjRVZkbXk2aUhEZzd6bGIyMnZON2F1bkJPWTRleFFnUURnRkJJa2I5YVFwV0RzTjA2ZTFoN09CNHF2RmZfMk5vNVdFVjl6ZEtWNG5DcVFBZw?oc=5",
+      "title": "Nashville Police Seeking Drones As First Responder Program Expansion After Test Phase",
+      "published": "2026-12-01T19:04:32.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Nashville Police Seeking Drones As First Responder Program Expansion After Test Phase",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxON0pQdUE2OHJjV0xuX0JlTUZoamNUN0lGZHoweC1SLUl6Wkl5WWQxMENMZFF3R1RIUTM5MDhDQVZXNFJTZ3VJT1Z2YURhR2hlQW1DaUc1MlhHbjlXVW5OVFRqRm5yanJqWlNxZkZXaDBtcTFjRVZkbXk2aUhEZzd6bGIyMnZON2F1bkJPWTRleFFnUURnRkJJa2I5YVFwV0RzTjA2ZTFoN09CNHF2RmZfMk5vNVdFVjl6ZEtWNG5DcVFBZw?oc=5",
+          "outlet": "Tennessee Conservative",
+          "published": "2026-12-01T19:04:32.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Joliet",
+      "state": "IL",
+      "lat": 41.5252,
+      "lon": -88.0834,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "The Times Weekly",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPN1Jsc1dIdWxKX0ZkX2UtU3ZBYmlUZDBlNVVYSmdaRGNTZF9YWmNSNE9yUkhJczF6Y2RkNU1rMEI2Q0xtX1B4WXN0N0xmVUNlVUI0SDBjaTN5cWUxenVFWlZibEFrYWpmZE43MUVLVEZOWEpzQnJxd2VQYUZZbk9vQmVqQXc0U0F0MjllMWlHWGIzaWZXamNoZmZqV283NDVneTNlNE1nR3N0TXYtcXk4b3BrbWxzeWpVelZYS3FHcHRoVW56WkpNZjVkVTBieXZHLWM5dExn?oc=5",
+      "title": "Joliet police drone program heads to City Council; council ends two hospital-area TIF districts",
+      "published": "2026-12-02T17:27:28.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Joliet police drone program heads to City Council; council ends two hospital-area TIF districts",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPN1Jsc1dIdWxKX0ZkX2UtU3ZBYmlUZDBlNVVYSmdaRGNTZF9YWmNSNE9yUkhJczF6Y2RkNU1rMEI2Q0xtX1B4WXN0N0xmVUNlVUI0SDBjaTN5cWUxenVFWlZibEFrYWpmZE43MUVLVEZOWEpzQnJxd2VQYUZZbk9vQmVqQXc0U0F0MjllMWlHWGIzaWZXamNoZmZqV283NDVneTNlNE1nR3N0TXYtcXk4b3BrbWxzeWpVelZYS3FHcHRoVW56WkpNZjVkVTBieXZHLWM5dExn?oc=5",
+          "outlet": "The Times Weekly",
+          "published": "2026-12-02T17:27:28.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Bellevue",
+      "state": "WA",
+      "lat": 47.6104,
+      "lon": -122.2007,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "Downtown Bellevue Network",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeFlrbjBHVDhmV09qU21VejFsaWh6aFk3SlNtcWJKajY1VTRXN0ZocFM2Z09WRV90OFMzcjMwWlhZX2xwbERCeVQ1NGh2OUtmX0I3ckx3Y0hNakx4TkplVF9qWkxWQ3JuV1RTdmw0UGUzVEpIM3BWNGRVTFltTW81WGRhX0Z2TVBtMTd6WVYxSHh0cnM1dGNUbDBGdEk1QkNwMGZsSFROWQ?oc=5",
+      "title": "Bellevue Police Drones Will Start Flying to Emergency Calls Within Days",
+      "published": "2026-12-09T19:39:58.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Bellevue Police Drones Will Start Flying to Emergency Calls Within Days",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeFlrbjBHVDhmV09qU21VejFsaWh6aFk3SlNtcWJKajY1VTRXN0ZocFM2Z09WRV90OFMzcjMwWlhZX2xwbERCeVQ1NGh2OUtmX0I3ckx3Y0hNakx4TkplVF9qWkxWQ3JuV1RTdmw0UGUzVEpIM3BWNGRVTFltTW81WGRhX0Z2TVBtMTd6WVYxSHh0cnM1dGNUbDBGdEk1QkNwMGZsSFROWQ?oc=5",
+          "outlet": "Downtown Bellevue Network",
+          "published": "2026-12-09T19:39:58.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Bristol",
+      "state": "TN",
+      "lat": 36.5951,
+      "lon": -82.1887,
+      "agency": "Fire Department",
+      "program_type": "Municipal UAS",
+      "source_name": "WJHL",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOWdyLUswOHhveFdhWVVCX2dHNkVzaHlkT21sQmtITVpzczlxNGI5OUlwd0pYUmlxbTN3eG9jQXBjcWV2UDZoTWlhMTV3Umd3VXZKRDF5T19NRDVSblBwTi1uQUM3cVl1eGpIaHBIRnRPV0pEYjFoR21yRmFGZmpJTk5iWi01WXp0NFJYcXd3ZVRTeGpmQVRvYmhHU050em9C0gGmAUFVX3lxTE5PZW0tOUtPUURJTDZJcXJEdkFaV2FwVnNJOUFRVHdfVHFJRTY4UFNleXBQZnoyV2RkU1R2V1ZNZjh6bnRZRGRjUEJSU2p6TW1vNzdRb1d3eUV4UmhlQl9lUGlIUFM5b1N3UVFKSDRzYUJ1VHVISDhxdUhMazgwT2x3MDJwa0tteXpMdGEyaXBMWnQ4a1BlNWFQNU1KZEtPeUY0R0JiTFE?oc=5",
+      "title": "‘Game changing’ drone program launched by Bristol, TN Fire Department",
+      "published": "2026-12-12T03:39:24.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "‘Game changing’ drone program launched by Bristol, TN Fire Department",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOWdyLUswOHhveFdhWVVCX2dHNkVzaHlkT21sQmtITVpzczlxNGI5OUlwd0pYUmlxbTN3eG9jQXBjcWV2UDZoTWlhMTV3Umd3VXZKRDF5T19NRDVSblBwTi1uQUM3cVl1eGpIaHBIRnRPV0pEYjFoR21yRmFGZmpJTk5iWi01WXp0NFJYcXd3ZVRTeGpmQVRvYmhHU050em9C0gGmAUFVX3lxTE5PZW0tOUtPUURJTDZJcXJEdkFaV2FwVnNJOUFRVHdfVHFJRTY4UFNleXBQZnoyV2RkU1R2V1ZNZjh6bnRZRGRjUEJSU2p6TW1vNzdRb1d3eUV4UmhlQl9lUGlIUFM5b1N3UVFKSDRzYUJ1VHVISDhxdUhMazgwT2x3MDJwa0tteXpMdGEyaXBMWnQ4a1BlNWFQNU1KZEtPeUY0R0JiTFE?oc=5",
+          "outlet": "WJHL",
+          "published": "2026-12-12T03:39:24.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Pueblo",
+      "state": "CO",
+      "lat": 38.2544,
+      "lon": -104.6091,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "DroneXL",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQd3QzMjgxWWVZYnI2dmJJaUlPNzZ5N01MSXVoQmtiTDBDaDJXX0VDMkJIR2lXQWxDb2VONk9BS2wtY2NYUEZJRW96VmtzbU8yQVN3MDVtcXJ2dndlZ3hSRFFjNVl5bG9fNUNJOTVWUVA4UHV1RzRTbWd0ZnUtWWVPNXQyYTJkYldURkxfag?oc=5",
+      "title": "Pueblo Police Drone Finds 3 People and a Bearded Dragon Lost in Smoke",
+      "published": "2026-12-06T12:36:00.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Pueblo Police Drone Finds 3 People and a Bearded Dragon Lost in Smoke",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQd3QzMjgxWWVZYnI2dmJJaUlPNzZ5N01MSXVoQmtiTDBDaDJXX0VDMkJIR2lXQWxDb2VONk9BS2wtY2NYUEZJRW96VmtzbU8yQVN3MDVtcXJ2dndlZ3hSRFFjNVl5bG9fNUNJOTVWUVA4UHV1RzRTbWd0ZnUtWWVPNXQyYTJkYldURkxfag?oc=5",
+          "outlet": "DroneXL",
+          "published": "2026-12-06T12:36:00.000Z"
+        }
+      ]
+    },
+    {
+      "city": "Apple Valley",
+      "state": "CA",
+      "lat": 34.5008,
+      "lon": -117.1859,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "Limitless Media News",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQR1lyRFZTRWoyTFJ5al9Eck1ac1VXNEl5UTFLOExtVm9YWXpncEZ3ZU5SRVRGYVpZMG5kdnFTSU0tNWxmZm9LZnNlTlUyeTktMkhYZ1pPMmE3R2dLRGVyWVA5c3NoUjZ2WXEzTk1UeUczNl9naGpSdDFwb2pOaHFBM1Vwa0VsU1Q5VS1QTQ?oc=5",
+      "title": "Apple Valley Police Propose $35,000 Drone Program for 2027, City Council to Revisit Proposal December 22",
+      "published": "2026-12-09T14:15:26.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:37:45.397Z",
+      "mentions": [
+        {
+          "title": "Apple Valley Police Propose $35,000 Drone Program for 2027, City Council to Revisit Proposal December 22",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQR1lyRFZTRWoyTFJ5al9Eck1ac1VXNEl5UTFLOExtVm9YWXpncEZ3ZU5SRVRGYVpZMG5kdnFTSU0tNWxmZm9LZnNlTlUyeTktMkhYZ1pPMmE3R2dLRGVyWVA5c3NoUjZ2WXEzTk1UeUczNl9naGpSdDFwb2pOaHFBM1Vwa0VsU1Q5VS1QTQ?oc=5",
+          "outlet": "Limitless Media News",
+          "published": "2026-12-09T14:15:26.000Z"
+        }
+      ]
+    }
+  ]
+}
