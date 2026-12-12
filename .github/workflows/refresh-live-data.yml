@@ -23,6 +23,11 @@ jobs:
           node-version: "20"
       - name: Collect public news and update data/live
         run: node scripts/refresh.mjs
+        env:
+          # Optional. When this repository secret exists, Claude reads each new item and
+          # extracts reported response times; leave it unset to stay fully keyless.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_MAX_ITEMS: "20"
       - name: Commit if anything changed
         run: |
           git config user.name "uas-index-bot"

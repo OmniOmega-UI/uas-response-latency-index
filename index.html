@@ -1516,12 +1516,12 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         setLiveMeta(p);
         setPrograms(prev => {
           const seen = new Set(prev.map(x => `${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`));
-          const add = p.programs.filter(x => !seen.has(`${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`))
-            .map(x => ({ ...x, extracted_at: x.published || x.first_seen, live: true, avg_response_min: null }));
+          const add = p.programs.filter(x => !x.hidden).filter(x => !seen.has(`${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`))
+            .map(x => ({ ...x, extracted_at: x.published || x.first_seen, live: true, avg_response_min: typeof x.reported_response_seconds === "number" ? Math.round(x.reported_response_seconds / 6) / 10 : null }));
           return [...prev, ...add];
         });
       }
-      if (c && Array.isArray(c.candidates)) setCandidates(c.candidates);
+      if (c && Array.isArray(c.candidates)) setCandidates(c.candidates.filter(x => !x.hidden));
     })();
     return () => { alive = false; };
   }, []);
@@ -1776,7 +1776,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
               { key: "state",           label: "State" },
               { key: "agency",          label: "Agency" },
               { key: "program_type",    label: "Program Type" },
-              { key: "avg_response_min",label: "Avg Response (min)", render: r => r.avg_response_min == null ? "Unknown" : Number(r.avg_response_min).toFixed(2) },
+              { key: "avg_response_min",label: "Avg Response (min)", render: r => r.avg_response_min == null ? "Unknown" : `${Number(r.avg_response_min).toFixed(1)}${r.ai && r.reported_response_seconds != null ? " (AI-read, unverified)" : ""}` },
               { key: "source_name",     label: "Source", render: r => <a href={r.source_url || programSourceUrl(r)} target="_blank" rel="noreferrer" className="text-red-400 hover:text-red-300 underline">{safe(r.source_name)}</a> },
               { key: "extracted_at",    label: "Added", render: r => r.extracted_at ? formatTimestamp(r.extracted_at) : "seed list" },
             ]}
@@ -1892,6 +1892,13 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                   <a href={c.url} target="_blank" rel="noreferrer" className="text-gray-100 hover:text-white underline decoration-[#55565b] flex-1 min-w-[240px]">{c.title}</a>
                   <span className="text-xs text-gray-400">{c.outlet}{c.place ? ` · ${c.place}` : ""}{c.reports > 1 ? ` · ${c.reports} reports` : ""}</span>
                   <span className="text-[10px] uppercase tracking-wider text-yellow-300 border border-yellow-800 rounded px-1">pending</span>
+                  {c.ai && (c.ai.suggested_band || c.ai.summary) ? (
+                    <div className="w-full pl-[104px] text-xs text-gray-400">
+                      {c.ai.suggested_band ? <span className="mono text-white mr-2">AI-suggested Band {c.ai.suggested_band}{c.ai.domain ? ` (${c.ai.domain})` : ""}</span> : null}
+                      {c.ai.band_basis || c.ai.summary}
+                      {c.ai.evidence_quote ? <span className="text-gray-500"> · “{c.ai.evidence_quote}”</span> : null}
+                    </div>
+                  ) : null}
                 </li>
               ))}
             </ul>

@@ -190,8 +190,113 @@ for (const c of sorted) {
 const candidates = clusters.slice(0, 60);
 
 if (status.every(s => !s.ok)) { console.error("All sources failed; keeping previous data."); process.exit(1); }
+
+// ---------------- optional: Claude reads each new item (only if ANTHROPIC_API_KEY is set) ----------------
+// Extracts reported response times and suggests a latency band. Everything it adds is labeled
+// "AI-suggested, unverified" in the app; nothing enters the graded index without review.
+const KEY = process.env.ANTHROPIC_API_KEY || "";
+const MODELS = [process.env.ANTHROPIC_MODEL, "claude-haiku-5-5", "claude-haiku-4-5"].filter(Boolean);
+const AI_LIMIT = Number(process.env.AI_MAX_ITEMS || 20);
+let aiCalls = 0, aiErrors = 0, aiModel = null;
+
+async function articleText(url) {
+  try {
+    const html = await get(url, 15000);
+    const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>/gi, " ");
+    const paras = [...body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => decode(m[1])).filter(s => s.length > 40);
+    return paras.join("\n").slice(0, 7000);
+  } catch { return ""; }
+}
+
+async function askClaude(system, user) {
+  for (const model of (aiModel ? [aiModel] : MODELS)) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model, max_tokens: 700, system, messages: [{ role: "user", content: user }] }),
+    });
+    if (r.status === 404 || r.status === 400 && !aiModel) { continue; }
+    if (!r.ok) throw new Error(`Anthropic HTTP ${r.status}`);
+    aiModel = model;
+    const j = await r.json();
+    const txt = (j.content || []).map(c => c.text || "").join("");
+    const m = txt.match(/\{[\s\S]*\}/);
+    return m ? JSON.parse(m[0]) : null;
+  }
+  throw new Error("No available model");
+}
+
+const SYS = `You code news reports for a research index of drone (UAS) response latency. Use ONLY facts stated in the text. Never guess a number. Return one JSON object and nothing else.`;
+const PROGRAM_PROMPT = (a, text) => `Article title: ${a.title}
+Outlet: ${a.outlet}
+Text:
+${text || a.summary || "(no body text available)"}
+
+Return JSON:
+{"is_us_public_safety_drone_program": true|false,
+ "city": string|null, "state": two-letter code|null,
+ "agency": "Police Department"|"Fire Department"|"Sheriff's Office"|"Public Safety"|null,
+ "program_type": "DFR"|"Municipal UAS"|null,
+ "status": "operating"|"launching"|"proposed"|"expanding"|null,
+ "reported_response_seconds": number|null,
+ "response_quote": exact short quote from the text that states the response time, or null,
+ "summary": one plain sentence}`;
+const INCIDENT_PROMPT = (a, text) => `Article title: ${a.title}
+Outlet: ${a.outlet}
+Text:
+${text || a.summary || "(no body text available)"}
+
+Latency stages: T0 = first detection or report of the drone; T1 = first meaningful response (warning, closure, intercept, dispatch); resolution = threat mitigated, attributed, or ended.
+Bands. Defense: A within 60 s of T0, B 1-10 min, C over 10 min, F no meaningful response before the threat took effect. Civilian: A within 2 min, B 2-15 min, C 15 min-1 h, D over 1 h, F no meaningful response before the threat took effect or ended.
+
+Return JSON:
+{"is_uas_incident": true|false,
+ "domain": "defense"|"civilian"|null,
+ "place": "City, Country" or null, "event_date": "YYYY-MM-DD"|null,
+ "t0": short description with time if stated|null,
+ "t1": short description with time if stated|null,
+ "resolution": short description with time if stated|null,
+ "t0_to_t1_seconds": number|null, "t0_to_resolution_seconds": number|null,
+ "suggested_band": "A"|"B"|"C"|"D"|"F"|null,
+ "band_basis": one sentence naming which interval the band rests on, or null,
+ "evidence_quote": exact short quote supporting the timing, or null,
+ "summary": one plain sentence}`;
+
+if (KEY) {
+  const todoP = programs.filter(p => !p.ai).slice(0, Math.ceil(AI_LIMIT / 2));
+  const todoC = candidates.filter(c => !c.ai).slice(0, AI_LIMIT - todoP.length);
+  for (const p of todoP) {
+    try {
+      const text = await articleText(p.source_url);
+      const ai = await askClaude(SYS, PROGRAM_PROMPT({ title: p.title, outlet: p.source_name, summary: "" }, text));
+      aiCalls++;
+      if (ai) {
+        p.ai = { ...ai, model: aiModel, coded_at: NOW.toISOString(), had_article_text: !!text };
+        if (ai.is_us_public_safety_drone_program === false) p.hidden = true;
+        if (typeof ai.reported_response_seconds === "number") p.reported_response_seconds = ai.reported_response_seconds;
+        if (ai.program_type) p.program_type = ai.program_type;
+        if (ai.agency) p.agency = ai.agency;
+      }
+    } catch (e) { aiErrors++; console.log("AI program error:", e.message); }
+  }
+  for (const c of todoC) {
+    try {
+      const text = await articleText(c.url);
+      const ai = await askClaude(SYS, INCIDENT_PROMPT({ title: c.title, outlet: c.outlet, summary: "" }, text));
+      aiCalls++;
+      if (ai) {
+        c.ai = { ...ai, model: aiModel, coded_at: NOW.toISOString(), had_article_text: !!text };
+        if (ai.is_uas_incident === false) c.hidden = true;
+      }
+    } catch (e) { aiErrors++; console.log("AI incident error:", e.message); }
+  }
+  // carry AI coding onto the stored raw entries so it is not redone next run
+  for (const c of candidates) { const r = candMap.get(c.url); if (r && c.ai) { r.ai = c.ai; if (c.hidden) r.hidden = true; } }
+  console.log(`AI: ${aiCalls} items coded with ${aiModel || "no model"}, ${aiErrors} errors`);
+}
+
 await fs.mkdir(OUT, { recursive: true });
-const meta = { updated_at: NOW.toISOString(), method: "keyword rules + U.S. city gazetteer (no AI)", sources: status, articles_scanned: uniq.length };
+const meta = { updated_at: NOW.toISOString(), method: KEY ? `keyword rules + U.S. city gazetteer; new items read by ${aiModel || "Claude"} (AI-suggested, unverified)` : "keyword rules + U.S. city gazetteer (no AI)", ai: KEY ? { calls: aiCalls, errors: aiErrors, model: aiModel } : null, sources: status, articles_scanned: uniq.length };
 await fs.writeFile(path.join(OUT, "programs.json"), JSON.stringify({ ...meta, new_this_run: newPrograms, programs }, null, 2));
 await fs.writeFile(path.join(OUT, "candidates.json"), JSON.stringify({ ...meta, note: "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.", candidates, raw: sorted.slice(0, 200) }, null, 2));
 console.log(`scanned ${uniq.length} articles · ${programs.length} programs (${newPrograms} new) · ${candidates.length} candidates`);
