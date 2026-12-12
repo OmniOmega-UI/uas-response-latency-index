@@ -104,6 +104,19 @@ const fmtDur = (s) => {
   if (s < 172800) return `${Math.round(s / 3600)} h`;
   return `${Math.round(s / 86400)} days`;
 };
+const LIVE_BASES = ["https://raw.githubusercontent.com/OmniOmega-UI/uas-response-latency-index/main/data/live/", "./data/live/"];
+async function loadLive(file) {
+  for (const base of LIVE_BASES) {
+    try { const r = await fetch(base + file, { cache: "no-store" }); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  return null;
+}
+const ago = (iso) => {
+  const ms = Date.now() - Date.parse(iso); if (!Number.isFinite(ms)) return "unknown";
+  const m = Math.round(ms / 60000); if (m < 60) return `${Math.max(1, m)} min ago`;
+  const h = Math.round(m / 60); if (h < 48) return `${h} h ago`;
+  return `${Math.round(h / 24)} days ago`;
+};
 const pct = (v) => {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return "Unknown";
   return Number(v).toFixed(1) + "%";
@@ -1492,6 +1505,26 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const [programs, setPrograms] = useState(buildSeedWithTimestamps());
   const [incidents, setIncidents] = useState(SEED_INCIDENTS);
   const [lastSweep, setLastSweep] = useState(null);
+  const [liveMeta, setLiveMeta] = useState(null);
+  const [candidates, setCandidates] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const [p, c] = await Promise.all([loadLive("programs.json"), loadLive("candidates.json")]);
+      if (!alive) return;
+      if (p && Array.isArray(p.programs)) {
+        setLiveMeta(p);
+        setPrograms(prev => {
+          const seen = new Set(prev.map(x => `${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`));
+          const add = p.programs.filter(x => !seen.has(`${(x.city || "").toLowerCase()}|${(x.state || "").toUpperCase()}`))
+            .map(x => ({ ...x, extracted_at: x.first_seen, live: true, avg_response_min: null }));
+          return [...prev, ...add];
+        });
+      }
+      if (c && Array.isArray(c.candidates)) setCandidates(c.candidates);
+    })();
+    return () => { alive = false; };
+  }, []);
   const [progSearch, setProgSearch] = useState("");
   const [incSearch, setIncSearch] = useState("");
   const [domainFilter, setDomainFilter] = useState("all");
@@ -1551,7 +1584,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const programsIndexed = programs.length;
   const citiesMonitored = new Set(programs.map(p => p.city)).size;
   const statesCovered = new Set(programs.map(p => p.state)).size;
-  const SOURCES = ["Google News", "sUAS News", "DroneLife", "Unmanned Airspace"];
+  const SOURCES = ["Google News", "sUAS News", "DroneLife", "Unmanned Airspace", "GDELT"];
   const sourcesTracked = SOURCES.length;
 
   /* Live extraction feed (most recent 10) */
@@ -1670,7 +1703,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
       <WarningCalculator />
       {/* ----- Section 1: Agentic Open-Source Scanner ----- */}
       <section>
-        <SectionTitle sub={backendUrl ? "A live agent scans public feeds (Google News, sUAS News, DroneLife, Unmanned Airspace) for U.S. cities operating municipal drone programs." : "A curated seed list of U.S. cities with police or fire drone programs. Response times are shown only where a program has published one; scheduled live updates from public news feeds are coming."}>
+        <SectionTitle sub={liveMeta ? "U.S. cities with police or fire drone programs. A scheduled job scans public news (GDELT, Google News, DroneLife, sUAS News, Unmanned Airspace) every six hours and adds programs it finds, each linked to its source. Response times are shown only where a program has published one." : "A curated seed list of U.S. cities with police or fire drone programs. Response times are shown only where a program has published one."}>
           U.S. drone programs
         </SectionTitle>
 
@@ -1680,7 +1713,9 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
           <Metric label="States Covered"       value={statesCovered} />
           <Metric label="Open Sources Tracked" value={sourcesTracked} />
           <Card className="p-4 flex items-center justify-center">
-            {!backendUrl ? <div className="text-sm text-gray-400 text-center">Scheduled live updates<br/><span className="text-gray-500 text-xs">coming soon</span></div> :
+            {!backendUrl ? (liveMeta
+              ? <div className="text-center"><div className="text-xs uppercase tracking-wider text-gray-400">Last update</div><div className="mt-1 text-xl text-white mono">{ago(liveMeta.updated_at)}</div></div>
+              : <div className="text-sm text-gray-400 text-center">Live updates<br/><span className="text-gray-500 text-xs">waiting for first run</span></div>) :
             <Btn onClick={reRunSweep} variant="primary" className="w-full flex items-center justify-center gap-2">
               <span style={{ display: "inline-block" }}>↻</span> {usSweepStatus === "fetching" ? "Fetching…" : (backendUrl ? "Re-run Sweep (live)" : "Re-run Sweep")}
             </Btn>}
@@ -1688,9 +1723,9 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         </div>
 
         <div className="mt-3 flex items-center gap-2 text-sm text-gray-300 flex-wrap">
-          <span style={{ width: 10, height: 10, borderRadius: "50%", background: backendUrl ? "#22c55e" : "#8a8b90", display: "inline-block" }} />
+          <span style={{ width: 10, height: 10, borderRadius: "50%", background: (backendUrl || liveMeta) ? "#22c55e" : "#8a8b90", display: "inline-block" }} />
           <span>
-            Status: {backendUrl ? "live (backend)" : "curated seed list, not a live sweep"}{lastSweep ? ` · Last sweep ${formatTimestamp(lastSweep)}` : ""} · {programsIndexed} programs listed
+            Status: {backendUrl ? "live (backend)" : liveMeta ? `live · updated ${ago(liveMeta.updated_at)} · ${liveMeta.programs.length} programs found in public news · ${(liveMeta.sources || []).filter(s => s.ok).length} of ${(liveMeta.sources || []).length} sources responding` : "curated seed list, not a live sweep"}{lastSweep ? ` · Last sweep ${formatTimestamp(lastSweep)}` : ""} · {programsIndexed} programs listed
             {programs.filter(p => p.live).length > 0 ? <span className="text-green-400 ml-1">· {programs.filter(p => p.live).length} live</span> : null}
           </span>
         </div>
@@ -1698,7 +1733,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
           <Card className="p-3">
-            <div className="text-sm font-medium text-white mb-2">{backendUrl ? "Live extraction feed" : "Program list (seed)"}</div>
+            <div className="text-sm font-medium text-white mb-2">{(backendUrl || liveMeta) ? "Latest programs" : "Program list (seed)"}</div>
             <div className="space-y-1 text-xs mono max-h-[420px] overflow-y-auto">
               {liveFeed.map((p, i) => (
                 <div key={i} className="border-b border-[#2a2b2e] py-1 text-gray-300">
@@ -1842,6 +1877,28 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
       <LatencyCompressionTimeline incidents={incidents} />
 
       {/* ----- Section 5: Incident Log ----- */}
+      <section aria-labelledby="pending-h">
+        <SectionTitle sub="Possible incidents found in public news by the scheduled scan. They are not part of the graded index: each one is checked against its sources, coded for T0, T1 and resolution, and only then added in a new dataset version.">
+          <span id="pending-h">Pending review</span>
+        </SectionTitle>
+        <Card className="p-3">
+          {candidates.length === 0 ? (
+            <div className="text-sm text-gray-500 p-3">{liveMeta ? "No new candidates in the last 45 days." : "The scheduled scan has not run yet."}</div>
+          ) : (
+            <ul className="divide-y divide-[#2a2b2e] max-h-[460px] overflow-y-auto">
+              {candidates.slice(0, 40).map(c => (
+                <li key={c.id} className="py-2 px-2 text-sm flex flex-wrap gap-x-3 gap-y-1 items-baseline">
+                  <span className="mono text-xs text-gray-500 w-[92px] shrink-0">{c.published ? c.published.slice(0, 10) : "—"}</span>
+                  <a href={c.url} target="_blank" rel="noreferrer" className="text-gray-100 hover:text-white underline decoration-[#55565b] flex-1 min-w-[240px]">{c.title}</a>
+                  <span className="text-xs text-gray-400">{c.outlet}{c.place ? ` · ${c.place}` : ""}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-yellow-300 border border-yellow-800 rounded px-1">pending</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </section>
+
       <section>
         <SectionTitle>Incident Log</SectionTitle>
         <div className="flex flex-wrap gap-2 mb-3">
