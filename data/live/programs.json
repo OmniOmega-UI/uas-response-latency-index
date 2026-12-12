@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T05:37:45.397Z",
+  "updated_at": "2026-12-12T05:40:43.423Z",
   "method": "keyword rules + U.S. city gazetteer (no AI)",
   "sources": [
     {
@@ -24,7 +24,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 48
+      "items": 47
     },
     {
       "source": "Google News",
@@ -54,7 +54,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22police%20drone%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -63,8 +63,8 @@
       "items": 38
     }
   ],
-  "articles_scanned": 274,
-  "new_this_run": 13,
+  "articles_scanned": 273,
+  "new_this_run": 0,
   "programs": [
     {
       "city": "Renton",
@@ -78,7 +78,7 @@
       "title": "Renton Police launch drone as first responder program",
       "published": "2026-12-03T01:31:27.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Renton Police launch drone as first responder program",
@@ -100,7 +100,7 @@
       "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
       "published": "2026-12-10T00:52:28.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
@@ -122,7 +122,7 @@
       "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
       "published": "2026-12-03T08:00:00.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
@@ -144,7 +144,7 @@
       "title": "Naperville police to launch Drone as First Responder program",
       "published": "2026-12-10T19:24:58.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Naperville Police to Launch Drone First Responder Program by Early Summer 2027",
@@ -172,7 +172,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Bryan police will launch four-drone first responder program in 2027",
@@ -200,7 +200,7 @@
       "title": "Avondale police announces implementation of drone program",
       "published": "2026-11-29T08:00:00.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Avondale police announces implementation of drone program",
@@ -222,7 +222,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
@@ -244,7 +244,7 @@
       "title": "Nashville Police Seeking Drones As First Responder Program Expansion After Test Phase",
       "published": "2026-12-01T19:04:32.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Nashville Police Seeking Drones As First Responder Program Expansion After Test Phase",
@@ -266,7 +266,7 @@
       "title": "Joliet police drone program heads to City Council; council ends two hospital-area TIF districts",
       "published": "2026-12-02T17:27:28.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Joliet police drone program heads to City Council; council ends two hospital-area TIF districts",
@@ -288,7 +288,7 @@
       "title": "Bellevue Police Drones Will Start Flying to Emergency Calls Within Days",
       "published": "2026-12-09T19:39:58.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Bellevue Police Drones Will Start Flying to Emergency Calls Within Days",
@@ -310,7 +310,7 @@
       "title": "‘Game changing’ drone program launched by Bristol, TN Fire Department",
       "published": "2026-12-12T03:39:24.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "‘Game changing’ drone program launched by Bristol, TN Fire Department",
@@ -332,7 +332,7 @@
       "title": "Pueblo Police Drone Finds 3 People and a Bearded Dragon Lost in Smoke",
       "published": "2026-12-06T12:36:00.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Pueblo Police Drone Finds 3 People and a Bearded Dragon Lost in Smoke",
@@ -354,7 +354,7 @@
       "title": "Apple Valley Police Propose $35,000 Drone Program for 2027, City Council to Revisit Proposal December 22",
       "published": "2026-12-09T14:15:26.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-12T05:37:45.397Z",
+      "last_seen": "2026-12-12T05:40:43.423Z",
       "mentions": [
         {
           "title": "Apple Valley Police Propose $35,000 Drone Program for 2027, City Council to Revisit Proposal December 22",

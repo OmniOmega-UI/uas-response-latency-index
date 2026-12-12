@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T05:37:45.397Z",
+  "updated_at": "2026-12-12T05:40:43.423Z",
   "method": "keyword rules + U.S. city gazetteer (no AI)",
   "sources": [
     {
@@ -24,7 +24,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 48
+      "items": 47
     },
     {
       "source": "Google News",
@@ -54,7 +54,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22police%20drone%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -63,22 +63,9 @@
       "items": 38
     }
   ],
-  "articles_scanned": 274,
-  "note": "Possible incidents found in public news. Not part of the graded index until verified.",
+  "articles_scanned": 273,
+  "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
-    {
-      "id": "CAND-VzLWFybXkv",
-      "title": "New competition launched to find soldier-portable C-UAS for US Army",
-      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/new-competition-launched-to-find-soldier-portable-c-uas-for-us-army/",
-      "outlet": "Unmanned Airspace",
-      "source": "Unmanned Airspace",
-      "published": "2026-12-11T12:33:50.000Z",
-      "first_seen": "2026-12-12T05:37:45.397Z",
-      "place": null,
-      "lat": null,
-      "lon": null,
-      "status": "pending_review"
-    },
     {
       "id": "CAND-LWRyb25lLw",
       "title": "Gangs sentenced for smuggling contraband into UK prisons by drone",
@@ -90,54 +77,165 @@
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "key": "uk",
+      "reports": 1,
+      "related": []
     },
     {
-      "id": "CAND-VoaWNsZXMv",
-      "title": "US Army seeks non-kinetic C-UAS capabilities to protect vehicles",
-      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/us-army-seeks-non-kinetic-c-uas-capabilities-to-protect-vehicles/",
-      "outlet": "Unmanned Airspace",
-      "source": "Unmanned Airspace",
-      "published": "2026-12-11T11:24:44.000Z",
+      "id": "CAND-5Xcz9vYz01",
+      "title": "Larnaca Airport Halts Flights for About 15 Minutes After Suspected Drone Sighting, Affecting Six Flights",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEV2luYjhvV05XVTQ2V2drVDZweFFTemZTUlk5UUxLZ185OVp2RHhfMVVVVmJfVk5xT3RsTENSdHBJbDVnVnFyVGMzQV9kTWVlbFZzYmtOMDdfVW5WYl91NE52N05jcXZ2dnc4NGlBQ2hXNWs?oc=5",
+      "outlet": "Avi-Go",
+      "source": "Google News",
+      "published": "2026-12-09T12:44:01.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "key": "larnaca",
+      "reports": 2,
+      "related": [
+        {
+          "title": "Larnaca airport flights briefly suspended over suspected drone sighting",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOa0NnT2JWNi1sQkpKNlduS0xNRkJlbGVfeG1oSEV6U1hQUU82WFNrMWZHLU9aWTQtdnR0c0dQYzI3QUd3YTVGdkVOOXU1TEphQzRFMGZoZ3U5WUZ4NHNwbVdOOV9ZbTE1RzJwZlVCalMtQWVnT2VBaVB0Sy00Mm1BVDBBa2NjTnNGYXItdU5uYzd0NEtTWlEzNUphekdaTVpMWDRGY1U4UG1NUQ?oc=5",
+          "outlet": "Cyprus Mail"
+        }
+      ]
     },
     {
-      "id": "CAND-4tdGVzdHMv",
-      "title": "Dynateq to build modular, scalable C-UAS following European tests",
-      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/dynateq-to-build-modular-scalable-c-uas-following-european-tests/",
-      "outlet": "Unmanned Airspace",
-      "source": "Unmanned Airspace",
-      "published": "2026-12-11T10:55:28.000Z",
+      "id": "CAND-UjM_b2M9NQ",
+      "title": "More than 100 flights disrupted as drones shut Vietnam's busiest airport for 2 hours",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUmQ4U1dxbUJuY0I4YVhDaDBLNzZZZkRNX203WHRhRGpiVGROVkpsOGhxUmRtYzBlLWhKSV9jd3Q4RG5SZHozeGZUVF9KR01GNi1NLThibmdXdTROUEhFOGl5bG1YYTJHcDF1UHd6U2p0SndPWjhmNUhEc3FWaUZ2MjJTSlcwbHp3Q0hlUGVDdklsdnZkM1h4bEthRFd2c1ZFQVRDeXowSWlISThQZWh2cC1ZenFrYThzSC1mOHVWS3kxdkpwbHQwUi12V19MV3I1UlVUNnR3?oc=5",
+      "outlet": "VnExpress International",
+      "source": "Google News",
+      "published": "2026-12-08T08:33:00.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
-      "id": "CAND-Utb3JkZXIv",
-      "title": "AeroNous wins NIS 37 million Israeli Ministry of Defense counter-drone order",
-      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/aeronous-wins-nis-37-million-israeli-ministry-of-defense-counter-drone-order/",
-      "outlet": "Unmanned Airspace",
-      "source": "Unmanned Airspace",
-      "published": "2026-12-10T14:09:59.000Z",
+      "id": "CAND-Yybz9vYz01",
+      "title": "How two drone sightings threw 73 Tan Son Nhat flights into disarray",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOb2NIaGxMSFo5dWZnQTk5dE43ajBSOE9uTmJkN1ByZFFhN0lpaV9LQV9TSWR0cXdqWWt3VFpZS05aeTVkTWttU0M2QzNxODA4czMwTFJGUXZfYzR0UmxpTWVGd0ZPMWFsNlRBemZGVmtYbTFsaS0yMWRDdVJpWXZpTFY4UDQ0VUZBY0xXVmNZY2RLamVVTHlMNlRrczE0UXhDb2hiM2lMV2o?oc=5",
+      "outlet": "Báo VietNamNet",
+      "source": "Google News",
+      "published": "2026-12-08T08:01:00.000Z",
+      "first_seen": "2026-12-12T05:40:43.423Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": []
+    },
+    {
+      "id": "CAND-ZrRT9vYz01",
+      "title": "Drone Sightings Disrupt Flights at Jersey Airport on Two Consecutive Evenings",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5BOTNXZVNsSHdUZTFJVjZoenJlTXMyYjJSNkMtelpqZEFaa095dzlJdE9OUXUtVlo5VUZ2YkhMWlFldV9uVWhqbW43Ul9KOExPZ3B2Tm8wS043bVNtY3pmZm10blYwclhVdUF5ZG9mMHN1VkE?oc=5",
+      "outlet": "Avi-Go",
+      "source": "Google News",
+      "published": "2026-12-03T02:08:38.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "key": "jersey",
+      "reports": 1,
+      "related": []
     },
     {
-      "id": "CAND-10cmlhbHMv",
-      "title": "Project COURAGEOUS² invites C-UAS suppliers to Seville port-protection trials",
-      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/project-courageous%c2%b2-invites-c-uas-suppliers-to-seville-port-protection-trials/",
+      "id": "CAND-UVE_b2M9NQ",
+      "title": "Drone Sighting Halts Flights at Cologne Bonn Airport",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9VMGs0UUdnVlVLQ0xyeC13ZDdDRlpDcGFPVEV5OWtjbFR0VzZxcXFqdnRZZFFJVUFKVlhodlhJUTVfYVJOQjVBSE5nUkZKY05QbDJwOTBkWnNIbGxLWVUySzlXZTd1T2trYi0yV0swaU8xSFlCV3p2QQ?oc=5",
+      "outlet": "Airways Magazine",
+      "source": "Google News",
+      "published": "2026-11-29T15:06:11.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "cologne",
+      "reports": 5,
+      "related": [
+        {
+          "title": "Cologne Bonn airport drone sighting halts flights for 2.5 hours",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ3B1N0l0cU11MUl1bnZLbmQyM2pTbHdQSjRDXzdkWTdCSXIyd2pOMjRkNVVOZnVaWjJvb1ZGQmpTWGh2YVlfZmVMbHVCZnYwMEpnaXVmeXVBUVQ2Wmw5VmRERF9xNDNnT2RXRFFIa0haYlRHUkI1WG91bmpiZXFSV000aDU2Skx0MXlj?oc=5",
+          "outlet": "Travelling for Business"
+        },
+        {
+          "title": "Cologne Airport suspended takeoffs and landings after a drone was spotted / Traffic resumed after two hours",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc0tnVHR5ZXZjdm94cmJUZ3QwcTF1Mld3cEhnNTBpREpOb01zTHZPa0hQcS1pU1pnQ3IyeTN3c045WTZRTWZEcWVsYmlvMGR3LVduZVVPSm1jeUJLOTgzNHp1YjIySEtnLTlwX05fZm1fU1M5WmJXbjFoamZ6c1BweXlvOEJ3VVhIOGZaMG14RkZQREtiYmRUQ1loT0UyQQ?oc=5",
+          "outlet": "Informat.ro"
+        },
+        {
+          "title": "Cologne/Bonn Airport Drone Sighting Halts Flights, 32 Diverted",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWURVenhVVUtLODRTODFyLU8tbW1WNDJERWViU1FFc3VlWHpHamVWaTlKS09jMjBJRFg5Y0I3NzFwU2IzLVRzaHB5N1VyZlRKc01ZaTQyMnE3ODJ4blVfLWVSUHV0aGJSd0xiVm9PRWxKVG5rVU1ZclF5RnJaQm4xNFppc21JNUJpRHc0eVJQNTVyNFQ1SHJvYVVMWG90WGQ3MjFhdUFwMA?oc=5",
+          "outlet": "MiGFlug"
+        },
+        {
+          "title": "Cologne/Bonn Airport Drone Sighting Halts All Flights Two Months After Detection Went Live",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOaGpPOE5jcUtTS2tVLUw3dzY1QkhSbzNtS0dLZFFEdnhHbnJhbTFuQ1Z0UmxGaXNmbU5xUGlFZkFyVFhUdDdSY2dDY0ZMbTJtVWNyZG5lWWFVRnFtS0VSZEtYRnBZeG5MSk1OVW5OWVQwdm9nN1FJVW9xUlNQdGlmYTJtWkxhVzdieG9QRTZTWmUwblBFUjZPc3NtanlrMjdrbE04ckVINEk0SmxBcGlCVWhJNDJoUFdqdUlqRUtPSzBFYmdEODQ5YkdGVnFERTc0bnFwNThRajhJSUFXUGc?oc=5",
+          "outlet": "Tech Times"
+        }
+      ]
+    },
+    {
+      "id": "CAND-Y5bj9vYz01",
+      "title": "Airport in western Germany suspends operations for several hours after drone spotted",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVllGTkNpcHVzUlZaaU43cV84SjlZcm9JT3JSQlR2X0NKTmhJSkJfaE1fakUtSVVLSTV5X3gyNGlJQkNubkpLSzlIYm50UHoycG5KYnBLcmJrMktjQzdHcGJDdzBhUWMzQUdrVnh3OWhDNnpqSFBNYm4wUEU0Tng1amFKVWZxajBtblEzSWk2M3d6QkVkRWdvV25pUDUtZTVESV9fa2N6ZUVTZ1piRjFiNGhFR3ZIRW9IdFgxWE9IT0FqS1c3OUhneDdrNHJHc3o1TVphY2lUQmpRQdIB3wFBVV95cUxQak11ZmthelVCU1ZxczNnbE15R2o4dVVPYlhzTHhkNmhBYVBuRjBRb1MxQllnUGtpSEN1bmRMUUlwaS1LaDZpLWVDZjlpTmI0QTlCMFRfMFFMeFF1bmRYM0xsN3EzcHN4WVR4aVJjQUh2cmV4YzhNTzhmQWs4ZndlaGx4ZnZfVUYzOTJSWi1LX3dRemhCeGxDWDluNXRzcGllcWFsS2FzeWgyNW1vbEFnWE5sbVEtTk5TYlhadVJPZnNSWW52UURRbWR2SVJXRDVPQllxOEJCdmNSclhZUF9n?oc=5",
+      "outlet": "Ukrinform",
+      "source": "Google News",
+      "published": "2026-11-28T08:00:00.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": []
+    },
+    {
+      "id": "CAND-5EQT9vYz01",
+      "title": "Drone sighting suspends flights at airport in Germany for 2.5 hours",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5akJRZEM2YTZoR1Jyamo1ZXRmYThaY1JOMWNqYjlNcC12d3B2RTZyNkRGdmdYWjh2QjlUdVVySFNXYU93OEpxVldocEMxNDA?oc=5",
+      "outlet": "Ammon News",
+      "source": "Google News",
+      "published": "2026-11-28T08:00:00.000Z",
+      "first_seen": "2026-12-12T05:37:45.397Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "germany",
+      "reports": 2,
+      "related": [
+        {
+          "title": "Drone sighting halts operations at Germany's Airport",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOamVTSmtqM2o3alU1RllmbzhVTlF3RUdDWEsxSVJSMU1sY20zNjRkWUNUb3FGdmFpcTUxVDVCeUdfdmsycFhpTndPYVNKcm9saVRfRlFWSVZuc2ZrTzR5SjlBS3pNQU1iQVpjaHpDRmMyQXotVUhlMExndldSanludG9fN0Z4NkdRNW5ybTB5cw?oc=5",
+          "outlet": "Roya News"
+        }
+      ]
+    }
+  ],
+  "raw": [
+    {
+      "id": "CAND-LWRyb25lLw",
+      "title": "Gangs sentenced for smuggling contraband into UK prisons by drone",
+      "url": "https://www.unmannedairspace.info/counter-uas-systems-and-policies/gangs-sentenced-for-smuggling-contraband-into-uk-prisons-by-drone/",
       "outlet": "Unmanned Airspace",
       "source": "Unmanned Airspace",
-      "published": "2026-12-10T13:38:00.000Z",
+      "published": "2026-12-11T12:09:15.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
       "place": null,
       "lat": null,
@@ -184,13 +282,13 @@
       "status": "pending_review"
     },
     {
-      "id": "CAND-xVRT9vYz01",
-      "title": "Poland Plans No-Fly Zone Along Eastern Border to Shoot Down Russian Missiles and Drones After Repeated Airspace Incursions",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE93MkNKZHd3X2w3ZVlYSnY3dzMtTXc2TnZPNUN1Z2tXV05YcTFTRFhlR1J0NTVCeGZ3T0xITVo4S3hDMXRyY2pCV1FQSHlLejB3QUtacUpNTGNaTjhaMHF4VVdtNkNxWEVZQkdIbExndGo0LUE?oc=5",
-      "outlet": "Avi-Go",
+      "id": "CAND-Yybz9vYz01",
+      "title": "How two drone sightings threw 73 Tan Son Nhat flights into disarray",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOb2NIaGxMSFo5dWZnQTk5dE43ajBSOE9uTmJkN1ByZFFhN0lpaV9LQV9TSWR0cXdqWWt3VFpZS05aeTVkTWttU0M2QzNxODA4czMwTFJGUXZfYzR0UmxpTWVGd0ZPMWFsNlRBemZGVmtYbTFsaS0yMWRDdVJpWXZpTFY4UDQ0VUZBY0xXVmNZY2RLamVVTHlMNlRrczE0UXhDb2hiM2lMV2o?oc=5",
+      "outlet": "Báo VietNamNet",
       "source": "Google News",
-      "published": "2026-12-03T22:48:01.000Z",
-      "first_seen": "2026-12-12T05:37:45.397Z",
+      "published": "2026-12-08T08:01:00.000Z",
+      "first_seen": "2026-12-12T05:40:43.423Z",
       "place": null,
       "lat": null,
       "lon": null,
