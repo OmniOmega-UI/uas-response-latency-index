@@ -52,7 +52,7 @@
 const { useState, useEffect, useRef, useMemo } = React;
 const {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell,
-  ScatterChart, Scatter, ReferenceLine, ZAxis
+  ScatterChart, Scatter, ReferenceLine, ReferenceArea, ZAxis
 } = Recharts;
 
 /* ------------------------------------------------------------------ */
@@ -87,6 +87,13 @@ const safe = (v, fallback = "Unknown") => {
 const num = (v, decimals = 2) => {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return "Unknown";
   return Number(v).toFixed(decimals);
+};
+const fmtDur = (s) => {
+  if (typeof s !== "number" || !Number.isFinite(s)) return "Unknown";
+  if (s < 120) return `${Math.round(s)} s`;
+  if (s < 7200) return `${Math.round(s / 60)} min`;
+  if (s < 172800) return `${Math.round(s / 3600)} h`;
+  return `${Math.round(s / 86400)} days`;
 };
 const pct = (v) => {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return "Unknown";
@@ -144,47 +151,51 @@ const buildSeedWithTimestamps = () => {
 /* ------------------------------------------------------------------ */
 /* Seed data: Incidents                                               */
 /* ------------------------------------------------------------------ */
+/* Latency windows and A-F bands (paper, Table 2) */
+const WINDOW_S = { defense: 60, civilian: 120 };
+const windowOf = (domain) => WINDOW_S[domain] || 60;
+const bandOf = (s, domain) => {
+  if (typeof s !== "number") return "F";
+  if (domain === "civilian") return s <= 120 ? "A" : s <= 900 ? "B" : s <= 3600 ? "C" : "D";
+  return s <= 60 ? "A" : s <= 600 ? "B" : "C";
+};
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+
+/* Five incidents coded for response latency (paper, Table 3).
+   total_latency_s is the latency the paper bands: time to a meaningful response for Chula Vista,
+   and resolution latency for the airport and New Jersey cases. Tower 22 had no response (Band F).
+   Stage-level detection/decision/execution splits are not in the public record and are left blank. */
 const SEED_INCIDENTS = [
-  { id: "UAS-001", date: "2024-01-15", domain: "defense",  location: "Eastern Ukraine",                lat: 48.5,    lon:  37.8,    incident_type: "hostile_drone_swarm",   detection_latency_s:   2, decision_latency_s:   4, execution_latency_s:   5, total_latency_s:   11, within_window: "yes", outcome: "threat_neutralized", triad_lens: "accelerationist",
-    detection_description: "Forward sensor mesh detected coordinated UAS swarm signature within 2 seconds of border crossing.",
-    response_description:  "Automated counter-UAS engagement layer authorized kinetic response inside engagement window.",
-    source: "Open-source defense reporting (illustrative)" },
-  { id: "UAS-002", date: "2024-02-22", domain: "civilian", location: "Newark Liberty Intl Airport",    lat: 40.6925, lon: -74.1687, incident_type: "airspace_incursion",    detection_latency_s: 180, decision_latency_s: 420, execution_latency_s: 300, total_latency_s:  900, within_window: "no",  outcome: "no_harm",            triad_lens: "safetyist",
-    detection_description: "ATC radar anomaly flagged after pilot report; UAS not on ADS-B.",
-    response_description:  "Ground stop coordinated through FAA channels; departures held 15 minutes.",
-    source: "FAA UAS sighting reports (illustrative)" },
-  { id: "UAS-003", date: "2024-03-08", domain: "defense",  location: "Red Sea Shipping Lane",          lat: 20.0,    lon:  38.0,    incident_type: "attack_drone",          detection_latency_s:   3, decision_latency_s:   5, execution_latency_s:   4, total_latency_s:   12, within_window: "yes", outcome: "threat_neutralized", triad_lens: "accelerationist",
-    detection_description: "Naval radar acquired one-way attack drone on cruise approach.",
-    response_description:  "Phalanx CIWS engaged within engagement window per ROE.",
-    source: "USNI News (illustrative)" },
-  { id: "UAS-004", date: "2024-04-10", domain: "civilian", location: "Gatwick Airport UK",             lat: 51.1537, lon:  -0.1821, incident_type: "airspace_incursion",    detection_latency_s: 240, decision_latency_s: 600, execution_latency_s: 300, total_latency_s: 1140, within_window: "no",  outcome: "no_harm",            triad_lens: "safetyist",
-    detection_description: "Multiple eyewitness UAS sightings near runway approach corridor.",
-    response_description:  "Airport closed; police counter-UAS team deployed; delays cascaded for hours.",
-    source: "BBC reporting (illustrative)" },
-  { id: "UAS-005", date: "2024-05-19", domain: "defense",  location: "Forward Operating Base Iraq",    lat: 33.3152, lon:  44.3661, incident_type: "reconnaissance_drone",  detection_latency_s:   4, decision_latency_s:   6, execution_latency_s:   4, total_latency_s:   14, within_window: "yes", outcome: "threat_neutralized", triad_lens: "accelerationist",
-    detection_description: "Persistent surveillance feed flagged loitering UAS at perimeter.",
-    response_description:  "C-UAS jamming authorized; UAS forced down inside wire.",
-    source: "DoD release (illustrative)" },
-  { id: "UAS-006", date: "2024-06-03", domain: "civilian", location: "Manhattan Restricted Airspace",  lat: 40.7831, lon: -73.9712, incident_type: "airspace_incursion",    detection_latency_s: 420, decision_latency_s: 720, execution_latency_s: 540, total_latency_s: 1680, within_window: "no",  outcome: "threat_escaped",     triad_lens: "skeptic",
-    detection_description: "NYPD aviation alerted by 311 reports of low-flying UAS over residential blocks.",
-    response_description:  "Multi-agency coordination; UAS departed area before interdiction.",
-    source: "NYPD blotter (illustrative)" },
-  { id: "UAS-007", date: "2024-07-14", domain: "civilian", location: "Brooklyn Hospital Heliport",     lat: 40.6892, lon: -73.9442, incident_type: "unauthorized_overflight", detection_latency_s:  90, decision_latency_s: 150, execution_latency_s:  40, total_latency_s:  280, within_window: "no",  outcome: "no_harm",            triad_lens: "safetyist",
-    detection_description: "Heliport ground crew visual contact during medevac approach.",
-    response_description:  "Hold instituted for incoming flight; UAS operator located and cited.",
-    source: "Local press (illustrative)" },
-  { id: "UAS-008", date: "2024-08-25", domain: "defense",  location: "Israeli Northern Border",        lat: 33.1,    lon:  35.6,    incident_type: "coordinated_attack",    detection_latency_s:   2, decision_latency_s:   3, execution_latency_s:   3, total_latency_s:    8, within_window: "yes", outcome: "threat_neutralized", triad_lens: "accelerationist",
-    detection_description: "Iron Dome radar paired with C-UAS pipeline acquired multi-axis swarm.",
-    response_description:  "Layered interceptors engaged inside the engagement window.",
-    source: "IDF spokesperson (illustrative)" },
-  { id: "UAS-009", date: "2024-09-12", domain: "civilian", location: "Boston Logan Airport",           lat: 42.3656, lon: -71.0096, incident_type: "airspace_incursion",    detection_latency_s: 300, decision_latency_s: 540, execution_latency_s: 360, total_latency_s: 1200, within_window: "no",  outcome: "no_harm",            triad_lens: "skeptic",
-    detection_description: "Pilot reports of UAS during final approach prompted ATC alert.",
-    response_description:  "Brief runway closure; counter-UAS unit dispatched; no contact made.",
-    source: "Boston Globe (illustrative)" },
-  { id: "UAS-010", date: "2024-10-30", domain: "defense",  location: "Persian Gulf Patrol Zone",       lat: 26.5,    lon:  51.5,    incident_type: "reconnaissance_drone",  detection_latency_s:   5, decision_latency_s:   8, execution_latency_s:   3, total_latency_s:   16, within_window: "no",  outcome: "threat_neutralized", triad_lens: "accelerationist",
-    detection_description: "Maritime ISR pipeline tracked recon UAS shadowing patrol.",
-    response_description:  "Engagement authorized just outside 15s window; threat downed.",
-    source: "USNI News (illustrative)" },
+  { id: "UAS-001", date: "2024-01-28", domain: "defense",  location: "Tower 22, Jordan", lat: 33.32, lon: 38.69, incident_type: "one_way_attack_drone",
+    detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: null, band: "F", within_window: "no", outcome: "threat_succeeded", triad_lens: "skeptic",
+    latency_basis: "No warning, protective or mitigation action before impact.",
+    detection_description: "Radar showed unknown tracks south of the outpost; the night crew judged them too far away, too slow, or possibly birds or trash while recovering a U.S. surveillance drone.",
+    response_description: "No take-cover order was issued. Three soldiers were killed and more than 40 wounded. Latency lived in the decision stage: the threat was on a screen but never assessed.",
+    source: "Stars and Stripes (2025), Army investigation report" },
+  { id: "UAS-002", date: "2024-01-01", domain: "civilian", location: "Chula Vista, California (DFR program)", lat: 32.6401, lon: -117.0842, incident_type: "drone_as_first_responder",
+    detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 110, band: "A", within_window: "yes", outcome: "no_harm", triad_lens: "accelerationist",
+    latency_basis: "Average drone arrival after the 911 call, about 110 seconds (about 93 seconds when first on scene).",
+    detection_description: "Teleoperators listen to live 911 calls and launch before dispatch is complete.",
+    response_description: "Warning and protective information delivered in under two minutes. Gains came from workflow redesign rather than better perception.",
+    source: "Chula Vista Police Department (2024)" },
+  { id: "UAS-003", date: "2018-12-19", domain: "civilian", location: "Gatwick Airport, UK", lat: 51.1537, lon: -0.1821, incident_type: "airspace_incursion",
+    detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 118800, band: "D", band_note: "Protective action Band A; resolution Band D", within_window: "no", outcome: "threat_escaped", triad_lens: "safetyist",
+    latency_basis: "Resolution latency: the runway closed within minutes, but repeated sightings kept it closed for about 33 hours.",
+    detection_description: "First sighting shortly after 9 p.m. on December 19; the runway closed immediately.",
+    response_description: "More than 100,000 travellers affected; no operator was ever identified. Latency lived in execution and authority: there was no ready means to locate or mitigate the drone.",
+    source: "BBC reporting; UK government review" },
+  { id: "UAS-004", date: "2024-11-20", domain: "civilian", location: "New Jersey, United States", lat: 40.0583, lon: -74.4057, incident_type: "unexplained_sightings",
+    detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 2419200, band: "D", within_window: "no", outcome: "unknown", triad_lens: "skeptic",
+    latency_basis: "Attribution latency: about four weeks from the FBI investigation (November 20) to the federal assessment (December 17).",
+    detection_description: "Sightings from mid-November; the FBI received more than 5,000 tips.",
+    response_description: "Federal agencies assessed most sightings as lawful drones or manned aircraft and urged Congress to extend and expand counter-drone authorities. Latency lived in authority: local agencies could not lawfully mitigate.",
+    source: "FBI, DHS, FAA and DoD joint statement (December 2024)" },
+  { id: "UAS-005", date: "2025-09-22", domain: "civilian", location: "Copenhagen Airport, Denmark", lat: 55.618, lon: 12.656, incident_type: "airspace_incursion",
+    detection_latency_s: null, decision_latency_s: null, execution_latency_s: null, total_latency_s: 13800, band: "D", band_note: "Protective action Band A; resolution Band D", within_window: "no", outcome: "threat_escaped", triad_lens: "safetyist",
+    latency_basis: "Resolution latency: about four hours (from about 8:30 p.m. to about 12:20 a.m.) with no mitigation.",
+    detection_description: "Several large drones observed from about 8:30 p.m.; the airport closed and flights were diverted.",
+    response_description: "Activity ended around 12:20 a.m. on its own terms. Denmark's prime minister called it the most serious attack on Danish critical infrastructure to date.",
+    source: "Reuters (2025)" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -789,7 +800,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
               decision_latency_s:  Math.max(1, Math.round(total * 0.4)),
               execution_latency_s: Math.max(1, Math.round(total * 0.4)),
               total_latency_s: total,
-              within_window: total <= 15 ? "yes" : "no",
+              within_window: total <= windowOf("defense") ? "yes" : "no",
               outcome: c.response_type === "kinetic" ? "threat_neutralized"
                      : c.response_type === "EW/jamming" ? "threat_neutralized"
                      : c.response_type === "passive" ? "no_harm"
@@ -914,7 +925,7 @@ function DefenseFeedScanner({ apiKey, setApiKey, model, backendUrl, appendIncide
           decision_latency_s:  Math.max(1, Math.round(total * 0.4)),
           execution_latency_s: Math.max(1, Math.round(total * 0.4)),
           total_latency_s: total,
-          within_window: total <= 15 ? "yes" : "no",
+          within_window: total <= windowOf("defense") ? "yes" : "no",
           outcome: c.response_type === "kinetic"     ? "threat_neutralized"
                  : c.response_type === "EW/jamming"  ? "threat_neutralized"
                  : c.response_type === "passive"     ? "no_harm"
@@ -1237,6 +1248,7 @@ function LatencyCompressionTimeline({ incidents }) {
         location: safe(i.location),
         domain: i.domain,
         within_window: i.within_window,
+        band: i.band || bandOf(i.total_latency_s, i.domain),
         date: d.toISOString().slice(0, 10),
       };
       if (i.domain === "defense") defense.push(point);
@@ -1245,20 +1257,16 @@ function LatencyCompressionTimeline({ incidents }) {
     return { defense, civilian };
   }, [incidents]);
 
-  const quarterData = useMemo(() => {
-    const bandOf = (s) => (s <= 60 ? "seconds" : s <= 600 ? "minutes" : "delayed");
-    const quarterOf = (d) => `${d.getFullYear()} Q${Math.floor(d.getMonth() / 3) + 1}`;
-    const map = {};
+  const bandData = useMemo(() => {
+    const rows = ["A","B","C","D","F"].map(b => ({ band: b, defense: 0, civilian: 0 }));
     (incidents || []).forEach(i => {
-      if (typeof i.total_latency_s !== "number") return;
-      const d = i.date ? new Date(i.date) : null;
-      if (!d || Number.isNaN(d.getTime())) return;
-      const q = quarterOf(d);
-      if (!map[q]) map[q] = { quarter: q, seconds: 0, minutes: 0, delayed: 0, _sort: new Date(d.getFullYear(), Math.floor(d.getMonth()/3)*3, 1).getTime() };
-      map[q][bandOf(i.total_latency_s)] += 1;
+      const b = i.band || bandOf(i.total_latency_s, i.domain);
+      const r = rows.find(x => x.band === b);
+      if (r && (i.domain === "defense" || i.domain === "civilian")) r[i.domain] += 1;
     });
-    return Object.values(map).sort((a, b) => a._sort - b._sort);
+    return rows;
   }, [incidents]);
+  const untimed = (incidents || []).filter(i => typeof i.total_latency_s !== "number");
 
   const total = scatterData.defense.length + scatterData.civilian.length;
 
@@ -1270,14 +1278,14 @@ function LatencyCompressionTimeline({ incidents }) {
         <div className="font-bold text-white">{p.id}</div>
         <div>{p.date} · {p.domain}</div>
         <div>{p.location}</div>
-        <div className="mono">total {p.y}s — {p.within_window === "yes" ? <span className="text-green-400">within window</span> : <span className="text-red-400">outside window</span>}</div>
+        <div className="mono">{fmtDur(p.y)} · Band {p.band} — {p.within_window === "yes" ? <span className="text-green-400">within window</span> : <span className="text-red-400">outside window</span>}</div>
       </div>
     );
   };
 
   return (
     <section>
-      <SectionTitle sub='As timelines compress from minutes to seconds across both civilian and defense domains, effectiveness shifts from perception to coordination — making response latency the critical metric for evaluating AI systems in practice. Each dot is one incident; the red line is the 15-second engagement window.'>
+      <SectionTitle sub='As timelines compress from minutes to seconds across both civilian and defense domains, effectiveness shifts from perception to coordination — making response latency the critical metric for evaluating AI systems in practice. Each dot is one incident. The red line is the 60-second defense standard; the shaded band is the calculated 5-to-15-second close-range window; the orange line is the 2-minute civilian Band A threshold.'>
         📉 Latency Compression Timeline — Engagement Window Over Time
       </SectionTitle>
 
@@ -1307,48 +1315,50 @@ function LatencyCompressionTimeline({ incidents }) {
                     dataKey="y"
                     name="Latency"
                     scale="log"
-                    domain={[1, 2000]}
+                    domain={[1, 5000000]}
                     allowDataOverflow
                     stroke="#888"
                     tick={{ fill: "#ccc", fontSize: 11 }}
-                    tickFormatter={(v) => `${v}s`}
-                    label={{ value: "Latency (s, log)", angle: -90, position: "insideLeft", fill: "#888", offset: -10, style: { textAnchor: "middle" } }}
+                    ticks={[1, 15, 60, 600, 3600, 86400, 2592000]}
+                    tickFormatter={(v) => fmtDur(v)}
+                    label={{ value: "Latency (log scale)", angle: -90, position: "insideLeft", fill: "#888", offset: -10, style: { textAnchor: "middle" } }}
                   />
                   <ZAxis range={[60, 60]} />
                   <Tooltip content={tooltipFormatter} cursor={{ stroke: "#444", strokeDasharray: "3 3" }} />
                   <Legend wrapperStyle={{ color: "#ccc", paddingTop: 20 }} verticalAlign="bottom" />
-                  <ReferenceLine y={15} stroke="#ef4444" strokeWidth={2}
-                    label={{ value: "15s engagement window — Sightline / counter-UAS doctrine", position: "insideBottomRight", fill: "#ef4444", fontSize: 11 }} />
-                  <ReferenceLine y={300} stroke="#888" strokeDasharray="4 4"
-                    label={{ value: "5-minute coordination ceiling", position: "insideTopRight", fill: "#888", fontSize: 11 }} />
+                  <ReferenceArea y1={5} y2={15} fill="#ef4444" fillOpacity={0.12} stroke="#ef4444" strokeOpacity={0.4} strokeDasharray="3 3"
+                    label={{ value: "5–15 s close-range window (calculated: distance ÷ speed)", position: "insideBottomLeft", fill: "#f87171", fontSize: 11 }} />
+                  <ReferenceLine y={60} stroke="#ef4444" strokeWidth={2}
+                    label={{ value: "60 s defense standard (CALL 2026; 30–60 s at range)", position: "insideTopLeft", fill: "#ef4444", fontSize: 11 }} />
+                  <ReferenceLine y={120} stroke="#f97316" strokeDasharray="4 4"
+                    label={{ value: "2 min civilian Band A", position: "insideTopRight", fill: "#f97316", fontSize: 11 }} />
                   <Scatter name="Defense" data={scatterData.defense} fill="#3b82f6" />
                   <Scatter name="Civilian" data={scatterData.civilian} fill="#f97316" />
                 </ScatterChart>
               </ResponsiveContainer>
             </div>
             <div className="text-[11px] text-gray-500 mt-2">
-              Defense incidents cluster near the engagement window; civilian incidents sit firmly above the 5-minute coordination ceiling — exactly the divergence the paper argues for.
+              {untimed.length ? `${untimed.map(i => i.location).join(", ")} had no response before impact (Band F) and cannot be plotted on a time axis. ` : ""}Only Chula Vista's redesigned workflow lands inside its window; the airport and New Jersey cases run from hours to weeks because the latency lived in execution and authority rather than detection.
             </div>
           </Card>
 
           <Card className="p-4">
-            <div className="text-sm text-white mb-2">Latency-band composition by quarter</div>
+            <div className="text-sm text-white mb-2">Incidents by latency band (A–F)</div>
             <div style={{ width: "100%", height: 240 }}>
               <ResponsiveContainer>
-                <BarChart data={quarterData} margin={{ top: 10, right: 30, left: 0, bottom: 10 }}>
+                <BarChart data={bandData} margin={{ top: 10, right: 30, left: 0, bottom: 10 }}>
                   <CartesianGrid stroke="#222" strokeDasharray="3 3" />
-                  <XAxis dataKey="quarter" stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} />
+                  <XAxis dataKey="band" stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} />
                   <YAxis stroke="#888" tick={{ fill: "#ccc", fontSize: 11 }} allowDecimals={false} />
                   <Tooltip contentStyle={{ background: "#0a0a0a", border: "1px solid #333", color: "#fff" }} />
                   <Legend wrapperStyle={{ color: "#ccc" }} />
-                  <Bar dataKey="seconds" stackId="a" fill="#22c55e" name="seconds (≤60)" />
-                  <Bar dataKey="minutes" stackId="a" fill="#eab308" name="minutes (61–600)" />
-                  <Bar dataKey="delayed" stackId="a" fill="#ef4444" name="delayed (>600)" />
+                  <Bar dataKey="defense" stackId="a" fill="#3b82f6" name="defense" />
+                  <Bar dataKey="civilian" stackId="a" fill="#f97316" name="civilian" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
             <div className="text-[11px] text-gray-500 mt-2">
-              When the green band grows quarter over quarter, coordination is winning; when red dominates, perception still beats execution.
+              Defense: A within 60 s, B 1–10 min, C over 10 min. Civilian: A within 2 min, B 2–15 min, C 15 min–1 h, D over 1 h. F means no meaningful response before the threat took effect. Gatwick and Copenhagen reached Band A for protective action but Band D for resolution.
             </div>
           </Card>
         </div>
@@ -1446,7 +1456,9 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
 
   /* Section 2 latency snapshot */
   const totalIncidents = incidents.length;
-  const avgLatency = totalIncidents ? incidents.reduce((a, b) => a + b.total_latency_s, 0) / totalIncidents : 0;
+  const timed = incidents.filter(i => isNum(i.total_latency_s));
+  const avgLatency = timed.length ? timed.reduce((a, b) => a + b.total_latency_s, 0) / timed.length : null;
+  const medianLatency = (() => { const v = timed.map(i => i.total_latency_s).sort((a, b) => a - b); if (!v.length) return null; const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; })();
   const civCount = incidents.filter(i => i.domain === "civilian").length;
   const defCount = incidents.filter(i => i.domain === "defense").length;
   const withinCount = incidents.filter(i => i.within_window === "yes").length;
@@ -1455,10 +1467,9 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const civWithinPct = civCount ? (incidents.filter(i => i.domain === "civilian" && i.within_window === "yes").length / civCount) * 100 : 0;
 
   /* Section 3 incident map filtering */
-  const bandOf = (s) => (s <= 60 ? "seconds" : s <= 600 ? "minutes" : "delayed");
   const filteredIncidents = incidents.filter(i => {
     if (domainFilter !== "all" && i.domain !== domainFilter) return false;
-    if (bandFilter   !== "all" && bandOf(i.total_latency_s) !== bandFilter) return false;
+    if (bandFilter   !== "all" && (i.band || bandOf(i.total_latency_s, i.domain)) !== bandFilter) return false;
     if (outcomeFilter !== "all" && i.outcome !== outcomeFilter) return false;
     return true;
   });
@@ -1466,17 +1477,17 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
     lat: i.lat,
     lon: i.lon,
     color: i.domain === "defense" ? "#3b82f6" : "#f97316",
-    popup: `<b>${i.id}</b><br/>${i.location}<br/>${i.domain} · ${i.incident_type}<br/>${i.total_latency_s}s · ${i.outcome}`,
+    popup: `<b>${i.id}</b><br/>${i.location}<br/>${i.domain} · ${i.incident_type}<br/>${isNum(i.total_latency_s) ? fmtDur(i.total_latency_s) : "no response"} · Band ${i.band || bandOf(i.total_latency_s, i.domain)} · ${i.outcome}`,
   }));
 
   /* Section 4 agentic estimate */
   const agenticRows = incidents.map(i => {
-    const est = i.total_latency_s * 0.37;
+    const est = isNum(i.total_latency_s) ? i.total_latency_s * 0.37 : null;
     return {
       ...i,
       agentic_estimate: est,
-      seconds_saved: i.total_latency_s - est,
-      meets_window: est <= 15 ? "yes" : "no",
+      seconds_saved: isNum(est) ? i.total_latency_s - est : null,
+      meets_window: isNum(est) && est <= windowOf(i.domain) ? "yes" : "no",
     };
   });
   const additionalWithin = agenticRows.filter(r => r.meets_window === "yes" && r.within_window !== "yes").length;
@@ -1496,7 +1507,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const downloadIncidentsCSV = () => {
     const cols = ["id","date","domain","location","lat","lon","incident_type",
       "detection_latency_s","decision_latency_s","execution_latency_s","total_latency_s",
-      "within_window","outcome","triad_lens","detection_description","response_description","source"];
+      "band","latency_basis","within_window","outcome","triad_lens","detection_description","response_description","source"];
     const csv = [
       cols.join(","),
       ...incidents.map(i => cols.map(c => {
@@ -1516,7 +1527,8 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
   const triadStats = (lens) => {
     const subset = incidents.filter(i => i.triad_lens === lens);
     if (!subset.length) return { count: 0, avg: 0, outcomes: {}, positive: 0 };
-    const avg = subset.reduce((a, b) => a + b.total_latency_s, 0) / subset.length;
+    const tsub = subset.filter(i => isNum(i.total_latency_s));
+    const avg = tsub.length ? tsub.reduce((a, b) => a + b.total_latency_s, 0) / tsub.length : null;
     const outcomes = subset.reduce((acc, i) => { acc[i.outcome] = (acc[i.outcome] || 0) + 1; return acc; }, {});
     const positive = subset.filter(i => i.outcome === "threat_neutralized" || i.outcome === "no_harm").length;
     const escapedOrUnknown = subset.filter(i => i.outcome === "threat_escaped" || i.outcome === "unknown").length;
@@ -1617,7 +1629,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         <SectionTitle>Latency Snapshot</SectionTitle>
         <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
           <Metric label="Total Incidents" value={totalIncidents} />
-          <Metric label="Avg Latency (s)" value={num(avgLatency, 1)} />
+          <Metric label="Median Latency" value={fmtDur(medianLatency)} />
           <Metric label="Civilian"        value={civCount} />
           <Metric label="Defense"         value={defCount} />
           <Metric label="Within Window"   value={withinCount} />
@@ -1625,7 +1637,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         </div>
         <div className="mt-3">
           <InfoBox tone="blue">
-            {pct(defWithinPct)} of defense incidents fell within the 15-second engagement window vs {pct(civWithinPct)} of civilian incidents.
+            {pct(defWithinPct)} of defense incidents fell inside the 60-second defense window vs {pct(civWithinPct)} of civilian incidents inside the 2-minute civilian window.
           </InfoBox>
         </div>
       </section>
@@ -1641,15 +1653,19 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
           </Select>
           <Select value={bandFilter} onChange={e => setBandFilter(e.target.value)}>
             <option value="all">Latency Band: all</option>
-            <option value="seconds">seconds (≤60)</option>
-            <option value="minutes">minutes (61–600)</option>
-            <option value="delayed">delayed (&gt;600)</option>
+            <option value="A">Band A</option>
+            <option value="B">Band B</option>
+            <option value="C">Band C</option>
+            <option value="D">Band D</option>
+            <option value="F">Band F</option>
           </Select>
           <Select value={outcomeFilter} onChange={e => setOutcomeFilter(e.target.value)}>
             <option value="all">Outcome: all</option>
             <option value="threat_neutralized">threat_neutralized</option>
             <option value="threat_escaped">threat_escaped</option>
             <option value="no_harm">no_harm</option>
+            <option value="threat_succeeded">threat_succeeded</option>
+            <option value="unknown">unknown</option>
           </Select>
         </div>
         <LeafletMap id="incident-map" center={[20, 0]} zoom={2} markers={incidentMarkers} height={420}
@@ -1689,7 +1705,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
         </div>
         <div className="mt-3">
           <InfoBox tone="green">
-            Under an agentic coordination layer, {additionalWithin} additional incidents would have fallen within the 15-second engagement window.
+            Under an agentic coordination layer, {additionalWithin} additional incidents would have fallen inside their domain window (60 s defense, 2 min civilian).
           </InfoBox>
         </div>
       </section>
@@ -1719,7 +1735,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
           <table className="w-full text-sm">
             <thead className="bg-[#1a1a1a]">
               <tr>
-                {["", "ID","Date","Domain","Location","Type","Det (s)","Dec (s)","Exec (s)","Total (s)","Within","Outcome","Triad"].map(h => (
+                {["", "ID","Date","Domain","Location","Type","Det (s)","Dec (s)","Exec (s)","Latency · Band","Within","Outcome","Triad"].map(h => (
                   <th key={h} className="text-left px-3 py-2 font-medium text-gray-300 border-b border-[#333]">{h}</th>
                 ))}
               </tr>
@@ -1740,10 +1756,10 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                     <td className="px-3 py-2 mono">{safe(i.domain)}</td>
                     <td className="px-3 py-2 mono">{safe(i.location)}</td>
                     <td className="px-3 py-2 mono">{safe(i.incident_type)}</td>
-                    <td className="px-3 py-2 mono">{i.detection_latency_s}</td>
-                    <td className="px-3 py-2 mono">{i.decision_latency_s}</td>
-                    <td className="px-3 py-2 mono">{i.execution_latency_s}</td>
-                    <td className="px-3 py-2 mono">{i.total_latency_s}</td>
+                    <td className="px-3 py-2 mono">{i.detection_latency_s ?? "—"}</td>
+                    <td className="px-3 py-2 mono">{i.decision_latency_s ?? "—"}</td>
+                    <td className="px-3 py-2 mono">{i.execution_latency_s ?? "—"}</td>
+                    <td className="px-3 py-2 mono">{isNum(i.total_latency_s) ? fmtDur(i.total_latency_s) : "none"} · {i.band || bandOf(i.total_latency_s, i.domain)}</td>
                     <td className={`px-3 py-2 mono ${i.within_window === "yes" ? "text-green-400" : "text-red-400"}`}>{i.within_window}</td>
                     <td className="px-3 py-2 mono">{safe(i.outcome)}</td>
                     <td className="px-3 py-2 mono">{safe(i.triad_lens)}</td>
@@ -1753,6 +1769,7 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
                       <td colSpan={13} className="px-6 py-4 text-sm text-gray-300 space-y-2">
                         <div><span className="text-gray-500 uppercase text-xs tracking-wider">Detection</span><br/>{safe(i.detection_description)}</div>
                         <div><span className="text-gray-500 uppercase text-xs tracking-wider">Response</span><br/>{safe(i.response_description)}</div>
+                        <div><span className="text-gray-500 uppercase text-xs tracking-wider">Latency basis</span><br/>{safe(i.latency_basis)}{i.band_note ? ` (${i.band_note})` : ""}</div>
                         <div><span className="text-gray-500 uppercase text-xs tracking-wider">Source</span><br/>{safe(i.source)}</div>
                       </td>
                     </tr>
@@ -1862,9 +1879,14 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
               authorization), and <span className="text-white">execution</span> (deployment and resolution).
             </p>
             <p className="text-sm text-gray-300">
-              The 15-second engagement window is drawn from publicly disclosed counter-UAS doctrine and
-              short-range air defense literature, and is used as a benchmark — not a hard threshold — for
-              "in-window" response.
+              Two defense windows are shown. The 60-second line is the U.S. Army standard for rehearsing
+              detection, decision, defeat and reporting, set because a small attack drone can reach its target
+              30 to 60 seconds after detection at range (Center for Army Lessons Learned, 2026). The shaded
+              5-to-15-second band is a calculation rather than a reported figure: time to impact equals detection
+              distance divided by speed. Standard FPV drones fly at about 100 to 150 km/h (Defense Express, 2024)
+              and tactical acoustic detectors hear them at about 150 to 450 m (Militarnyi, 2026); at about
+              130 km/h (36 m/s) a drone detected 180 to 540 m away arrives in 5 to 15 seconds. Civilian incidents
+              are banded A to D against a 2-minute Band A threshold drawn from mature drone-as-first-responder programs.
             </p>
           </Card>
           <Card className="p-4">
@@ -1873,7 +1895,8 @@ function UASLatencyTab({ apiKey, setApiKey, model, backendUrl }) {
               <li>Open-source reporting gaps: many incidents are never publicly disclosed, especially in defense contexts.</li>
               <li>Inconsistent timestamping: source articles often report relative times ("within minutes") rather than precise intervals.</li>
               <li>Triad-lens tagging reflects analyst judgment rather than a formal, reproducible classifier.</li>
-              <li>This dataset is illustrative rather than comprehensive; absolute counts should not be cited without further validation.</li>
+              <li>The seed dataset is the five incidents coded in the paper (Table 3); it is a case set, not a census, and averages across it should not be cited as rates.</li>
+              <li>Stage-level detection, decision and execution splits are rarely in the public record and are left blank rather than estimated.</li>
             </ul>
           </Card>
         </div>
@@ -1983,7 +2006,7 @@ function PlannerTab() {
   const highestImpact = predictions.length
     ? predictions.reduce((a, b) => (b.annual > a.annual ? b : a), predictions[0])
     : null;
-  const inWindowAfter = predictions.filter(p => p.v4 <= 0.25).length; // 15 seconds = 0.25 min
+  const inWindowAfter = predictions.filter(p => p.v4 <= 2).length; // civilian Band A = 2 min
 
   /* Chart data */
   const chartData = predictions.map(p => ({
@@ -2005,7 +2028,7 @@ function PlannerTab() {
       lines.push(`Highest Impact: ${highestImpact.initiative_name} (${highestImpact.geography}) shows the largest absolute time saved per year, at approximately ${highestImpact.annual.toFixed(2)} minutes annually based on a current response of ${Number(highestImpact.current_avg_response_minutes).toFixed(2)} minutes and ${highestImpact.peak_incidents_per_day} peak incidents per day.`);
       lines.push("");
     }
-    lines.push(`Engagement Window: At the v4 tier, ${inWindowAfter} of ${predictions.length} initiative${predictions.length === 1 ? "" : "s"} fall within the 15-second engagement window benchmark drawn from the UAS Latency Index. The remainder benefit from large percentage reductions but remain bounded by physical travel time.`);
+    lines.push(`Engagement Window: At the v4 tier, ${inWindowAfter} of ${predictions.length} initiative${predictions.length === 1 ? "" : "s"} fall within the two-minute civilian Band A threshold used in the UAS Response Latency Index. The remainder benefit from large percentage reductions but remain bounded by physical travel time.`);
     lines.push("");
     lines.push("Architecture: Recommend an agentic coordination layer that (a) compresses decision latency from ~20s to ~5s through pre-authorized response policies, (b) compresses deployment latency from ~20s to ~10s through automated dispatch, and (c) reduces travel distance 30%–60% through dynamic pre-positioning informed by historical demand surfaces.");
     lines.push("");
