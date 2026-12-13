@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:36:26.059Z",
+  "updated_at": "2026-12-13T14:47:42.919Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 20,
@@ -8,34 +8,28 @@
   },
   "sources": [
     {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
-      "ok": true,
-      "items": 41
+      "source": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/search?q=police%20drone%20program%20launches+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": true,
-      "items": 60
+      "items": 12
     },
     {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/search?q=fire%20department%20drone%20program+when:14d&hl=en-US&gl=US&ceid=US:en",
-      "ok": true,
-      "items": 64
+      "source": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
-      "ok": true,
-      "items": 41
-    },
-    {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/search?q=counter-drone%20incident+when:14d&hl=en-US&gl=US&ceid=US:en",
-      "ok": true,
-      "items": 54
+      "source": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "DroneLife",
@@ -56,21 +50,106 @@
       "items": 10
     },
     {
-      "source": "GDELT",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22police%20drone%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "HTTP 429"
+      "source": "DroneXL",
+      "url": "https://dronexl.co/feed/",
+      "ok": true,
+      "items": 30
     },
     {
-      "source": "GDELT",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
+      "source": "DroneDJ",
+      "url": "https://dronedj.com/feed/",
       "ok": true,
-      "items": 29
+      "items": 25
+    },
+    {
+      "source": "The War Zone",
+      "url": "https://www.twz.com/feed",
+      "ok": true,
+      "items": 40
+    },
+    {
+      "source": "Breaking Defense",
+      "url": "https://breakingdefense.com/feed/",
+      "ok": true,
+      "items": 15
+    },
+    {
+      "source": "DefenseScoop",
+      "url": "https://defensescoop.com/feed/",
+      "ok": true,
+      "items": 10
+    },
+    {
+      "source": "Defense News",
+      "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml",
+      "ok": true,
+      "items": 10
+    },
+    {
+      "source": "Simple Flying",
+      "url": "https://simpleflying.com/feed/",
+      "ok": true,
+      "items": 10
+    },
+    {
+      "source": "Police1",
+      "url": "https://www.police1.com/rss",
+      "ok": false,
+      "error": "HTTP 404"
+    },
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 40
+    },
+    {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "items": 40
     }
   ],
-  "articles_scanned": 265,
+  "articles_scanned": 258,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-ZsaWdodHMv",
+      "title": "Syracuse Airport Police Charge Pilot Accused of 50+ Drone Flights",
+      "url": "https://dronexl.co/2026/12/12/syracuse-airport-drone-pilot-charged-50-flights/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-12T14:24:00.000Z",
+      "first_seen": "2026-12-13T14:47:42.919Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "syracuse",
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Syracuse, United States",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "Syracuse airport police charged a Mattydale man with reckless endangerment over more than 50 unauthorized drone flights near Syracuse Hancock International Airport between November 2024 and July 2025, but the article gives no detection or response timestamps for any flight.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-XRwbGFjZS8",
       "title": "SAFE Perimeter joins JIATF-401 C-UAS marketplace",
@@ -83,9 +162,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -104,7 +180,10 @@
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": true
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-LWRyb25lLw",
@@ -118,9 +197,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": "uk",
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
@@ -138,7 +214,10 @@
         "model": "claude-haiku-5-5",
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
-      }
+      },
+      "key": "uk",
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-5Xcz9vYz01",
@@ -161,6 +240,43 @@
           "outlet": "Cyprus Mail"
         }
       ]
+    },
+    {
+      "id": "CAND-YXRpb25zLw",
+      "title": "Air Force moves to buy Chinese-made DJI drones to inform nuclear security training ops",
+      "url": "https://defensescoop.com/2026/12/09/air-force-dji-drones-nuclear-security-training-operations/",
+      "direct": true,
+      "outlet": "DefenseScoop",
+      "source": "DefenseScoop",
+      "published": "2026-12-09T12:00:00.000Z",
+      "first_seen": "2026-12-13T14:47:42.919Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article reports that the Air Force plans to buy several DJI drone models for counter-drone training at F.E. Warren Air Force Base, and it describes no specific drone incident or response timing.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
     },
     {
       "id": "CAND-UjM_b2M9NQ",
@@ -190,9 +306,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
@@ -210,7 +323,10 @@
         "model": "claude-haiku-5-5",
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
-      }
+      },
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-ZrRT9vYz01",
@@ -240,6 +356,25 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article's title reports a drone sighting that halted flights at Cologne Bonn Airport, but the body text is unavailable, so no timing, date, or response details can be coded.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
       "key": "cologne",
       "reports": 5,
       "related": [
@@ -264,24 +399,7 @@
           "outlet": "Tech Times"
         }
       ],
-      "ai": {
-        "is_uas_incident": true,
-        "domain": "civilian",
-        "place": "Cologne, Germany",
-        "event_date": null,
-        "t0": null,
-        "t1": null,
-        "resolution": null,
-        "t0_to_t1_seconds": null,
-        "t0_to_resolution_seconds": null,
-        "suggested_band": null,
-        "band_basis": null,
-        "evidence_quote": null,
-        "summary": "The article title reports a drone sighting that halted flights at Cologne Bonn Airport, but no body text is available, so no timing or date can be coded.",
-        "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
-      }
+      "hidden": false
     },
     {
       "id": "CAND-hOQT9vYz01",
@@ -295,9 +413,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": "british",
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
         "domain": "defense",
@@ -311,11 +426,16 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no location, date, or response timing can be determined.",
+        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be verified.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
-      }
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "key": "british",
+      "reports": 1,
+      "related": [],
+      "hidden": false
     },
     {
       "id": "CAND-Y5bj9vYz01",
@@ -329,27 +449,29 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": "Drone spotted near an airport; exact time not stated",
-        "t1": "Airport suspended operations; exact time not stated",
+        "t0": null,
+        "t1": null,
         "resolution": null,
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
         "band_basis": null,
-        "evidence_quote": "suspends operations for several hours after drone spotted",
-        "summary": "A drone sighting led an airport in western Germany to suspend operations for several hours, but the article body is missing and no times, date, or specific location are given, so no latency band can be assigned.",
+        "evidence_quote": "Airport in western Germany suspends operations for several hours after drone spotted",
+        "summary": "The headline reports that an airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty, so no detection time, response time, city, or date can be verified.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
-      }
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "hidden": false
     },
     {
       "id": "CAND-5EQT9vYz01",
@@ -363,15 +485,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": "germany",
-      "reports": 2,
-      "related": [
-        {
-          "title": "Drone sighting halts operations at Germany's Airport",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOamVTSmtqM2o3alU1RllmbzhVTlF3RUdDWEsxSVJSMU1sY20zNjRkWUNUb3FGdmFpcTUxVDVCeUdfdmsycFhpTndPYVNKcm9saVRfRlFWSVZuc2ZrTzR5SjlBS3pNQU1iQVpjaHpDRmMyQXotVUhlMExndldSanludG9fN0Z4NkdRNW5ybTB5cw?oc=5",
-          "outlet": "Roya News"
-        }
-      ],
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
@@ -389,10 +502,53 @@
         "model": "claude-haiku-5-5",
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
-      }
+      },
+      "key": "germany",
+      "reports": 2,
+      "related": [
+        {
+          "title": "Drone sighting halts operations at Germany's Airport",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOamVTSmtqM2o3alU1RllmbzhVTlF3RUdDWEsxSVJSMU1sY20zNjRkWUNUb3FGdmFpcTUxVDVCeUdfdmsycFhpTndPYVNKcm9saVRfRlFWSVZuc2ZrTzR5SjlBS3pNQU1iQVpjaHpDRmMyQXotVUhlMExndldSanludG9fN0Z4NkdRNW5ybTB5cw?oc=5",
+          "outlet": "Roya News"
+        }
+      ]
     }
   ],
   "raw": [
+    {
+      "id": "CAND-ZsaWdodHMv",
+      "title": "Syracuse Airport Police Charge Pilot Accused of 50+ Drone Flights",
+      "url": "https://dronexl.co/2026/12/12/syracuse-airport-drone-pilot-charged-50-flights/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-12T14:24:00.000Z",
+      "first_seen": "2026-12-13T14:47:42.919Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Syracuse, United States",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "Syracuse airport police charged a Mattydale man with reckless endangerment over more than 50 unauthorized drone flights near Syracuse Hancock International Airport between November 2024 and July 2025, but the article gives no detection or response timestamps for any flight.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-XRwbGFjZS8",
       "title": "SAFE Perimeter joins JIATF-401 C-UAS marketplace",
@@ -454,7 +610,8 @@
         "model": "claude-haiku-5-5",
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
-      }
+      },
+      "hidden": false
     },
     {
       "id": "CAND-5Xcz9vYz01",
@@ -468,6 +625,40 @@
       "lat": null,
       "lon": null,
       "status": "pending_review"
+    },
+    {
+      "id": "CAND-YXRpb25zLw",
+      "title": "Air Force moves to buy Chinese-made DJI drones to inform nuclear security training ops",
+      "url": "https://defensescoop.com/2026/12/09/air-force-dji-drones-nuclear-security-training-operations/",
+      "direct": true,
+      "outlet": "DefenseScoop",
+      "source": "DefenseScoop",
+      "published": "2026-12-09T12:00:00.000Z",
+      "first_seen": "2026-12-13T14:47:42.919Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article reports that the Air Force plans to buy several DJI drone models for counter-drone training at F.E. Warren Air Force Base, and it describes no specific drone incident or response timing.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
     },
     {
       "id": "CAND-5VUT9vYz01",
@@ -524,7 +715,8 @@
         "model": "claude-haiku-5-5",
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
-      }
+      },
+      "hidden": false
     },
     {
       "id": "CAND-ZrRT9vYz01",
@@ -554,7 +746,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Cologne, Germany",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -564,11 +756,13 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title reports a drone sighting that halted flights at Cologne Bonn Airport, but no body text is available, so no timing or date can be coded.",
+        "summary": "The article's title reports a drone sighting that halted flights at Cologne Bonn Airport, but the body text is unavailable, so no timing, date, or response details can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
-      }
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-hsaj9vYz01",
@@ -608,11 +802,13 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no location, date, or response timing can be determined.",
+        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be verified.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
-      }
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-VFRP29jPTU",
@@ -670,19 +866,21 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": "Drone spotted near an airport; exact time not stated",
-        "t1": "Airport suspended operations; exact time not stated",
+        "t0": null,
+        "t1": null,
         "resolution": null,
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
         "band_basis": null,
-        "evidence_quote": "suspends operations for several hours after drone spotted",
-        "summary": "A drone sighting led an airport in western Germany to suspend operations for several hours, but the article body is missing and no times, date, or specific location are given, so no latency band can be assigned.",
+        "evidence_quote": "Airport in western Germany suspends operations for several hours after drone spotted",
+        "summary": "The headline reports that an airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty, so no detection time, response time, city, or date can be verified.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
-      }
+        "coded_at": "2026-12-13T14:47:42.919Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-5EQT9vYz01",
@@ -713,7 +911,8 @@
         "model": "claude-haiku-5-5",
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
-      }
+      },
+      "hidden": false
     },
     {
       "id": "CAND-Vjdz9vYz01",
