@@ -21,17 +21,26 @@ const AP = { AL:"Ala.",AZ:"Ariz.",AR:"Ark.",CA:"Calif.",CO:"Colo.",CT:"Conn.",DE
 const gnews = (q) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}+when:14d&hl=en-US&gl=US&ceid=US:en`;
 const gdelt = (q) => `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q + " sourcelang:english")}&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc`;
 
+// Direct-link sources come first: their URLs open the publisher's article, so Claude can read it.
+// Google News is kept for early discovery only (its links do not open the article).
 const SOURCES = [
-  { name: "Google News", kind: "rss",   url: gnews('"drone as first responder"') },
-  { name: "Google News", kind: "rss",   url: gnews('police drone program launches') },
-  { name: "Google News", kind: "rss",   url: gnews('fire department drone program') },
-  { name: "Google News", kind: "rss",   url: gnews('drone sightings airport closed') },
-  { name: "Google News", kind: "rss",   url: gnews('counter-drone incident') },
-  { name: "DroneLife",   kind: "rss",   url: "https://dronelife.com/feed/" },
-  { name: "sUAS News",   kind: "rss",   url: "https://www.suasnews.com/feed/" },
+  { name: "GDELT", kind: "gdelt", url: gdelt('("drone as first responder" OR "drone first responder" OR "DFR program")') },
+  { name: "GDELT", kind: "gdelt", url: gdelt('(police OR sheriff OR "fire department") ("drone program" OR "drone unit" OR "drone team")') },
+  { name: "GDELT", kind: "gdelt", url: gdelt('(drone OR drones) (airport OR runway OR airspace) (closed OR halted OR suspended OR diverted OR sighting OR sightings)') },
+  { name: "GDELT", kind: "gdelt", url: gdelt('("counter-drone" OR "counter-UAS" OR "C-UAS") (intercepted OR "shot down" OR jammed OR incursion OR attack)') },
+  { name: "DroneLife",         kind: "rss", url: "https://dronelife.com/feed/" },
+  { name: "sUAS News",         kind: "rss", url: "https://www.suasnews.com/feed/" },
   { name: "Unmanned Airspace", kind: "rss", url: "https://www.unmannedairspace.info/feed/" },
-  { name: "GDELT",       kind: "gdelt", url: gdelt('("drone as first responder" OR "drone first responder" OR "police drone program")') },
-  { name: "GDELT",       kind: "gdelt", url: gdelt('(drone OR drones) (airport OR airspace) (closed OR halted OR suspended OR diverted OR sightings)') },
+  { name: "DroneXL",           kind: "rss", url: "https://dronexl.co/feed/" },
+  { name: "DroneDJ",           kind: "rss", url: "https://dronedj.com/feed/" },
+  { name: "The War Zone",      kind: "rss", url: "https://www.twz.com/feed" },
+  { name: "Breaking Defense",  kind: "rss", url: "https://breakingdefense.com/feed/" },
+  { name: "DefenseScoop",      kind: "rss", url: "https://defensescoop.com/feed/" },
+  { name: "Defense News",      kind: "rss", url: "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml" },
+  { name: "Simple Flying",     kind: "rss", url: "https://simpleflying.com/feed/" },
+  { name: "Police1",           kind: "rss", url: "https://www.police1.com/rss" },
+  { name: "Google News",       kind: "rss", url: gnews('"drone as first responder"'), discovery: true },
+  { name: "Google News",       kind: "rss", url: gnews('drone sightings airport closed'), discovery: true },
 ];
 
 // ---------------- fetch + parse ----------------
@@ -115,13 +124,13 @@ for (const s of SOURCES) {
     let body;
     try { body = await get(s.url); }
     catch (e) { if (!/429|abort/i.test(String(e.message || e))) throw e; await new Promise(r => setTimeout(r, 8000)); body = await get(s.url); }
-    const items = s.kind === "gdelt" ? parseGDELT(body) : parseRSS(body, s.name);
+    const items = (s.kind === "gdelt" ? parseGDELT(body) : parseRSS(body, s.name)).map(x => ({ ...x, direct: !s.discovery }));
     articles.push(...items);
     status.push({ source: s.name, url: s.url, ok: true, items: items.length });
   } catch (e) {
     status.push({ source: s.name, url: s.url, ok: false, error: String(e.message || e) });
   }
-  await new Promise(r => setTimeout(r, s.kind === "gdelt" ? 6000 : 1200)); // GDELT allows about one request every 5 s
+  await new Promise(r => setTimeout(r, s.kind === "gdelt" ? 8000 : 800)); // GDELT allows about one request every 5 s
 }
 
 // de-duplicate by URL and by normalized title
@@ -142,15 +151,16 @@ for (const a of uniq) {
   const agency = agencyOf(text);
   const key = `${c.name}|${c.st}|${agency}`;
   const existing = progMap.get(key);
-  const mention = { title: a.title, url: a.url, outlet: a.outlet, published: a.published };
+  const mention = { title: a.title, url: a.url, outlet: a.outlet, published: a.published, direct: a.direct };
   if (existing) {
     if (!existing.mentions.some(m => m.url === a.url)) existing.mentions = [mention, ...existing.mentions].slice(0, 5);
     existing.last_seen = NOW.toISOString();
     if (existing.program_type !== "DFR" && typeOf(text) === "DFR") existing.program_type = "DFR";
+    if (!existing.direct && a.direct) { existing.source_url = a.url; existing.source_name = a.outlet; existing.direct = true; if (existing.ai && !existing.ai.had_article_text) existing.ai.attempts = 0; }
   } else {
     newPrograms++;
     progMap.set(key, { city: c.name, state: c.st, lat: c.lat, lon: c.lon, agency, program_type: typeOf(text),
-      source_name: a.outlet, source_url: a.url, title: a.title, published: a.published,
+      source_name: a.outlet, source_url: a.url, direct: a.direct, title: a.title, published: a.published,
       first_seen: NOW.toISOString(), last_seen: NOW.toISOString(), mentions: [mention] });
   }
 }
@@ -166,7 +176,7 @@ for (const a of uniq) {
   if (INCIDENT_NEG.test(a.title)) continue;
   if (candMap.has(a.url)) continue;
   const c = findCity(text);
-  candMap.set(a.url, { id: "CAND-" + Buffer.from(a.url).toString("base64url").slice(-10), title: a.title, url: a.url,
+  candMap.set(a.url, { id: "CAND-" + Buffer.from(a.url).toString("base64url").slice(-10), title: a.title, url: a.url, direct: a.direct,
     outlet: a.outlet, source: a.source, published: a.published, first_seen: NOW.toISOString(),
     place: c ? `${c.name}, ${c.st}` : null, lat: c ? c.lat : null, lon: c ? c.lon : null, status: "pending_review" });
 }
@@ -262,17 +272,22 @@ Return JSON:
  "evidence_quote": exact short quote supporting the timing, or null,
  "summary": one plain sentence}`;
 
+for (const p of programs) if (p.hidden && !(p.ai && p.ai.had_article_text)) p.hidden = false;
+for (const c of candMap.values()) if (c.hidden && !(c.ai && c.ai.had_article_text)) c.hidden = false;
+for (const c of candidates) if (c.hidden && !(c.ai && c.ai.had_article_text)) c.hidden = false;
 if (KEY) {
-  const todoP = programs.filter(p => !p.ai).slice(0, Math.ceil(AI_LIMIT / 2));
-  const todoC = candidates.filter(c => !c.ai).slice(0, AI_LIMIT - todoP.length);
+  const needs = (x) => !x.ai || (!x.ai.had_article_text && (x.ai.attempts || 1) < 3);
+  const directFirst = (a, b) => (b.direct ? 1 : 0) - (a.direct ? 1 : 0);
+  const todoP = programs.filter(needs).sort(directFirst).slice(0, Math.ceil(AI_LIMIT / 2));
+  const todoC = candidates.filter(needs).sort(directFirst).slice(0, AI_LIMIT - todoP.length);
   for (const p of todoP) {
     try {
       const text = await articleText(p.source_url);
       const ai = await askClaude(SYS, PROGRAM_PROMPT({ title: p.title, outlet: p.source_name, summary: "" }, text));
       aiCalls++;
       if (ai) {
-        p.ai = { ...ai, model: aiModel, coded_at: NOW.toISOString(), had_article_text: !!text };
-        if (ai.is_us_public_safety_drone_program === false) p.hidden = true;
+        p.ai = { ...ai, model: aiModel, coded_at: NOW.toISOString(), had_article_text: !!text, attempts: ((p.ai && p.ai.attempts) || 0) + 1 };
+        p.hidden = !!text && ai.is_us_public_safety_drone_program === false; // only hide after reading the article
         if (typeof ai.reported_response_seconds === "number") p.reported_response_seconds = ai.reported_response_seconds;
         if (ai.program_type) p.program_type = ai.program_type;
         if (ai.agency) p.agency = ai.agency;
@@ -285,14 +300,14 @@ if (KEY) {
       const ai = await askClaude(SYS, INCIDENT_PROMPT({ title: c.title, outlet: c.outlet, summary: "" }, text));
       aiCalls++;
       if (ai) {
-        c.ai = { ...ai, model: aiModel, coded_at: NOW.toISOString(), had_article_text: !!text };
-        if (ai.is_uas_incident === false) c.hidden = true;
+        c.ai = { ...ai, model: aiModel, coded_at: NOW.toISOString(), had_article_text: !!text, attempts: ((c.ai && c.ai.attempts) || 0) + 1 };
+        c.hidden = !!text && ai.is_uas_incident === false; // only hide after reading the article
       }
     } catch (e) { aiErrors++; console.log("AI incident error:", e.message); }
   }
   // carry AI coding onto the stored raw entries so it is not redone next run
-  for (const c of candidates) { const r = candMap.get(c.url); if (r && c.ai) { r.ai = c.ai; if (c.hidden) r.hidden = true; } }
-  console.log(`AI: ${aiCalls} items coded with ${aiModel || "no model"}, ${aiErrors} errors`);
+  for (const c of candidates) { const r = candMap.get(c.url); if (r && c.ai) { r.ai = c.ai; r.hidden = !!c.hidden; } }
+  console.log(`AI: ${aiCalls} items coded with ${aiModel || "no model"}, ${aiErrors} errors, ${[...todoP, ...todoC].filter(x => x.ai && x.ai.had_article_text).length} read in full`);
 }
 
 await fs.mkdir(OUT, { recursive: true });
