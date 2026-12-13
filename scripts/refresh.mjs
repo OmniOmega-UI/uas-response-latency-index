@@ -38,7 +38,6 @@ const SOURCES = [
   { name: "DefenseScoop",      kind: "rss", url: "https://defensescoop.com/feed/" },
   { name: "Defense News",      kind: "rss", url: "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml" },
   { name: "Simple Flying",     kind: "rss", url: "https://simpleflying.com/feed/" },
-  { name: "Police1",           kind: "rss", url: "https://www.police1.com/rss" },
   { name: "Google News",       kind: "rss", url: gnews('"drone as first responder"'), discovery: true },
   { name: "Google News",       kind: "rss", url: gnews('drone sightings airport closed'), discovery: true },
 ];
@@ -123,14 +122,14 @@ for (const s of SOURCES) {
   try {
     let body;
     try { body = await get(s.url); }
-    catch (e) { if (!/429|abort/i.test(String(e.message || e))) throw e; await new Promise(r => setTimeout(r, 8000)); body = await get(s.url); }
+    catch (e) { if (!/429|abort/i.test(String(e.message || e))) throw e; await new Promise(r => setTimeout(r, 20000)); body = await get(s.url); }
     const items = (s.kind === "gdelt" ? parseGDELT(body) : parseRSS(body, s.name)).map(x => ({ ...x, direct: !s.discovery }));
     articles.push(...items);
     status.push({ source: s.name, url: s.url, ok: true, items: items.length });
   } catch (e) {
     status.push({ source: s.name, url: s.url, ok: false, error: String(e.message || e) });
   }
-  await new Promise(r => setTimeout(r, s.kind === "gdelt" ? 8000 : 800)); // GDELT allows about one request every 5 s
+  await new Promise(r => setTimeout(r, s.kind === "gdelt" ? 15000 : 800)); // GDELT rate-limits shared runner IPs; space calls out
 }
 
 // de-duplicate by URL and by normalized title
