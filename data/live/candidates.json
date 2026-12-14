@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:47:42.919Z",
+  "updated_at": "2026-12-14T07:49:18.669Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 20,
@@ -16,8 +16,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 12
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "HTTP 429"
+      "ok": true,
+      "items": 10
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 40
+      "items": 33
     },
     {
       "source": "Breaking Defense",
@@ -92,27 +92,38 @@
       "items": 10
     },
     {
-      "source": "Police1",
-      "url": "https://www.police1.com/rss",
-      "ok": false,
-      "error": "HTTP 404"
-    },
-    {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 40
+      "items": 36
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 40
+      "items": 43
     }
   ],
-  "articles_scanned": 258,
+  "articles_scanned": 246,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-dsVT9vYz01",
+      "title": "Bangladesh Has Not Announced Airspace Ban on Indian Aircraft After Drone Allegations; Pakistan Extends Its Own Closure to Dec 24",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5PZEFweVRlQzZwZTFlU1N4djdmSkIxT28wMFRCdzVIMzZ5MFRfZVZfOGJqRFBaZmpxa1hyV080a2FXcDZZbE1pVVkxdFdlSkxVcVFLeEh3RVpfVWxmYkF4XzFkRHdTQUh3aGhNcFJPTEhDWlU?oc=5",
+      "direct": false,
+      "outlet": "Avi-Go",
+      "source": "Google News",
+      "published": "2026-12-14T02:40:33.000Z",
+      "first_seen": "2026-12-14T07:49:18.669Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": []
+    },
     {
       "id": "CAND-ZsaWdodHMv",
       "title": "Syracuse Airport Police Charge Pilot Accused of 50+ Drone Flights",
@@ -126,9 +137,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": "syracuse",
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
@@ -148,7 +156,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": false
+      "hidden": false,
+      "key": "syracuse",
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-XRwbGFjZS8",
@@ -215,6 +226,7 @@
         "coded_at": "2026-12-13T14:36:26.059Z",
         "had_article_text": false
       },
+      "hidden": false,
       "key": "uk",
       "reports": 1,
       "related": []
@@ -254,9 +266,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -276,7 +285,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-UjM_b2M9NQ",
@@ -309,7 +321,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": null,
+        "place": "Ho Chi Minh City, Vietnam",
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -319,11 +331,13 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports two drone sightings that disrupted 73 flights at Tan Son Nhat, but the article body is empty, so no timing, location date, or response details can be confirmed.",
+        "summary": "The headline reports that two drone sightings disrupted 73 flights at Tan Son Nhat airport, but the article body is empty, so no timing for detection, response, or resolution can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
+        "coded_at": "2026-12-14T07:49:18.669Z",
+        "had_article_text": false,
+        "attempts": 1
       },
+      "hidden": false,
       "key": null,
       "reports": 1,
       "related": []
@@ -342,7 +356,27 @@
       "status": "pending_review",
       "key": "jersey",
       "reports": 1,
-      "related": []
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Jersey",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports drone sightings disrupting flights at Jersey Airport on two consecutive evenings, but the article has no body text, so no detection, response, or resolution times can be determined.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-14T07:49:18.669Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-UVE_b2M9NQ",
@@ -375,6 +409,7 @@
         "had_article_text": false,
         "attempts": 1
       },
+      "hidden": false,
       "key": "cologne",
       "reports": 5,
       "related": [
@@ -398,8 +433,7 @@
           "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOaGpPOE5jcUtTS2tVLUw3dzY1QkhSbzNtS0dLZFFEdnhHbnJhbTFuQ1Z0UmxGaXNmbU5xUGlFZkFyVFhUdDdSY2dDY0ZMbTJtVWNyZG5lWWFVRnFtS0VSZEtYRnBZeG5MSk1OVW5OWVQwdm9nN1FJVW9xUlNQdGlmYTJtWkxhVzdieG9QRTZTWmUwblBFUjZPc3NtanlrMjdrbE04ckVINEk0SmxBcGlCVWhJNDJoUFdqdUlqRUtPSzBFYmdEODQ5YkdGVnFERTc0bnFwNThRajhJSUFXUGc?oc=5",
           "outlet": "Tech Times"
         }
-      ],
-      "hidden": false
+      ]
     },
     {
       "id": "CAND-hOQT9vYz01",
@@ -426,16 +460,16 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be verified.",
+        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be confirmed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:47:42.919Z",
+        "coded_at": "2026-12-14T07:49:18.669Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
+      "hidden": false,
       "key": "british",
       "reports": 1,
-      "related": [],
-      "hidden": false
+      "related": []
     },
     {
       "id": "CAND-Y5bj9vYz01",
@@ -454,24 +488,24 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": null,
-        "t1": null,
-        "resolution": null,
+        "t0": "Drone spotted at the airport (no time stated)",
+        "t1": "Airport suspended operations (no time stated)",
+        "resolution": "Operations suspended for several hours (end time not stated)",
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
-        "band_basis": null,
-        "evidence_quote": "Airport in western Germany suspends operations for several hours after drone spotted",
-        "summary": "The headline reports that an airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty, so no detection time, response time, city, or date can be verified.",
+        "band_basis": "No clock times are given, so no interval can be measured against the civilian bands.",
+        "evidence_quote": "suspends operations for several hours after drone spotted",
+        "summary": "An airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty and gives no times, city, or date.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:47:42.919Z",
+        "coded_at": "2026-12-14T07:49:18.669Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
+      "hidden": false,
       "key": null,
       "reports": 1,
-      "related": [],
-      "hidden": false
+      "related": []
     },
     {
       "id": "CAND-5EQT9vYz01",
@@ -498,11 +532,13 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": "Drone sighting suspends flights at airport in Germany for 2.5 hours",
-        "summary": "A headline reports that a drone sighting suspended flights at a German airport for 2.5 hours, but the article body is unavailable, so the city, date, and detection and response times cannot be determined.",
+        "summary": "The headline reports a drone sighting that suspended flights at a German airport for 2.5 hours, but the article has no body text, so no detection, response, or event date can be timed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
+        "coded_at": "2026-12-14T07:49:18.669Z",
+        "had_article_text": false,
+        "attempts": 1
       },
+      "hidden": false,
       "key": "germany",
       "reports": 2,
       "related": [
@@ -515,6 +551,20 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-dsVT9vYz01",
+      "title": "Bangladesh Has Not Announced Airspace Ban on Indian Aircraft After Drone Allegations; Pakistan Extends Its Own Closure to Dec 24",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5PZEFweVRlQzZwZTFlU1N4djdmSkIxT28wMFRCdzVIMzZ5MFRfZVZfOGJqRFBaZmpxa1hyV080a2FXcDZZbE1pVVkxdFdlSkxVcVFLeEh3RVpfVWxmYkF4XzFkRHdTQUh3aGhNcFJPTEhDWlU?oc=5",
+      "direct": false,
+      "outlet": "Avi-Go",
+      "source": "Google News",
+      "published": "2026-12-14T02:40:33.000Z",
+      "first_seen": "2026-12-14T07:49:18.669Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
     {
       "id": "CAND-ZsaWdodHMv",
       "title": "Syracuse Airport Police Charge Pilot Accused of 50+ Drone Flights",
@@ -701,7 +751,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": null,
+        "place": "Ho Chi Minh City, Vietnam",
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -711,10 +761,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports two drone sightings that disrupted 73 flights at Tan Son Nhat, but the article body is empty, so no timing, location date, or response details can be confirmed.",
+        "summary": "The headline reports that two drone sightings disrupted 73 flights at Tan Son Nhat airport, but the article body is empty, so no timing for detection, response, or resolution can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
+        "coded_at": "2026-12-14T07:49:18.669Z",
+        "had_article_text": false,
+        "attempts": 1
       },
       "hidden": false
     },
@@ -729,7 +780,27 @@
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Jersey",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports drone sightings disrupting flights at Jersey Airport on two consecutive evenings, but the article has no body text, so no detection, response, or resolution times can be determined.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-14T07:49:18.669Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-UVE_b2M9NQ",
@@ -802,11 +873,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be verified.",
+        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be confirmed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:47:42.919Z",
+        "coded_at": "2026-12-14T07:49:18.669Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -866,19 +937,19 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": null,
-        "t1": null,
-        "resolution": null,
+        "t0": "Drone spotted at the airport (no time stated)",
+        "t1": "Airport suspended operations (no time stated)",
+        "resolution": "Operations suspended for several hours (end time not stated)",
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
-        "band_basis": null,
-        "evidence_quote": "Airport in western Germany suspends operations for several hours after drone spotted",
-        "summary": "The headline reports that an airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty, so no detection time, response time, city, or date can be verified.",
+        "band_basis": "No clock times are given, so no interval can be measured against the civilian bands.",
+        "evidence_quote": "suspends operations for several hours after drone spotted",
+        "summary": "An airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty and gives no times, city, or date.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:47:42.919Z",
+        "coded_at": "2026-12-14T07:49:18.669Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -907,10 +978,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": "Drone sighting suspends flights at airport in Germany for 2.5 hours",
-        "summary": "A headline reports that a drone sighting suspended flights at a German airport for 2.5 hours, but the article body is unavailable, so the city, date, and detection and response times cannot be determined.",
+        "summary": "The headline reports a drone sighting that suspended flights at a German airport for 2.5 hours, but the article has no body text, so no detection, response, or event date can be timed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
+        "coded_at": "2026-12-14T07:49:18.669Z",
+        "had_article_text": false,
+        "attempts": 1
       },
       "hidden": false
     },
