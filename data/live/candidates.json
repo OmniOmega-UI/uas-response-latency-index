@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T07:49:18.669Z",
+  "updated_at": "2026-12-15T10:02:16.049Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 20,
@@ -11,25 +11,25 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "HTTP 429"
+      "ok": true,
+      "items": 5
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 10
+      "ok": false,
+      "error": "This operation was aborted"
     },
     {
       "source": "DroneLife",
@@ -46,8 +46,8 @@
     {
       "source": "Unmanned Airspace",
       "url": "https://www.unmannedairspace.info/feed/",
-      "ok": true,
-      "items": 10
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "DroneXL",
@@ -95,18 +95,35 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 36
+      "items": 43
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 43
+      "items": 38
     }
   ],
-  "articles_scanned": 246,
+  "articles_scanned": 238,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-WNlbnRlci8",
+      "title": "Iran Claims It Destroyed a US Drone Command Center in Kuwait",
+      "url": "https://dronexl.co/2026/12/14/irgc-claims-kuwait-ali-al-salem-drone-command-center/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-14T11:20:00.000Z",
+      "first_seen": "2026-12-15T10:02:16.049Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "kuwait",
+      "reports": 1,
+      "related": []
+    },
     {
       "id": "CAND-dsVT9vYz01",
       "title": "Bangladesh Has Not Announced Airspace Ban on Indian Aircraft After Drone Allegations; Pakistan Extends Its Own Closure to Dec 24",
@@ -122,7 +139,27 @@
       "status": "pending_review",
       "key": null,
       "reports": 1,
-      "related": []
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The title says Bangladesh has not announced an airspace ban on Indian aircraft after drone allegations and that Pakistan extended its own airspace closure to Dec 24, but the article has no body text, so no drone detection, response, or timing can be verified.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-15T10:02:16.049Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-ZsaWdodHMv",
@@ -221,10 +258,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The title says gangs were sentenced for using drones to smuggle contraband into UK prisons, but the article has no body text, so no location, date, or response timing can be recorded.",
+        "summary": "The article title reports that gangs were sentenced for smuggling contraband into UK prisons by drone, but the article has no body text, so no timing or location details can be extracted.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
+        "coded_at": "2026-12-15T10:02:16.049Z",
+        "had_article_text": false,
+        "attempts": 1
       },
       "hidden": false,
       "key": "uk",
@@ -354,9 +392,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": "jersey",
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
@@ -376,7 +411,10 @@
         "had_article_text": false,
         "attempts": 1
       },
-      "hidden": false
+      "hidden": false,
+      "key": "jersey",
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-UVE_b2M9NQ",
@@ -393,7 +431,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": null,
+        "place": "Cologne, Germany",
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -403,11 +441,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article's title reports a drone sighting that halted flights at Cologne Bonn Airport, but the body text is unavailable, so no timing, date, or response details can be coded.",
+        "summary": "The headline reports a drone sighting that halted flights at Cologne Bonn Airport, but the article has no body text, so no date or response timing can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:47:42.919Z",
+        "coded_at": "2026-12-15T10:02:16.049Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false,
       "key": "cologne",
@@ -460,11 +498,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be confirmed.",
+        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no location, date, or response timing can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-15T10:02:16.049Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": "british",
@@ -488,19 +526,19 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": "Drone spotted at the airport (no time stated)",
-        "t1": "Airport suspended operations (no time stated)",
-        "resolution": "Operations suspended for several hours (end time not stated)",
+        "t0": "Drone spotted at a western German airport; exact time not stated",
+        "t1": "Airport suspended operations; time not stated",
+        "resolution": "Operations resumed after 'several hours'; exact time not stated",
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
-        "band_basis": "No clock times are given, so no interval can be measured against the civilian bands.",
+        "band_basis": "No T0 or T1 timestamps are given in the title or text, so no interval can be measured against the civilian bands.",
         "evidence_quote": "suspends operations for several hours after drone spotted",
-        "summary": "An airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty and gives no times, city, or date.",
+        "summary": "An airport in western Germany suspended operations for several hours after a drone was spotted, but the article gives no timestamps or location beyond the region.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-15T10:02:16.049Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": null,
@@ -552,6 +590,20 @@
   ],
   "raw": [
     {
+      "id": "CAND-WNlbnRlci8",
+      "title": "Iran Claims It Destroyed a US Drone Command Center in Kuwait",
+      "url": "https://dronexl.co/2026/12/14/irgc-claims-kuwait-ali-al-salem-drone-command-center/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-14T11:20:00.000Z",
+      "first_seen": "2026-12-15T10:02:16.049Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
+    {
       "id": "CAND-dsVT9vYz01",
       "title": "Bangladesh Has Not Announced Airspace Ban on Indian Aircraft After Drone Allegations; Pakistan Extends Its Own Closure to Dec 24",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5PZEFweVRlQzZwZTFlU1N4djdmSkIxT28wMFRCdzVIMzZ5MFRfZVZfOGJqRFBaZmpxa1hyV080a2FXcDZZbE1pVVkxdFdlSkxVcVFLeEh3RVpfVWxmYkF4XzFkRHdTQUh3aGhNcFJPTEhDWlU?oc=5",
@@ -563,7 +615,27 @@
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The title says Bangladesh has not announced an airspace ban on Indian aircraft after drone allegations and that Pakistan extended its own airspace closure to Dec 24, but the article has no body text, so no drone detection, response, or timing can be verified.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-15T10:02:16.049Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-ZsaWdodHMv",
@@ -656,10 +728,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The title says gangs were sentenced for using drones to smuggle contraband into UK prisons, but the article has no body text, so no location, date, or response timing can be recorded.",
+        "summary": "The article title reports that gangs were sentenced for smuggling contraband into UK prisons by drone, but the article has no body text, so no timing or location details can be extracted.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:36:26.059Z",
-        "had_article_text": false
+        "coded_at": "2026-12-15T10:02:16.049Z",
+        "had_article_text": false,
+        "attempts": 1
       },
       "hidden": false
     },
@@ -817,7 +890,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": null,
+        "place": "Cologne, Germany",
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -827,11 +900,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article's title reports a drone sighting that halted flights at Cologne Bonn Airport, but the body text is unavailable, so no timing, date, or response details can be coded.",
+        "summary": "The headline reports a drone sighting that halted flights at Cologne Bonn Airport, but the article has no body text, so no date or response timing can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-13T14:47:42.919Z",
+        "coded_at": "2026-12-15T10:02:16.049Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -873,11 +946,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no timing, location, or date can be confirmed.",
+        "summary": "The headline reports that US forces reportedly repelled a suspected Iranian drone incursion at a British air base, but the article has no body text, so no location, date, or response timing can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-15T10:02:16.049Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -937,19 +1010,19 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": "Drone spotted at the airport (no time stated)",
-        "t1": "Airport suspended operations (no time stated)",
-        "resolution": "Operations suspended for several hours (end time not stated)",
+        "t0": "Drone spotted at a western German airport; exact time not stated",
+        "t1": "Airport suspended operations; time not stated",
+        "resolution": "Operations resumed after 'several hours'; exact time not stated",
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
-        "band_basis": "No clock times are given, so no interval can be measured against the civilian bands.",
+        "band_basis": "No T0 or T1 timestamps are given in the title or text, so no interval can be measured against the civilian bands.",
         "evidence_quote": "suspends operations for several hours after drone spotted",
-        "summary": "An airport in western Germany suspended operations for several hours after a drone was spotted, but the article body is empty and gives no times, city, or date.",
+        "summary": "An airport in western Germany suspended operations for several hours after a drone was spotted, but the article gives no timestamps or location beyond the region.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-15T10:02:16.049Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
