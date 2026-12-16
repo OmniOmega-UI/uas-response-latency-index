@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16T05:54:35.013Z",
+  "updated_at": "2026-12-16T17:08:52.725Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 20,
+    "calls": 18,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -10,8 +10,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
@@ -22,14 +22,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 7
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -95,18 +95,55 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 49
+      "items": 52
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 38
+      "items": 37
     }
   ],
-  "articles_scanned": 260,
+  "articles_scanned": 253,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-XJlbmVzcy8",
+      "title": "Echodyne and Airwise Sign Strategic Collaboration Agreement for Airspace Awareness",
+      "url": "https://www.suasnews.com/2026/12/echodyne-and-airwise-sign-strategic-collaboration-agreement-for-airspace-awareness/",
+      "direct": true,
+      "outlet": "sUAS News",
+      "source": "sUAS News",
+      "published": "2026-12-16T16:59:14.000Z",
+      "first_seen": "2026-12-16T17:08:52.725Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article announces a strategic collaboration between Echodyne and Airwise Solutions to integrate radar data into Airwise Nexus for airspace awareness and counter-UAS operations, and describes no specific drone incident or response timing.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-16T17:08:52.725Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "id": "CAND-1zeXN0ZW0v",
       "title": "Echodyne brings radar data to Airwise's Nexus airspace awareness and C-UAS system",
@@ -120,9 +157,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -142,7 +176,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-XItYmFzZS8",
@@ -157,9 +194,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": "ethiopian",
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -179,7 +213,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": "ethiopian",
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-WVmZm9ydC8",
@@ -194,9 +231,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -216,7 +250,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-Wtvc292by8",
@@ -231,9 +268,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -253,7 +287,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-1zeXN0ZW0v",
@@ -268,9 +305,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -290,7 +324,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-WNlbnRlci8",
@@ -323,7 +360,7 @@
       "lon": null,
       "status": "pending_review",
       "ai": {
-        "is_uas_incident": true,
+        "is_uas_incident": false,
         "domain": null,
         "place": null,
         "event_date": null,
@@ -335,11 +372,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline references drone allegations and an airspace response (Bangladesh not announcing a ban on Indian aircraft, Pakistan extending its closure to Dec 24), but the article has no body text, so no detection, response, or resolution times can be coded.",
+        "summary": "The article has no body text, so the title's mention of drone allegations and the Pakistan airspace closure extension cannot be verified or timed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": null,
@@ -433,7 +470,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": null,
+        "place": "London, United Kingdom",
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -441,13 +478,13 @@
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
-        "band_basis": null,
+        "band_basis": "The article gives no timestamp for first detection, first response, or resolution of any drone event, so no interval can be measured.",
         "evidence_quote": null,
-        "summary": "The article title reports that gangs were sentenced for smuggling contraband into UK prisons by drone, but the article has no body text, so no timing or location details can be extracted.",
+        "summary": "The article reports Metropolitan Police arrests and sentencings for drone-based contraband smuggling into UK prisons, including one drone smashed out of the air by an officer, but states no timing for detection, response, or resolution.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-15T10:02:16.049Z",
-        "had_article_text": false,
-        "attempts": 1
+        "coded_at": "2026-12-16T17:08:52.725Z",
+        "had_article_text": true,
+        "attempts": 2
       },
       "hidden": false,
       "key": "uk",
@@ -544,7 +581,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Ho Chi Minh City, Vietnam",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -554,11 +591,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that two drone sightings disrupted 73 flights at Tan Son Nhat airport, but the article body is empty, so no timing for detection, response, or resolution can be determined.",
+        "summary": "The headline says two drone sightings disrupted 73 flights at Tan Son Nhat, but the article has no body text, so no detection, response, or resolution times can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false,
       "key": null,
@@ -616,7 +653,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Cologne, Germany",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -626,11 +663,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports a drone sighting that halted flights at Cologne Bonn Airport, but the article has no body text, so no date or response timing can be determined.",
+        "summary": "The headline reports a drone sighting that halted flights at Cologne Bonn Airport, but the article has no body text, so no detection, response, or resolution times or event date are available to code.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-15T10:02:16.049Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": "cologne",
@@ -775,6 +812,40 @@
   ],
   "raw": [
     {
+      "id": "CAND-XJlbmVzcy8",
+      "title": "Echodyne and Airwise Sign Strategic Collaboration Agreement for Airspace Awareness",
+      "url": "https://www.suasnews.com/2026/12/echodyne-and-airwise-sign-strategic-collaboration-agreement-for-airspace-awareness/",
+      "direct": true,
+      "outlet": "sUAS News",
+      "source": "sUAS News",
+      "published": "2026-12-16T16:59:14.000Z",
+      "first_seen": "2026-12-16T17:08:52.725Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article announces a strategic collaboration between Echodyne and Airwise Solutions to integrate radar data into Airwise Nexus for airspace awareness and counter-UAS operations, and describes no specific drone incident or response timing.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-16T17:08:52.725Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
+    {
       "id": "CAND-1zeXN0ZW0v",
       "title": "Echodyne brings radar data to Airwise's Nexus airspace awareness and C-UAS system",
       "url": "https://www.unmannedairspace.info/uncategorized/echodyne-brings-radar-data-to-airwises-nexus-airspace-awareness-and-c-uas-system/",
@@ -972,7 +1043,7 @@
       "lon": null,
       "status": "pending_review",
       "ai": {
-        "is_uas_incident": true,
+        "is_uas_incident": false,
         "domain": null,
         "place": null,
         "event_date": null,
@@ -984,11 +1055,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline references drone allegations and an airspace response (Bangladesh not announcing a ban on Indian aircraft, Pakistan extending its closure to Dec 24), but the article has no body text, so no detection, response, or resolution times can be coded.",
+        "summary": "The article has no body text, so the title's mention of drone allegations and the Pakistan airspace closure extension cannot be verified or timed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -1073,7 +1144,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": null,
+        "place": "London, United Kingdom",
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -1081,13 +1152,13 @@
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
-        "band_basis": null,
+        "band_basis": "The article gives no timestamp for first detection, first response, or resolution of any drone event, so no interval can be measured.",
         "evidence_quote": null,
-        "summary": "The article title reports that gangs were sentenced for smuggling contraband into UK prisons by drone, but the article has no body text, so no timing or location details can be extracted.",
+        "summary": "The article reports Metropolitan Police arrests and sentencings for drone-based contraband smuggling into UK prisons, including one drone smashed out of the air by an officer, but states no timing for detection, response, or resolution.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-15T10:02:16.049Z",
-        "had_article_text": false,
-        "attempts": 1
+        "coded_at": "2026-12-16T17:08:52.725Z",
+        "had_article_text": true,
+        "attempts": 2
       },
       "hidden": false
     },
@@ -1179,7 +1250,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Ho Chi Minh City, Vietnam",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -1189,11 +1260,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports that two drone sightings disrupted 73 flights at Tan Son Nhat airport, but the article body is empty, so no timing for detection, response, or resolution can be determined.",
+        "summary": "The headline says two drone sightings disrupted 73 flights at Tan Son Nhat, but the article has no body text, so no detection, response, or resolution times can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -1245,7 +1316,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Cologne, Germany",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -1255,11 +1326,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports a drone sighting that halted flights at Cologne Bonn Airport, but the article has no body text, so no date or response timing can be determined.",
+        "summary": "The headline reports a drone sighting that halted flights at Cologne Bonn Airport, but the article has no body text, so no detection, response, or resolution times or event date are available to code.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-15T10:02:16.049Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },

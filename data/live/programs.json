@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16T05:54:35.013Z",
+  "updated_at": "2026-12-16T17:08:52.725Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 20,
+    "calls": 18,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -10,8 +10,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
@@ -22,14 +22,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 7
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 49
+      "items": 52
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 38
+      "items": 37
     }
   ],
-  "articles_scanned": 260,
+  "articles_scanned": 253,
   "new_this_run": 0,
   "programs": [
     {
@@ -120,7 +120,7 @@
       "title": "Utica Police credit 'Drone as First Responder' for finding man with .45-caliber handgun",
       "published": "2026-12-14T18:50:59.000Z",
       "first_seen": "2026-12-15T10:02:16.049Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
         {
           "title": "Utica Police drone aides in arrest",
@@ -146,11 +146,11 @@
         "status": "operating",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "According to the headline, Utica Police credited their 'Drone as First Responder' program with finding a man carrying a .45-caliber handgun, but the article body is unavailable and no response time is reported.",
+        "summary": "Per the headline only, Utica Police credited their 'Drone as First Responder' program with finding a man carrying a .45-caliber handgun; the article body is unavailable, so no response time is reported.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -167,7 +167,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -220,15 +220,15 @@
         "city": "Toledo",
         "state": null,
         "agency": "Police Department",
-        "program_type": "Municipal UAS",
+        "program_type": null,
         "status": "operating",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "According to the headline only, a Toledo Police drone located a missing 87-year-old man after plate cameras narrowed the search; the article has no body text, so no response time is reported.",
+        "summary": "A Toledo Police drone located a missing 87-year-old man after plate cameras helped narrow the search, but the article body is empty and no response time is reported.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -282,7 +282,7 @@
       "title": "Renton Police launch drone as first responder program",
       "published": "2026-12-03T01:31:27.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
         {
           "title": "Renton Police launch drone as first responder program",
@@ -320,7 +320,7 @@
       "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
       "published": "2026-12-10T00:52:28.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
         {
           "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
@@ -358,8 +358,15 @@
       "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
       "published": "2026-12-03T08:00:00.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
+        {
+          "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQnYwWXlKRkx0YVVQZHVqTmRKem5hZXdWSDhHX2ZpcU1Ra1JoeTdaUFUtb3dMV05QWktUcHZfQjBPRGhMbVdxbVlfaUp1TUxNRVZTSGtYZXZfZHZaVExhcmFkT0hzSGZtZk52Q3RRU1IxZk5QQmFnUkpMQk0zV2taMk9BZWFtT0o0NUcwVGdEQQ?oc=5",
+          "outlet": "Yahoo",
+          "published": "2026-12-03T08:00:00.000Z",
+          "direct": false
+        },
         {
           "title": "Here's how Knoxville police's 'Drone as First Responder' program has helped officers since its launch",
           "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPZkx2RXNkb19RT0E5bTViUW83ajBiVUtXdWhLVEVHTHZQSG1MaklXNEcxRE53bG53NnFaR050RXBvRHdfWmxzX1RKdmdrZGJtLWUxUTByN1A3TkdUU19VTDBYMi1VanZMRUJYMU9wT0dDeERoUWZsSXZQd1lKTXR6cXhXUTh3bHd3bThFSm1jZHRpT21QQjFmb1l6cXF3ZzJxejJZSHh5TndJQURhT091dmwya29wcHY0S3NMdVFVY2NBSVVwcFM2RFFxSjZWNWpueWsyVTJKdzE3eUFBcE16bGNNdDN1Q2c0T3ZZU1VrZ3MzZw?oc=5",
@@ -396,7 +403,7 @@
       "title": "Naperville police to launch Drone as First Responder program",
       "published": "2026-12-10T19:24:58.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
         {
           "title": "Naperville Police to Launch Drone First Responder Program by Early Summer 2027",
@@ -440,7 +447,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
         {
           "title": "Attorney discusses potential law uses of Bryan police drone footage",
@@ -536,8 +543,15 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-16T05:54:35.013Z",
+      "last_seen": "2026-12-16T17:08:52.725Z",
       "mentions": [
+        {
+          "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQejA4SGR6TTBGdWIwSkI2UVo0TV8zdmtUTmt1RmpDWEtVZFd5c0lSWWR6LXo2RmFfSHBMOFlQb2NNSTZ3QlNhYTZ5ZUc1LTJKM29QWFl3SElEOTRmUUhYX3pwSS1wRjNjSEQ2dV9OYmJpSjk0REJCUWxSdnlDUUQwS3FyZTN5eVE?oc=5",
+          "outlet": "Yahoo",
+          "published": "2026-12-10T20:16:37.000Z",
+          "direct": false
+        },
         {
           "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLW9WenJOZE9vYVlHS1VrV05IWmpQbk8wbGVIaHlUU1ROLUZueVJGTF9NeXpmdjdzMVptLW80S3BUUTAtdUp5UC1sZXJBcUNkV3FoNmFPZXVwWTdUSzJ2VDhaV0Q1TVh0TlRkWXE2aHBpbnpnLU5Yei03UTNMem10WnZfUnZrNlpUUlVqQXM1Y1RRc0JXWEN4d1ZVbjBRN3lvNXFlR2xkOEdYanoyakhhNFVRYm9pTXBxVC1ndFFwMFfSAcYBQVVfeXFMTXpoRXRsT0VwRFo2bFk2TTY3eXhPd01CaV9yejA2U0JqUVMzTmh0ZnJVNFJwREJVRmpLV216ME5lc05mbW1rc1Z2b094UXJwYzJmWXZnRDRtcmRHdmNUY2xWX1NudzhzSWxPdzNzUUdfZy04Vy1OZk9PZUpTdkpTa29NdWRqQzYwWUVROUtJZ3ZmeDZ4X3ozSkFyM3BoclI2M1BfekJGX21pZlZJdGJkd3A1N3ZZMTF0SkQ3TTJESmxXdjI4cGdR?oc=5",
@@ -592,11 +606,11 @@
         "status": "expanding",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "According to the headline only, the Nashville Police Department is seeking drones to expand its first responder drone program after a test phase; the article has no body text, so no response time is reported.",
+        "summary": "A headline from Tennessee Conservative says the Nashville Police Department is seeking drones to expand its First Responder program after a test phase, but no body text was available to report response times.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -630,11 +644,11 @@
         "status": "proposed",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "A Joliet police drone program is heading to the City Council, according to the headline, but the article body is unavailable and no response time is reported.",
+        "summary": "The Joliet police drone program is headed to the City Council, which also ended two hospital-area TIF districts, though the article body is unavailable and no response time is reported.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -660,7 +674,7 @@
         }
       ],
       "ai": {
-        "is_us_public_safety_drone_program": true,
+        "is_us_public_safety_drone_program": false,
         "city": "Bellevue",
         "state": null,
         "agency": "Police Department",
@@ -668,11 +682,11 @@
         "status": "launching",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "The Bellevue Police Department's drones are set to begin flying to emergency calls within days, according to the headline, though no body text or response time is available.",
+        "summary": "The headline says Bellevue police drones will begin flying to emergency calls within days, but the text has no body, and it does not state a state or country, so the US classification cannot be confirmed and no response time is reported.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -706,11 +720,11 @@
         "status": "launching",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "According to its title, the Bristol, TN Fire Department launched a drone program, but the article body is unavailable and no response time is reported.",
+        "summary": "According to its headline, the Bristol, TN Fire Department launched a drone program, but the article body is unavailable, so no response time or program details can be confirmed.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
@@ -734,7 +748,23 @@
           "outlet": "DroneXL",
           "published": "2026-12-06T12:36:00.000Z"
         }
-      ]
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Pueblo",
+        "state": "CO",
+        "agency": "Police Department",
+        "program_type": "Municipal UAS",
+        "status": "operating",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "A Pueblo police drone reportedly located three people and a bearded dragon lost in smoke, but the article body is unavailable, so no response time is reported.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-16T17:08:52.725Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "city": "Apple Valley",
@@ -758,19 +788,19 @@
         }
       ],
       "ai": {
-        "is_us_public_safety_drone_program": false,
+        "is_us_public_safety_drone_program": true,
         "city": "Apple Valley",
         "state": null,
         "agency": "Police Department",
-        "program_type": null,
+        "program_type": "Municipal UAS",
         "status": "proposed",
         "reported_response_seconds": null,
         "response_quote": null,
-        "summary": "The headline reports that Apple Valley police proposed a $35,000 drone program for 2027, with the City Council to revisit the proposal on December 22, but the text gives no body, state, or response-time details, so U.S. location and program type cannot be confirmed.",
+        "summary": "Apple Valley Police have proposed a $35,000 drone program for 2027, and the City Council is set to revisit the proposal on December 22.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
+        "coded_at": "2026-12-16T17:08:52.725Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     }
