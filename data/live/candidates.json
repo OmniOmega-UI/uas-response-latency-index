@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T00:00:09.138Z",
+  "updated_at": "2026-12-17T05:45:46.543Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 12,
+    "calls": 7,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -16,8 +16,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 4
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 37
+      "items": 38
     },
     {
       "source": "Breaking Defense",
@@ -104,7 +104,7 @@
       "items": 36
     }
   ],
-  "articles_scanned": 257,
+  "articles_scanned": 262,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
     {
@@ -786,17 +786,17 @@
         "event_date": null,
         "t0": null,
         "t1": null,
-        "resolution": null,
+        "resolution": "Flights at a German airport were suspended for 2.5 hours (per headline; end time not stated)",
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": "Drone sighting suspends flights at airport in Germany for 2.5 hours",
-        "summary": "The headline reports a drone sighting that suspended flights at a German airport for 2.5 hours, but the article has no body text, so no detection, response, or event date can be timed.",
+        "summary": "A headline reports that a drone sighting suspended flights at a German airport for 2.5 hours, but the article has no body text, so the city, date, and detection and response times cannot be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-17T05:45:46.543Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false,
       "key": "germany",
@@ -1471,17 +1471,17 @@
         "event_date": null,
         "t0": null,
         "t1": null,
-        "resolution": null,
+        "resolution": "Flights at a German airport were suspended for 2.5 hours (per headline; end time not stated)",
         "t0_to_t1_seconds": null,
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": "Drone sighting suspends flights at airport in Germany for 2.5 hours",
-        "summary": "The headline reports a drone sighting that suspended flights at a German airport for 2.5 hours, but the article has no body text, so no detection, response, or event date can be timed.",
+        "summary": "A headline reports that a drone sighting suspended flights at a German airport for 2.5 hours, but the article has no body text, so the city, date, and detection and response times cannot be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-17T05:45:46.543Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
