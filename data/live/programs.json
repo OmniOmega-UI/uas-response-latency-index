@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T12:56:12.784Z",
+  "updated_at": "2026-12-17T22:00:14.105Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 6,
+    "calls": 3,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,25 +11,25 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 38
+      "items": 36
     },
     {
       "source": "Breaking Defense",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 53
+      "items": 68
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 37
+      "items": 35
     }
   ],
-  "articles_scanned": 254,
+  "articles_scanned": 262,
   "new_this_run": 0,
   "programs": [
     {
@@ -120,7 +120,7 @@
       "title": "Decatur Police to launch Drone as First Responder program",
       "published": "2026-12-16T22:21:00.000Z",
       "first_seen": "2026-12-17T00:00:09.138Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Decatur Police to launch Drone as First Responder program, enhancing emergency response",
@@ -167,7 +167,7 @@
       "title": "Utica Police credit 'Drone as First Responder' for finding man with .45-caliber handgun",
       "published": "2026-12-14T18:50:59.000Z",
       "first_seen": "2026-12-15T10:02:16.049Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Utica Police drone aides in arrest",
@@ -214,7 +214,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -329,7 +329,7 @@
       "title": "Renton Police launch drone as first responder program",
       "published": "2026-12-03T01:31:27.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Renton Police Department Launch Drone as First Responder Program",
@@ -374,7 +374,7 @@
       "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
       "published": "2026-12-10T00:52:28.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
@@ -464,7 +464,7 @@
       "title": "Naperville police to launch Drone as First Responder program",
       "published": "2026-12-10T19:24:58.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Naperville Police to Launch Drone First Responder Program by Early Summer 2027",
@@ -508,7 +508,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Attorney discusses potential law uses of Bryan police drone footage",
@@ -604,7 +604,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-17T12:56:12.784Z",
+      "last_seen": "2026-12-17T22:00:14.105Z",
       "mentions": [
         {
           "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
