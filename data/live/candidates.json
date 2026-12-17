@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16T17:08:52.725Z",
+  "updated_at": "2026-12-17T00:00:09.138Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 18,
+    "calls": 12,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,7 +11,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 35
+      "items": 37
     },
     {
       "source": "Breaking Defense",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 52
+      "items": 57
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 37
+      "items": 36
     }
   ],
-  "articles_scanned": 253,
+  "articles_scanned": 257,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
     {
@@ -120,9 +120,6 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": false,
         "domain": null,
@@ -142,7 +139,10 @@
         "had_article_text": true,
         "attempts": 1
       },
-      "hidden": true
+      "hidden": true,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-1zeXN0ZW0v",
@@ -583,7 +583,7 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": null,
+        "t0": "Two drone sightings reported; times not stated in the available text",
         "t1": null,
         "resolution": null,
         "t0_to_t1_seconds": null,
@@ -591,11 +591,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline says two drone sightings disrupted 73 flights at Tan Son Nhat, but the article has no body text, so no detection, response, or resolution times can be coded.",
+        "summary": "The article title reports that two drone sightings disrupted 73 flights at Tan Son Nhat, but the body text is unavailable, so no response timing, date, or city can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T17:08:52.725Z",
+        "coded_at": "2026-12-17T00:00:09.138Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": null,
@@ -617,7 +617,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Jersey",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -627,11 +627,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports drone sightings disrupting flights at Jersey Airport on two consecutive evenings, but the article has no body text, so no detection, response, or resolution times can be determined.",
+        "summary": "The headline reports drone sightings disrupting flights at Jersey Airport on two consecutive evenings, but the article has no body text, so no detection, response, or resolution times can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-17T00:00:09.138Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false,
       "key": "jersey",
@@ -1252,7 +1252,7 @@
         "domain": "civilian",
         "place": null,
         "event_date": null,
-        "t0": null,
+        "t0": "Two drone sightings reported; times not stated in the available text",
         "t1": null,
         "resolution": null,
         "t0_to_t1_seconds": null,
@@ -1260,11 +1260,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline says two drone sightings disrupted 73 flights at Tan Son Nhat, but the article has no body text, so no detection, response, or resolution times can be coded.",
+        "summary": "The article title reports that two drone sightings disrupted 73 flights at Tan Son Nhat, but the body text is unavailable, so no response timing, date, or city can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T17:08:52.725Z",
+        "coded_at": "2026-12-17T00:00:09.138Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -1283,7 +1283,7 @@
       "ai": {
         "is_uas_incident": true,
         "domain": "civilian",
-        "place": "Jersey",
+        "place": null,
         "event_date": null,
         "t0": null,
         "t1": null,
@@ -1293,11 +1293,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The headline reports drone sightings disrupting flights at Jersey Airport on two consecutive evenings, but the article has no body text, so no detection, response, or resolution times can be determined.",
+        "summary": "The headline reports drone sightings disrupting flights at Jersey Airport on two consecutive evenings, but the article has no body text, so no detection, response, or resolution times can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-14T07:49:18.669Z",
+        "coded_at": "2026-12-17T00:00:09.138Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
