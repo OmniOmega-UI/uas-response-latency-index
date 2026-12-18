@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-18T12:37:14.867Z",
+  "updated_at": "2026-12-18T21:54:55.924Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 2,
+    "calls": 4,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,7 +11,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
@@ -23,13 +23,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "This operation was aborted"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "HTTP 429"
+      "ok": true,
+      "items": 3
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 37
+      "items": 36
     },
     {
       "source": "Breaking Defense",
@@ -101,12 +101,49 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 30
+      "items": 28
     }
   ],
-  "articles_scanned": 254,
+  "articles_scanned": 255,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-bG95bWVudA",
+      "title": "Swarm-Zapping High-Power Microwave Weapon To Make First U.S. Base Deployment",
+      "url": "https://www.twz.com/news-features/swarm-zapping-high-power-microwave-weapon-to-make-first-u-s-base-deployment",
+      "direct": true,
+      "outlet": "The War Zone",
+      "source": "The War Zone",
+      "published": "2026-12-18T21:39:15.000Z",
+      "first_seen": "2026-12-18T21:54:55.924Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "make",
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article covers the planned first U.S. base deployment of Epirus' Leonidas high-power microwave counter-drone system and a live-fire demonstration, but it describes no specific drone incident with a timed detection, response, or resolution.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-18T21:54:55.924Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "id": "CAND-XJlbmVzcy8",
       "title": "Echodyne and Airwise Sign Strategic Collaboration Agreement for Airspace Awareness",
@@ -831,6 +868,40 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-bG95bWVudA",
+      "title": "Swarm-Zapping High-Power Microwave Weapon To Make First U.S. Base Deployment",
+      "url": "https://www.twz.com/news-features/swarm-zapping-high-power-microwave-weapon-to-make-first-u-s-base-deployment",
+      "direct": true,
+      "outlet": "The War Zone",
+      "source": "The War Zone",
+      "published": "2026-12-18T21:39:15.000Z",
+      "first_seen": "2026-12-18T21:54:55.924Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article covers the planned first U.S. base deployment of Epirus' Leonidas high-power microwave counter-drone system and a live-fire demonstration, but it describes no specific drone incident with a timed detection, response, or resolution.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-18T21:54:55.924Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "id": "CAND-XJlbmVzcy8",
       "title": "Echodyne and Airwise Sign Strategic Collaboration Agreement for Airspace Awareness",
