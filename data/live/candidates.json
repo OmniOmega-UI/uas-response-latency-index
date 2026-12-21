@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-21T05:30:09.218Z",
+  "updated_at": "2026-12-21T15:03:35.898Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 2,
+    "calls": 4,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 3
     },
     {
       "source": "DroneLife",
@@ -95,7 +95,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 65
+      "items": 64
     },
     {
       "source": "Google News",
@@ -104,9 +104,83 @@
       "items": 29
     }
   ],
-  "articles_scanned": 247,
+  "articles_scanned": 248,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-ZHJvbmVzLw",
+      "title": "FPV UK secures CAA authorisation for observer-free FPV flights with sub-50g drones",
+      "url": "https://www.suasnews.com/2026/12/fpv-uk-secures-caa-authorisation-for-observer-free-fpv-flights-withsub-50g-drones/",
+      "direct": true,
+      "outlet": "sUAS News",
+      "source": "sUAS News",
+      "published": "2026-12-21T09:47:40.000Z",
+      "first_seen": "2026-12-21T15:03:35.898Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article announces a CAA authorisation letting FPV UK members fly sub-50g drones without a competent observer from 1 January 2027, and describes no drone incident or response timeline.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-21T15:03:35.898Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
+    {
+      "id": "CAND-lrUT9vYz01",
+      "title": "Flights diverted from Rīga to Tallinn over drone suspicions Tuesday / Article",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNdTIyU04tRUttcmZaelpKYzV5WHJ2WmV1VGk0NjU1TGsyLUdRZ3kyRWtubzdGZ3NBUlZzTWlwTkVmVndjUTlyaHZVLV9XLW9ZajJpazlJd0I4RDk2WVRHYWR5RldBUXhydHN5cVpROUJtM1FDSjJWeFhVSHV4dy10ZzMyazlCU2NoUXVYSnloSml5c0NkZ3FqWG9fWDJodDFqcE1VbE9wVW5aWmFJSkE2cnJ1SDhJdVdESm9Nc0h6Z2NlSW5YLUNMakRWYkQ?oc=5",
+      "direct": false,
+      "outlet": "Latvian Public Media",
+      "source": "Google News",
+      "published": "2026-12-20T04:50:15.000Z",
+      "first_seen": "2026-12-21T15:03:35.898Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Rīga, Latvia",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports that flights were diverted from Rīga to Tallinn over drone suspicions on a Tuesday, but the article has no body text, so no detection, response, or resolution times can be determined.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-21T15:03:35.898Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-bG95bWVudA",
       "title": "Swarm-Zapping High-Power Microwave Weapon To Make First U.S. Base Deployment",
@@ -868,6 +942,74 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-ZHJvbmVzLw",
+      "title": "FPV UK secures CAA authorisation for observer-free FPV flights with sub-50g drones",
+      "url": "https://www.suasnews.com/2026/12/fpv-uk-secures-caa-authorisation-for-observer-free-fpv-flights-withsub-50g-drones/",
+      "direct": true,
+      "outlet": "sUAS News",
+      "source": "sUAS News",
+      "published": "2026-12-21T09:47:40.000Z",
+      "first_seen": "2026-12-21T15:03:35.898Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article announces a CAA authorisation letting FPV UK members fly sub-50g drones without a competent observer from 1 January 2027, and describes no drone incident or response timeline.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-21T15:03:35.898Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
+    {
+      "id": "CAND-lrUT9vYz01",
+      "title": "Flights diverted from Rīga to Tallinn over drone suspicions Tuesday / Article",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNdTIyU04tRUttcmZaelpKYzV5WHJ2WmV1VGk0NjU1TGsyLUdRZ3kyRWtubzdGZ3NBUlZzTWlwTkVmVndjUTlyaHZVLV9XLW9ZajJpazlJd0I4RDk2WVRHYWR5RldBUXhydHN5cVpROUJtM1FDSjJWeFhVSHV4dy10ZzMyazlCU2NoUXVYSnloSml5c0NkZ3FqWG9fWDJodDFqcE1VbE9wVW5aWmFJSkE2cnJ1SDhJdVdESm9Nc0h6Z2NlSW5YLUNMakRWYkQ?oc=5",
+      "direct": false,
+      "outlet": "Latvian Public Media",
+      "source": "Google News",
+      "published": "2026-12-20T04:50:15.000Z",
+      "first_seen": "2026-12-21T15:03:35.898Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Rīga, Latvia",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports that flights were diverted from Rīga to Tallinn over drone suspicions on a Tuesday, but the article has no body text, so no detection, response, or resolution times can be determined.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-21T15:03:35.898Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-bG95bWVudA",
       "title": "Swarm-Zapping High-Power Microwave Weapon To Make First U.S. Base Deployment",
