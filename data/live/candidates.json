@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-22T00:28:55.158Z",
+  "updated_at": "2026-12-22T13:54:56.449Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 5,
+    "calls": 4,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -10,14 +10,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 6
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 64
+      "items": 65
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 27
+      "items": 23
     }
   ],
-  "articles_scanned": 249,
+  "articles_scanned": 240,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
     {
@@ -186,12 +186,12 @@
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
         "band_basis": null,
-        "evidence_quote": null,
-        "summary": "The headline reports flights diverted from Rīga to Tallinn over drone suspicions on a Tuesday, but the article body is unavailable, so no detection, response, or resolution times can be determined.",
+        "evidence_quote": "Flights diverted from Rīga to Tallinn over drone suspicions Tuesday",
+        "summary": "The headline reports that flights from Rīga were diverted to Tallinn over suspected drone activity on a Tuesday, but the article body is empty, so no timing or response details can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-22T00:28:55.158Z",
+        "coded_at": "2026-12-22T13:54:56.449Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": null,
@@ -1032,12 +1032,12 @@
         "t0_to_resolution_seconds": null,
         "suggested_band": null,
         "band_basis": null,
-        "evidence_quote": null,
-        "summary": "The headline reports flights diverted from Rīga to Tallinn over drone suspicions on a Tuesday, but the article body is unavailable, so no detection, response, or resolution times can be determined.",
+        "evidence_quote": "Flights diverted from Rīga to Tallinn over drone suspicions Tuesday",
+        "summary": "The headline reports that flights from Rīga were diverted to Tallinn over suspected drone activity on a Tuesday, but the article body is empty, so no timing or response details can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-22T00:28:55.158Z",
+        "coded_at": "2026-12-22T13:54:56.449Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
