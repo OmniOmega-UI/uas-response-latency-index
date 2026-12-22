@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T13:54:56.449Z",
+  "updated_at": "2026-12-22T23:00:11.503Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 4,
@@ -11,7 +11,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 29
+      "items": 32
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,58 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 65
+      "items": 69
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 23
+      "items": 25
     }
   ],
-  "articles_scanned": 240,
-  "new_this_run": 0,
+  "articles_scanned": 249,
+  "new_this_run": 1,
   "programs": [
+    {
+      "city": "Birmingham",
+      "state": "AL",
+      "lat": 33.5207,
+      "lon": -86.8025,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "DroneXL",
+      "source_url": "https://dronexl.co/2026/12/22/birmingham-police-dfr-patrol-drones-crime-center/",
+      "direct": true,
+      "title": "Birmingham Police Put Drones in Patrol SUVs, Staff Crime Center 24/7",
+      "published": "2026-12-22T14:59:00.000Z",
+      "first_seen": "2026-12-22T23:00:11.503Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
+      "mentions": [
+        {
+          "title": "Birmingham Police Put Drones in Patrol SUVs, Staff Crime Center 24/7",
+          "url": "https://dronexl.co/2026/12/22/birmingham-police-dfr-patrol-drones-crime-center/",
+          "outlet": "DroneXL",
+          "published": "2026-12-22T14:59:00.000Z",
+          "direct": true
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Birmingham",
+        "state": "AL",
+        "agency": "Police Department",
+        "program_type": "DFR",
+        "status": "expanding",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "Birmingham Police Department has put drones in patrol SUVs and staffed its real-time crime center around the clock to fly its DFR aircraft, but the article gives no response time figure.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-22T23:00:11.503Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "city": "Montgomery",
       "state": "AL",
@@ -200,7 +240,7 @@
       "title": "Decatur Police to launch Drone as First Responder program",
       "published": "2026-12-16T22:21:00.000Z",
       "first_seen": "2026-12-17T00:00:09.138Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "Decatur Police to launch Drone as First Responder program, enhancing emergency response",
@@ -247,7 +287,7 @@
       "title": "Utica Police credit 'Drone as First Responder' for finding man with .45-caliber handgun",
       "published": "2026-12-14T18:50:59.000Z",
       "first_seen": "2026-12-15T10:02:16.049Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "Utica Police drone aides in arrest",
@@ -301,7 +341,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -461,7 +501,7 @@
       "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
       "published": "2026-12-10T00:52:28.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "With Flock out, San Diego Police propose using Drone As First Responder Program",
@@ -551,7 +591,7 @@
       "title": "Naperville police to launch Drone as First Responder program",
       "published": "2026-12-10T19:24:58.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "Naperville Police to Launch Drone First Responder Program by Early Summer 2027",
@@ -595,7 +635,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "Attorney discusses potential law uses of Bryan police drone footage",
@@ -691,7 +731,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-22T13:54:56.449Z",
+      "last_seen": "2026-12-22T23:00:11.503Z",
       "mentions": [
         {
           "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
