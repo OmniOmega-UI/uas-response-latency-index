@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-23T13:40:20.424Z",
+  "updated_at": "2026-12-23T22:52:47.275Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 3,
+    "calls": 6,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -10,8 +10,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 0
     },
     {
       "source": "GDELT",
@@ -23,13 +23,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": true,
-      "items": 2
+      "items": 4
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 32
+      "items": 35
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,99 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 65
+      "items": 70
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 21
+      "items": 19
     }
   ],
   "articles_scanned": 243,
-  "new_this_run": 0,
+  "new_this_run": 2,
   "programs": [
+    {
+      "city": "Warren",
+      "state": "MI",
+      "lat": 42.4904,
+      "lon": -83.013,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "DroneXL",
+      "source_url": "https://dronexl.co/2026/12/23/warren-police-drone-thermal-stabbing-suspect-deck/",
+      "direct": true,
+      "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
+      "published": "2026-12-23T14:32:00.000Z",
+      "first_seen": "2026-12-23T22:52:47.275Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
+      "mentions": [
+        {
+          "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
+          "url": "https://dronexl.co/2026/12/23/warren-police-drone-thermal-stabbing-suspect-deck/",
+          "outlet": "DroneXL",
+          "published": "2026-12-23T14:32:00.000Z",
+          "direct": true
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Warren",
+        "state": "MI",
+        "agency": "Police Department",
+        "program_type": "DFR",
+        "status": "operating",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "Warren, Michigan's police drone unit located a stabbing suspect hiding under a deck, but the article gives no exact response time, only that the drone arrived in the area soon after launch.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-23T22:52:47.275Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false
+    },
+    {
+      "city": "Ankeny",
+      "state": "IA",
+      "lat": 41.7297,
+      "lon": -93.6058,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "DroneXL",
+      "source_url": "https://dronexl.co/2026/12/23/ankeny-iowa-rejects-10-4m-axon-drone-first-responder-deal/",
+      "direct": true,
+      "title": "Ankeny, Iowa Votes 5-0 Against $10.4M Axon Deal That Bundled Drones",
+      "published": "2026-12-23T13:29:00.000Z",
+      "first_seen": "2026-12-23T22:52:47.275Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
+      "mentions": [
+        {
+          "title": "Ankeny, Iowa Votes 5-0 Against $10.4M Axon Deal That Bundled Drones",
+          "url": "https://dronexl.co/2026/12/23/ankeny-iowa-rejects-10-4m-axon-drone-first-responder-deal/",
+          "outlet": "DroneXL",
+          "published": "2026-12-23T13:29:00.000Z",
+          "direct": true
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Ankeny",
+        "state": "IA",
+        "agency": "Police Department",
+        "program_type": "DFR",
+        "status": "proposed",
+        "reported_response_seconds": 120,
+        "response_quote": "approximately half of qualifying emergency calls within two minutes",
+        "summary": "The Ankeny, Iowa City Council voted 5-0 against a proposed 10-year, $10.4 million Axon contract that would have added six docked Drone as First Responder sites, with the city estimating drones could reach about half of qualifying emergency calls within two minutes.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-23T22:52:47.275Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false,
+      "reported_response_seconds": 120
+    },
     {
       "city": "Birmingham",
       "state": "AL",
@@ -287,7 +368,7 @@
       "title": "Utica Police credit 'Drone as First Responder' for finding man with .45-caliber handgun",
       "published": "2026-12-14T18:50:59.000Z",
       "first_seen": "2026-12-15T10:02:16.049Z",
-      "last_seen": "2026-12-23T13:40:20.424Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
       "mentions": [
         {
           "title": "Utica Police drone aides in arrest",
@@ -341,7 +422,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-23T13:40:20.424Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -591,7 +672,7 @@
       "title": "Naperville police to launch Drone as First Responder program",
       "published": "2026-12-10T19:24:58.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-23T13:40:20.424Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
       "mentions": [
         {
           "title": "Naperville Police to Launch Drone First Responder Program by Early Summer 2027",
@@ -635,7 +716,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-23T13:40:20.424Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
       "mentions": [
         {
           "title": "Bryan Police to introduce Drone As First Responder program",
@@ -733,13 +814,20 @@
       "lon": -97.7278,
       "agency": "Police Department",
       "program_type": "DFR",
-      "source_name": "KWKT - FOX 44",
-      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLW9WenJOZE9vYVlHS1VrV05IWmpQbk8wbGVIaHlUU1ROLUZueVJGTF9NeXpmdjdzMVptLW80S3BUUTAtdUp5UC1sZXJBcUNkV3FoNmFPZXVwWTdUSzJ2VDhaV0Q1TVh0TlRkWXE2aHBpbnpnLU5Yei03UTNMem10WnZfUnZrNlpUUlVqQXM1Y1RRc0JXWEN4d1ZVbjBRN3lvNXFlR2xkOEdYanoyakhhNFVRYm9pTXBxVC1ndFFwMFfSAcYBQVVfeXFMTXpoRXRsT0VwRFo2bFk2TTY3eXhPd01CaV9yejA2U0JqUVMzTmh0ZnJVNFJwREJVRmpLV216ME5lc05mbW1rc1Z2b094UXJwYzJmWXZnRDRtcmRHdmNUY2xWX1NudzhzSWxPdzNzUUdfZy04Vy1OZk9PZUpTdkpTa29NdWRqQzYwWUVROUtJZ3ZmeDZ4X3ozSkFyM3BoclI2M1BfekJGX21pZlZJdGJkd3A1N3ZZMTF0SkQ3TTJESmxXdjI4cGdR?oc=5",
+      "source_name": "DroneXL",
+      "source_url": "https://dronexl.co/2026/12/23/killeen-police-drone-first-responder-january-2027/",
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-23T13:40:20.424Z",
+      "last_seen": "2026-12-23T22:52:47.275Z",
       "mentions": [
+        {
+          "title": "Killeen Police Launch Rooftop DFR Jan. 1 With a Public Flight Map",
+          "url": "https://dronexl.co/2026/12/23/killeen-police-drone-first-responder-january-2027/",
+          "outlet": "DroneXL",
+          "published": "2026-12-23T14:46:00.000Z",
+          "direct": true
+        },
         {
           "title": "Killeen police to launch Drone as First Responder program in January",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNV0I5Wmlpbk9yd09hN0pNbGZ1cjlQZFc0S3dia2dBal9BZk9tcGp3TXR3V0JiTzZNQkRQM1NpVnFHaldwRGVHRjJyVS14WHgxc0ZTNmxZNHBMamdGQ1psVTJpMXNlbm9RYkVzOURVQUVEX05CZHRtQUpyMTlZYjA3VVNUSlp2YXd5MWxKcUh0eGdNYmlIYWZ30gGrAUFVX3lxTFBqODZaRW80UlRYZVhrR3JteFRMTlJldm5fdFNydW11djFDWE01SGhvc1pka2tnalBlSmV6UDJyNkVjZDI0QmsyTjNFaFFHUGxIZS1zbUZJVUNMZ3NXUG9ibzlEVjhLbktJT29yeUh3UjV3QmREcHJrVHRkN0h6LUd2UDRJSTBrY2kyblJ4WEJMUURJakxQeUdPX1B2U293Y29BUUU4Z0w4VlRLVQ?oc=5",
@@ -767,16 +855,17 @@
         "state": "TX",
         "agency": "Police Department",
         "program_type": "DFR",
-        "status": null,
+        "status": "launching",
         "reported_response_seconds": null,
-        "response_quote": null,
-        "summary": "According to its title, the Killeen Police Department adopted Axon Drone as a First Responder program alongside TASER 10, but the article has no body text, so no operating status or response time is reported.",
+        "response_quote": "a drone can be over a call in under a minute",
+        "summary": "The Killeen Police Department in Texas is launching a Drone as First Responder program on January 1, 2027, with an official saying a drone can reach a call in under a minute, though no exact response time is reported.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-16T05:54:35.013Z",
-        "had_article_text": false,
-        "attempts": 3
+        "coded_at": "2026-12-23T22:52:47.275Z",
+        "had_article_text": true,
+        "attempts": 1
       },
-      "hidden": false
+      "hidden": false,
+      "direct": true
     },
     {
       "city": "Nashville",
