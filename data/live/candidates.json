@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-24T13:45:41.542Z",
+  "updated_at": "2026-12-24T22:49:27.090Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 3,
+    "calls": 5,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -10,14 +10,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "HTTP 429"
+      "ok": true,
+      "items": 0
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 14
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 35
+      "items": 33
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,72 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 64
+      "items": 60
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 10
+      "items": 13
     }
   ],
-  "articles_scanned": 232,
+  "articles_scanned": 226,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-bmUtZzIwLw",
+      "title": "Air Force Reserve Evaluated Anti-Drone Lasers at Homestead for G20",
+      "url": "https://dronexl.co/2026/12/24/482d-fighter-wing-homestead-counter-drone-g20/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-24T17:33:00.000Z",
+      "first_seen": "2026-12-24T22:49:27.090Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "homestead",
+      "reports": 1,
+      "related": []
+    },
+    {
+      "id": "CAND-MUI_b2M9NQ",
+      "title": "Drone and missile incursions into NATO airspace: 10 cases",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQVh4N3Fram1GTHlsZFJzd0lNUXYyUkFVa25na1hWcWZMQTRUSzJ5MElHOEE0Y2hBbFZYbWVYQVJ0UkZmblk1WS1WSzZfOUlsemptV01sVXZaNHdLUGV3SUFoUWpnczlhd1ZVY0dYNmlDYTdycnp1SDFBNHlCR0FXWVJwdmo0MFRmVktkRW1B?oc=5",
+      "direct": false,
+      "outlet": "qz.com",
+      "source": "Google News",
+      "published": "2026-12-24T15:21:57.000Z",
+      "first_seen": "2026-12-24T22:49:27.090Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "defense",
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article title describes drone and missile incursions into NATO airspace across 10 cases, but no body text is available, so no individual event timings can be extracted.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-24T22:49:27.090Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-p1c3RpY2Uv",
       "title": "Drone Drops Cannabis Sock Into Reims Prison Yard, Union Wants Defenses",
@@ -959,6 +1013,54 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-bmUtZzIwLw",
+      "title": "Air Force Reserve Evaluated Anti-Drone Lasers at Homestead for G20",
+      "url": "https://dronexl.co/2026/12/24/482d-fighter-wing-homestead-counter-drone-g20/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-24T17:33:00.000Z",
+      "first_seen": "2026-12-24T22:49:27.090Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "CAND-MUI_b2M9NQ",
+      "title": "Drone and missile incursions into NATO airspace: 10 cases",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQVh4N3Fram1GTHlsZFJzd0lNUXYyUkFVa25na1hWcWZMQTRUSzJ5MElHOEE0Y2hBbFZYbWVYQVJ0UkZmblk1WS1WSzZfOUlsemptV01sVXZaNHdLUGV3SUFoUWpnczlhd1ZVY0dYNmlDYTdycnp1SDFBNHlCR0FXWVJwdmo0MFRmVktkRW1B?oc=5",
+      "direct": false,
+      "outlet": "qz.com",
+      "source": "Google News",
+      "published": "2026-12-24T15:21:57.000Z",
+      "first_seen": "2026-12-24T22:49:27.090Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "defense",
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article title describes drone and missile incursions into NATO airspace across 10 cases, but no body text is available, so no individual event timings can be extracted.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-24T22:49:27.090Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-p1c3RpY2Uv",
       "title": "Drone Drops Cannabis Sock Into Reims Prison Yard, Union Wants Defenses",
