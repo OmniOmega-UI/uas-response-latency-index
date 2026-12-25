@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T22:49:27.090Z",
+  "updated_at": "2026-12-25T05:54:22.388Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 5,
@@ -16,8 +16,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 12
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 33
+      "items": 32
     },
     {
       "source": "Breaking Defense",
@@ -95,13 +95,13 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 60
+      "items": 52
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 13
+      "items": 15
     }
   ],
   "articles_scanned": 226,
@@ -122,7 +122,27 @@
       "status": "pending_review",
       "key": "homestead",
       "reports": 1,
-      "related": []
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": "defense",
+        "place": "Homestead, United States",
+        "event_date": "2026-12-03",
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article covers Air Force Reserve counter-drone system testing at Homestead Air Reserve Base ahead of the G20 summit, including a Dec. 3, 2026 live-fire test, but it gives no timing for any drone threat detection, response, or resolution, so no latency band can be assigned.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-25T05:54:22.388Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
     },
     {
       "id": "CAND-MUI_b2M9NQ",
@@ -137,12 +157,9 @@
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "key": null,
-      "reports": 1,
-      "related": [],
       "ai": {
         "is_uas_incident": true,
-        "domain": "defense",
+        "domain": null,
         "place": null,
         "event_date": null,
         "t0": null,
@@ -153,13 +170,16 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title describes drone and missile incursions into NATO airspace across 10 cases, but no body text is available, so no individual event timings can be extracted.",
+        "summary": "The article body is empty, so the title's reference to drone and missile incursions into NATO airspace (10 cases) cannot be tied to any specific place, date, or response timing.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-24T22:49:27.090Z",
+        "coded_at": "2026-12-25T05:54:22.388Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
-      "hidden": false
+      "hidden": false,
+      "key": null,
+      "reports": 1,
+      "related": []
     },
     {
       "id": "CAND-p1c3RpY2Uv",
@@ -1025,7 +1045,27 @@
       "place": null,
       "lat": null,
       "lon": null,
-      "status": "pending_review"
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": "defense",
+        "place": "Homestead, United States",
+        "event_date": "2026-12-03",
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article covers Air Force Reserve counter-drone system testing at Homestead Air Reserve Base ahead of the G20 summit, including a Dec. 3, 2026 live-fire test, but it gives no timing for any drone threat detection, response, or resolution, so no latency band can be assigned.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-25T05:54:22.388Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
     },
     {
       "id": "CAND-MUI_b2M9NQ",
@@ -1042,7 +1082,7 @@
       "status": "pending_review",
       "ai": {
         "is_uas_incident": true,
-        "domain": "defense",
+        "domain": null,
         "place": null,
         "event_date": null,
         "t0": null,
@@ -1053,11 +1093,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title describes drone and missile incursions into NATO airspace across 10 cases, but no body text is available, so no individual event timings can be extracted.",
+        "summary": "The article body is empty, so the title's reference to drone and missile incursions into NATO airspace (10 cases) cannot be tied to any specific place, date, or response timing.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-24T22:49:27.090Z",
+        "coded_at": "2026-12-25T05:54:22.388Z",
         "had_article_text": false,
-        "attempts": 1
+        "attempts": 2
       },
       "hidden": false
     },
