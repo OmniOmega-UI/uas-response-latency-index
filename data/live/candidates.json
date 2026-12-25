@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-25T13:39:11.577Z",
+  "updated_at": "2026-12-25T22:49:05.162Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 4,
+    "calls": 5,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,7 +11,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "This operation was aborted"
     },
     {
       "source": "GDELT",
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 2
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 32
+      "items": 30
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,35 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 49
+      "items": 50
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 15
+      "items": 14
     }
   ],
-  "articles_scanned": 217,
+  "articles_scanned": 218,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-cnNwYWNlLw",
+      "title": "35 Minutes in Finnish Airspace",
+      "url": "https://www.suasnews.com/2026/12/35-minutes-in-finnish-airspace/",
+      "direct": true,
+      "outlet": "sUAS News",
+      "source": "sUAS News",
+      "published": "2026-12-25T18:21:38.000Z",
+      "first_seen": "2026-12-25T22:49:05.162Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "finnish",
+      "reports": 1,
+      "related": []
+    },
     {
       "id": "CAND-bmUtZzIwLw",
       "title": "Air Force Reserve Evaluated Anti-Drone Lasers at Homestead for G20",
@@ -234,6 +251,43 @@
       "key": null,
       "reports": 1,
       "related": []
+    },
+    {
+      "id": "CAND-2QzP29jPTU",
+      "title": "Dubai testing drone detectors after several airport incursions",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZi1aeWdTNW9MaVNMTnJnNkJuV0ZpT09pYTBkQUh1VGxjY2JVWnhqNDZRUVh1MXlBM191d2N0VENkWkFGbHd5SnRmY3UxcUZ3TkFGZkxLNWlrVU05VXFON3I1OWNrd0FtbHp0VXl4eHg2eEZHb2RROG83b2J3b0RyT3lqZjZPMEY1Tmx5eDVaUDc3NmowTEptWnoySG0wbGx2LWd3?oc=5",
+      "direct": false,
+      "outlet": "Yeni Safak English",
+      "source": "Google News",
+      "published": "2026-12-21T02:24:15.000Z",
+      "first_seen": "2026-12-25T22:49:05.162Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Dubai, United Arab Emirates",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports several drone incursions at Dubai airports and that Dubai is testing drone detectors, but the article has no body text, so no dates or response timings are available.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-25T22:49:05.162Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-lrUT9vYz01",
@@ -1034,6 +1088,20 @@
   ],
   "raw": [
     {
+      "id": "CAND-cnNwYWNlLw",
+      "title": "35 Minutes in Finnish Airspace",
+      "url": "https://www.suasnews.com/2026/12/35-minutes-in-finnish-airspace/",
+      "direct": true,
+      "outlet": "sUAS News",
+      "source": "sUAS News",
+      "published": "2026-12-25T18:21:38.000Z",
+      "first_seen": "2026-12-25T22:49:05.162Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
+    {
       "id": "CAND-bmUtZzIwLw",
       "title": "Air Force Reserve Evaluated Anti-Drone Lasers at Homestead for G20",
       "url": "https://dronexl.co/2026/12/24/482d-fighter-wing-homestead-counter-drone-g20/",
@@ -1148,6 +1216,40 @@
         "attempts": 1
       },
       "hidden": true
+    },
+    {
+      "id": "CAND-2QzP29jPTU",
+      "title": "Dubai testing drone detectors after several airport incursions",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZi1aeWdTNW9MaVNMTnJnNkJuV0ZpT09pYTBkQUh1VGxjY2JVWnhqNDZRUVh1MXlBM191d2N0VENkWkFGbHd5SnRmY3UxcUZ3TkFGZkxLNWlrVU05VXFON3I1OWNrd0FtbHp0VXl4eHg2eEZHb2RROG83b2J3b0RyT3lqZjZPMEY1Tmx5eDVaUDc3NmowTEptWnoySG0wbGx2LWd3?oc=5",
+      "direct": false,
+      "outlet": "Yeni Safak English",
+      "source": "Google News",
+      "published": "2026-12-21T02:24:15.000Z",
+      "first_seen": "2026-12-25T22:49:05.162Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Dubai, United Arab Emirates",
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports several drone incursions at Dubai airports and that Dubai is testing drone detectors, but the article has no body text, so no dates or response timings are available.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-25T22:49:05.162Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-lrUT9vYz01",

@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-25T13:39:11.577Z",
+  "updated_at": "2026-12-25T22:49:05.162Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 4,
+    "calls": 5,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,7 +11,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "This operation was aborted"
     },
     {
       "source": "GDELT",
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 2
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 32
+      "items": 30
     },
     {
       "source": "Breaking Defense",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 49
+      "items": 50
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 15
+      "items": 14
     }
   ],
-  "articles_scanned": 217,
+  "articles_scanned": 218,
   "new_this_run": 0,
   "programs": [
     {
@@ -120,7 +120,7 @@
       "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
       "published": "2026-12-23T14:32:00.000Z",
       "first_seen": "2026-12-23T22:52:47.275Z",
-      "last_seen": "2026-12-25T13:39:11.577Z",
+      "last_seen": "2026-12-25T22:49:05.162Z",
       "mentions": [
         {
           "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
@@ -429,7 +429,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-25T13:39:11.577Z",
+      "last_seen": "2026-12-25T22:49:05.162Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -723,7 +723,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-25T13:39:11.577Z",
+      "last_seen": "2026-12-25T22:49:05.162Z",
       "mentions": [
         {
           "title": "Bryan Police to introduce Drone As First Responder program",
@@ -826,8 +826,15 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-25T13:39:11.577Z",
+      "last_seen": "2026-12-25T22:49:05.162Z",
       "mentions": [
+        {
+          "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQOWUyb0otMU1MeEt2RllvbEFBMk1WVm9Mc3ozTi12VEpzM190MlY2VDFlMTAwWUpYOXJnbjFLVzczdXl4Y1hpMjdoanU1MXJfd2FFQzA1VEIwbGpmbWptanp3UW1vY0Nzbmg5R1NNNVJKRzgwdkN3bGpVZmJvUEZxMGRJUUs4ampRd2txcGYzcHlFbThIUjY4TTE3aHhiWV94UDFPai1fSGhTTHBiTzVabGtabzRUbGxNTUFXUGtVMzlldVZRZ3hjbTRIRlNDMk4xaHMyS0VWOHczb0tIRDF0UWwyR1pCVGRy?oc=5",
+          "outlet": "The Killeen Daily Herald",
+          "published": "2026-12-23T22:57:00.000Z",
+          "direct": false
+        },
         {
           "title": "Killeen Police Launch Rooftop DFR Jan. 1 With a Public Flight Map",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVXdLZW9uTENoVWpaeklTczlQQkd4U2NjUDJnaHV5aXZyS3BWTlpnd0RNd3lvMkhmSlhWWml5a0FCQ0x1cGVCWFZOMkZ3aXJuN2doQlVYem15X2xjRUh5UUpvS1RmQkZET0hUMEZ4a19DSm9sVjRRcjZEMmI2bzViOFZjLXUtUVk?oc=5",
@@ -854,13 +861,6 @@
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNV0I5Wmlpbk9yd09hN0pNbGZ1cjlQZFc0S3dia2dBal9BZk9tcGp3TXR3V0JiTzZNQkRQM1NpVnFHaldwRGVHRjJyVS14WHgxc0ZTNmxZNHBMamdGQ1psVTJpMXNlbm9RYkVzOURVQUVEX05CZHRtQUpyMTlZYjA3VVNUSlp2YXd5MWxKcUh0eGdNYmlIYWZ30gGrAUFVX3lxTFBqODZaRW80UlRYZVhrR3JteFRMTlJldm5fdFNydW11djFDWE01SGhvc1pka2tnalBlSmV6UDJyNkVjZDI0QmsyTjNFaFFHUGxIZS1zbUZJVUNMZ3NXUG9ibzlEVjhLbktJT29yeUh3UjV3QmREcHJrVHRkN0h6LUd2UDRJSTBrY2kyblJ4WEJMUURJakxQeUdPX1B2U293Y29BUUU4Z0w4VlRLVQ?oc=5",
           "outlet": "KWTX",
           "published": "2026-12-23T03:25:00.000Z",
-          "direct": false
-        },
-        {
-          "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQejA4SGR6TTBGdWIwSkI2UVo0TV8zdmtUTmt1RmpDWEtVZFd5c0lSWWR6LXo2RmFfSHBMOFlQb2NNSTZ3QlNhYTZ5ZUc1LTJKM29QWFl3SElEOTRmUUhYX3pwSS1wRjNjSEQ2dV9OYmJpSjk0REJCUWxSdnlDUUQwS3FyZTN5eVE?oc=5",
-          "outlet": "Yahoo",
-          "published": "2026-12-10T20:16:37.000Z",
           "direct": false
         }
       ],
