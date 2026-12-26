@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T12:55:51.318Z",
+  "updated_at": "2026-12-26T21:44:54.765Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 5,
+    "calls": 8,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -22,14 +22,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 7
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 29
+      "items": 26
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,58 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 39
+      "items": 41
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 14
+      "items": 16
     }
   ],
-  "articles_scanned": 206,
-  "new_this_run": 0,
+  "articles_scanned": 211,
+  "new_this_run": 1,
   "programs": [
+    {
+      "city": "Lafayette",
+      "state": "LA",
+      "lat": 30.2241,
+      "lon": -92.0198,
+      "agency": "Public Safety",
+      "program_type": "Municipal UAS",
+      "source_name": "DroneLife",
+      "source_url": "https://dronelife.com/2026/12/26/drone-workforce-development-high-school/",
+      "direct": true,
+      "title": "Building the Next Generation of Drone Professionals Starts in High School",
+      "published": "2026-12-26T21:36:14.000Z",
+      "first_seen": "2026-12-26T21:44:54.765Z",
+      "last_seen": "2026-12-26T21:44:54.765Z",
+      "mentions": [
+        {
+          "title": "Building the Next Generation of Drone Professionals Starts in High School",
+          "url": "https://dronelife.com/2026/12/26/drone-workforce-development-high-school/",
+          "outlet": "DroneLife",
+          "published": "2026-12-26T21:36:14.000Z",
+          "direct": true
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": false,
+        "city": "Lafayette",
+        "state": "LA",
+        "agency": null,
+        "program_type": null,
+        "status": "operating",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "A Lafayette, Louisiana public charter high school's first-year drone program placed fourth out of 43 teams in a state Aerial Drone Competition, and the article describes no public safety drone deployment or response times.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-26T21:44:54.765Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "city": "Warren",
       "state": "MI",
@@ -120,7 +160,7 @@
       "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
       "published": "2026-12-23T14:32:00.000Z",
       "first_seen": "2026-12-23T22:52:47.275Z",
-      "last_seen": "2026-12-26T12:55:51.318Z",
+      "last_seen": "2026-12-26T21:44:54.765Z",
       "mentions": [
         {
           "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
@@ -429,7 +469,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-26T12:55:51.318Z",
+      "last_seen": "2026-12-26T21:44:54.765Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -826,7 +866,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-26T12:55:51.318Z",
+      "last_seen": "2026-12-26T21:44:54.765Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",

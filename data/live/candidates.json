@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T12:55:51.318Z",
+  "updated_at": "2026-12-26T21:44:54.765Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 5,
+    "calls": 8,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -22,14 +22,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 7
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 29
+      "items": 26
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,55 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 39
+      "items": 41
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 14
+      "items": 16
     }
   ],
-  "articles_scanned": 206,
+  "articles_scanned": 211,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-YXJyZXN0Lw",
+      "title": "Florida Police Flew Three Drones in Search for Porch Theft Suspect",
+      "url": "https://dronexl.co/2026/12/26/st-cloud-police-three-drones-porch-pirate-arrest/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-26T17:33:00.000Z",
+      "first_seen": "2026-12-26T21:44:54.765Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "search",
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "St. Cloud, Florida police used their own Skydio drones to help track a suspected porch thief on December 21, so this is a police drone-assisted arrest rather than a drone threat incident with a latency interval to measure.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-26T21:44:54.765Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "id": "CAND-cnNwYWNlLw",
       "title": "35 Minutes in Finnish Airspace",
@@ -278,11 +315,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title reports that Dubai is testing drone detectors after several airport incursions, but the body text is unavailable, so no response timing can be coded.",
+        "summary": "The headline reports Dubai testing drone detectors after several airport drone incursions, but the article body is unavailable, so no response timing can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-26T12:55:51.318Z",
+        "coded_at": "2026-12-26T21:44:54.765Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": null,
@@ -362,6 +399,43 @@
       "key": "make",
       "reports": 1,
       "related": []
+    },
+    {
+      "id": "CAND-ZodD9vYz01",
+      "title": "Drone sighting near Worcester airport runway, Worcester MA",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdzVQcmI4c21pS2xROVpqMHl4NTgzSkNZYnM1alJ6bEgwUkF5ZThlb2RIVzJ1WllrTC14TjhCc3F5Y2tMYkNBRXgxcGQtUThDajIyaHdkZzBUQjdJdzRyZ0VIakpOZG8zZlFpMG8wS1NDZ0tKRU8wSkw4WU8wSWdrbkhFWHdvZFZPLWlJNUhiVEExVGtGSDNYMGZGbXpXOVhNYWZadUNWRjlZUWJabHlEa0s5UUpYcVht?oc=5",
+      "direct": false,
+      "outlet": "NewsBreak: Local News & Alerts",
+      "source": "Google News",
+      "published": "2026-12-18T17:26:32.000Z",
+      "first_seen": "2026-12-26T21:44:54.765Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "worcester",
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Worcester, USA",
+        "event_date": null,
+        "t0": "Drone sighting near the Worcester airport runway, date and time not stated",
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports a drone sighting near the Worcester, MA airport runway, but the article has no body text, so no response timing or resolution can be determined.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-26T21:44:54.765Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-XJlbmVzcy8",
@@ -1088,6 +1162,40 @@
   ],
   "raw": [
     {
+      "id": "CAND-YXJyZXN0Lw",
+      "title": "Florida Police Flew Three Drones in Search for Porch Theft Suspect",
+      "url": "https://dronexl.co/2026/12/26/st-cloud-police-three-drones-porch-pirate-arrest/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-26T17:33:00.000Z",
+      "first_seen": "2026-12-26T21:44:54.765Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "St. Cloud, Florida police used their own Skydio drones to help track a suspected porch thief on December 21, so this is a police drone-assisted arrest rather than a drone threat incident with a latency interval to measure.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-26T21:44:54.765Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
+    {
       "id": "CAND-cnNwYWNlLw",
       "title": "35 Minutes in Finnish Airspace",
       "url": "https://www.suasnews.com/2026/12/35-minutes-in-finnish-airspace/",
@@ -1243,11 +1351,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title reports that Dubai is testing drone detectors after several airport incursions, but the body text is unavailable, so no response timing can be coded.",
+        "summary": "The headline reports Dubai testing drone detectors after several airport drone incursions, but the article body is unavailable, so no response timing can be coded.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-26T12:55:51.318Z",
+        "coded_at": "2026-12-26T21:44:54.765Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -1318,6 +1426,40 @@
         "attempts": 1
       },
       "hidden": true
+    },
+    {
+      "id": "CAND-ZodD9vYz01",
+      "title": "Drone sighting near Worcester airport runway, Worcester MA",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdzVQcmI4c21pS2xROVpqMHl4NTgzSkNZYnM1alJ6bEgwUkF5ZThlb2RIVzJ1WllrTC14TjhCc3F5Y2tMYkNBRXgxcGQtUThDajIyaHdkZzBUQjdJdzRyZ0VIakpOZG8zZlFpMG8wS1NDZ0tKRU8wSkw4WU8wSWdrbkhFWHdvZFZPLWlJNUhiVEExVGtGSDNYMGZGbXpXOVhNYWZadUNWRjlZUWJabHlEa0s5UUpYcVht?oc=5",
+      "direct": false,
+      "outlet": "NewsBreak: Local News & Alerts",
+      "source": "Google News",
+      "published": "2026-12-18T17:26:32.000Z",
+      "first_seen": "2026-12-26T21:44:54.765Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": "Worcester, USA",
+        "event_date": null,
+        "t0": "Drone sighting near the Worcester airport runway, date and time not stated",
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The headline reports a drone sighting near the Worcester, MA airport runway, but the article has no body text, so no response timing or resolution can be determined.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-26T21:44:54.765Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
     },
     {
       "id": "CAND-XJlbmVzcy8",
