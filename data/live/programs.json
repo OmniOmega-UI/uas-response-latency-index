@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T21:44:54.765Z",
+  "updated_at": "2026-12-27T05:38:16.878Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 8,
+    "calls": 5,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -10,20 +10,20 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 7
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 26
+      "items": 25
     },
     {
       "source": "Breaking Defense",
@@ -95,17 +95,17 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 41
+      "items": 39
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 16
+      "items": 15
     }
   ],
-  "articles_scanned": 211,
-  "new_this_run": 1,
+  "articles_scanned": 202,
+  "new_this_run": 0,
   "programs": [
     {
       "city": "Lafayette",
@@ -120,7 +120,7 @@
       "title": "Building the Next Generation of Drone Professionals Starts in High School",
       "published": "2026-12-26T21:36:14.000Z",
       "first_seen": "2026-12-26T21:44:54.765Z",
-      "last_seen": "2026-12-26T21:44:54.765Z",
+      "last_seen": "2026-12-27T05:38:16.878Z",
       "mentions": [
         {
           "title": "Building the Next Generation of Drone Professionals Starts in High School",
@@ -160,7 +160,7 @@
       "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
       "published": "2026-12-23T14:32:00.000Z",
       "first_seen": "2026-12-23T22:52:47.275Z",
-      "last_seen": "2026-12-26T21:44:54.765Z",
+      "last_seen": "2026-12-27T05:38:16.878Z",
       "mentions": [
         {
           "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
@@ -469,7 +469,7 @@
       "title": "Manteca Police Propose First-Responder Drone Program",
       "published": "2026-12-13T16:10:19.000Z",
       "first_seen": "2026-12-14T07:49:18.669Z",
-      "last_seen": "2026-12-26T21:44:54.765Z",
+      "last_seen": "2026-12-27T05:38:16.878Z",
       "mentions": [
         {
           "title": "Manteca Police Propose First-Responder Drone Program",
@@ -866,7 +866,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-26T21:44:54.765Z",
+      "last_seen": "2026-12-27T05:38:16.878Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
