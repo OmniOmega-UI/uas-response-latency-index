@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T13:07:28.658Z",
+  "updated_at": "2026-12-27T22:11:43.150Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 5,
@@ -10,14 +10,14 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 0
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 25
+      "items": 21
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,55 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 38
+      "items": 41
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 16
+      "items": 14
     }
   ],
-  "articles_scanned": 204,
+  "articles_scanned": 200,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-ZXJhdGVkLw",
+      "title": "Putnam Sheriff Closes Complaint Over Drones Logged Above 400 Feet",
+      "url": "https://dronexl.co/2026/12/27/putnam-sheriff-drone-flights-above-400-feet-exonerated/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-27T20:31:00.000Z",
+      "first_seen": "2026-12-27T22:11:43.150Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article covers a regulatory complaint and records dispute over Putnam County Sheriff's Office drone flights above 400 feet, with no drone threat detection, response, or mitigation timeline to code.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-27T22:11:43.150Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "id": "CAND-YXJyZXN0Lw",
       "title": "Florida Police Flew Three Drones in Search for Porch Theft Suspect",
@@ -1161,6 +1198,40 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-ZXJhdGVkLw",
+      "title": "Putnam Sheriff Closes Complaint Over Drones Logged Above 400 Feet",
+      "url": "https://dronexl.co/2026/12/27/putnam-sheriff-drone-flights-above-400-feet-exonerated/",
+      "direct": true,
+      "outlet": "DroneXL",
+      "source": "DroneXL",
+      "published": "2026-12-27T20:31:00.000Z",
+      "first_seen": "2026-12-27T22:11:43.150Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article covers a regulatory complaint and records dispute over Putnam County Sheriff's Office drone flights above 400 feet, with no drone threat detection, response, or mitigation timeline to code.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-27T22:11:43.150Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": true
+    },
     {
       "id": "CAND-YXJyZXN0Lw",
       "title": "Florida Police Flew Three Drones in Search for Porch Theft Suspect",
