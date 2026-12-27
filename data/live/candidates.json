@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:38:16.878Z",
+  "updated_at": "2026-12-27T13:07:28.658Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 5,
@@ -11,25 +11,25 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 2
     },
     {
       "source": "DroneLife",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 39
+      "items": 38
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 15
+      "items": 16
     }
   ],
-  "articles_scanned": 202,
+  "articles_scanned": 204,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
     {
@@ -418,7 +418,7 @@
         "domain": "civilian",
         "place": "Worcester, United States",
         "event_date": null,
-        "t0": "Drone sighting near Worcester airport runway (no time stated)",
+        "t0": null,
         "t1": null,
         "resolution": null,
         "t0_to_t1_seconds": null,
@@ -426,11 +426,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title reports a drone sighting near the Worcester airport runway in Worcester, MA, but the article has no body text, so no response timing, date, or resolution can be determined.",
+        "summary": "The headline reports a drone sighting near the runway of Worcester airport in Worcester, MA, but the article has no body text, so no timing or response details can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-27T05:38:16.878Z",
+        "coded_at": "2026-12-27T13:07:28.658Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false,
       "key": "worcester",
@@ -1445,7 +1445,7 @@
         "domain": "civilian",
         "place": "Worcester, United States",
         "event_date": null,
-        "t0": "Drone sighting near Worcester airport runway (no time stated)",
+        "t0": null,
         "t1": null,
         "resolution": null,
         "t0_to_t1_seconds": null,
@@ -1453,11 +1453,11 @@
         "suggested_band": null,
         "band_basis": null,
         "evidence_quote": null,
-        "summary": "The article title reports a drone sighting near the Worcester airport runway in Worcester, MA, but the article has no body text, so no response timing, date, or resolution can be determined.",
+        "summary": "The headline reports a drone sighting near the runway of Worcester airport in Worcester, MA, but the article has no body text, so no timing or response details can be determined.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2026-12-27T05:38:16.878Z",
+        "coded_at": "2026-12-27T13:07:28.658Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
