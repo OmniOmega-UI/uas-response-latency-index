@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-29T14:56:55.417Z",
+  "updated_at": "2026-12-29T23:31:07.181Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 4,
+    "calls": 6,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -17,13 +17,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 18
+      "items": 19
     },
     {
       "source": "Breaking Defense",
@@ -101,12 +101,92 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 16
+      "items": 14
     }
   ],
-  "articles_scanned": 190,
-  "new_this_run": 0,
+  "articles_scanned": 192,
+  "new_this_run": 2,
   "programs": [
+    {
+      "city": "Apple Valley",
+      "state": "MN",
+      "lat": 44.7319,
+      "lon": -93.2177,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "DroneXL",
+      "source_url": "https://dronexl.co/2026/12/29/apple-valley-minnesota-police-drones-policy-2027/",
+      "direct": true,
+      "title": "Apple Valley Police to Fly Their Own Drones Instead of Borrowing",
+      "published": "2026-12-29T20:50:00.000Z",
+      "first_seen": "2026-12-29T23:31:07.181Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
+      "mentions": [
+        {
+          "title": "Apple Valley Police to Fly Their Own Drones Instead of Borrowing",
+          "url": "https://dronexl.co/2026/12/29/apple-valley-minnesota-police-drones-policy-2027/",
+          "outlet": "DroneXL",
+          "published": "2026-12-29T20:50:00.000Z",
+          "direct": true
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Apple Valley",
+        "state": "MN",
+        "agency": "Police Department",
+        "program_type": "Municipal UAS",
+        "status": "proposed",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "Apple Valley, Minnesota's City Council unanimously approved a police drone policy on December 22, with plans to buy four drones and certify 8 to 10 pilots for a first in-house program in 2027, excluding a docked drone-as-first-responder program, and the article gives no response time figure.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-29T23:31:07.181Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false
+    },
+    {
+      "city": "Marysville",
+      "state": "WA",
+      "lat": 48.0518,
+      "lon": -122.1771,
+      "agency": "Police Department",
+      "program_type": "Municipal UAS",
+      "source_name": "DroneXL",
+      "source_url": "https://dronexl.co/2026/12/29/marysville-washington-police-drone-shot-at-swat-standoff/",
+      "direct": true,
+      "title": "Marysville Police: Man Fired at Drone Before 1-Mile Shelter Alert",
+      "published": "2026-12-29T18:50:00.000Z",
+      "first_seen": "2026-12-29T23:31:07.181Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
+      "mentions": [
+        {
+          "title": "Marysville Police: Man Fired at Drone Before 1-Mile Shelter Alert",
+          "url": "https://dronexl.co/2026/12/29/marysville-washington-police-drone-shot-at-swat-standoff/",
+          "outlet": "DroneXL",
+          "published": "2026-12-29T18:50:00.000Z",
+          "direct": true
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Marysville",
+        "state": "WA",
+        "agency": "Police Department",
+        "program_type": "Municipal UAS",
+        "status": "operating",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "Marysville police used a police drone that was fired on by an armed man during a December 27 standoff, but the article gives no drone arrival or response time.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-29T23:31:07.181Z",
+        "had_article_text": true,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "city": "Redmond",
       "state": "WA",
@@ -120,7 +200,7 @@
       "title": "Redmond, WA Police Drone Calls Up 25% as Outcome Data Looks Incomplete",
       "published": "2026-12-28T19:30:00.000Z",
       "first_seen": "2026-12-29T01:49:15.247Z",
-      "last_seen": "2026-12-29T14:56:55.417Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
       "mentions": [
         {
           "title": "Redmond, WA Police Drone Calls Up 25% as Outcome Data Looks Incomplete",
@@ -161,7 +241,7 @@
       "title": "Building the Next Generation of Drone Professionals Starts in High School",
       "published": "2026-12-26T21:36:14.000Z",
       "first_seen": "2026-12-26T21:44:54.765Z",
-      "last_seen": "2026-12-29T14:56:55.417Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
       "mentions": [
         {
           "title": "Building the Next Generation of Drone Professionals Starts in High School",
@@ -201,7 +281,7 @@
       "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
       "published": "2026-12-23T14:32:00.000Z",
       "first_seen": "2026-12-23T22:52:47.275Z",
-      "last_seen": "2026-12-29T14:56:55.417Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
       "mentions": [
         {
           "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
@@ -804,7 +884,7 @@
       "title": "Bryan Police to introduce Drone As First Responder program",
       "published": "2026-12-09T17:17:51.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-29T14:56:55.417Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
       "mentions": [
         {
           "title": "Bryan Police to introduce Drone As First Responder program",
@@ -907,7 +987,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-29T14:56:55.417Z",
+      "last_seen": "2026-12-29T23:31:07.181Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
