@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:12:31.064Z",
+  "updated_at": "2026-12-30T14:14:21.135Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 4,
@@ -17,7 +17,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -101,10 +101,10 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 13
+      "items": 14
     }
   ],
-  "articles_scanned": 189,
+  "articles_scanned": 190,
   "new_this_run": 0,
   "programs": [
     {
@@ -120,7 +120,7 @@
       "title": "Apple Valley Police to Fly Their Own Drones Instead of Borrowing",
       "published": "2026-12-29T20:50:00.000Z",
       "first_seen": "2026-12-29T23:31:07.181Z",
-      "last_seen": "2026-12-30T06:12:31.064Z",
+      "last_seen": "2026-12-30T14:14:21.135Z",
       "mentions": [
         {
           "title": "Apple Valley Police to Fly Their Own Drones Instead of Borrowing",
@@ -160,7 +160,7 @@
       "title": "Marysville Police: Man Fired at Drone Before 1-Mile Shelter Alert",
       "published": "2026-12-29T18:50:00.000Z",
       "first_seen": "2026-12-29T23:31:07.181Z",
-      "last_seen": "2026-12-30T06:12:31.064Z",
+      "last_seen": "2026-12-30T14:14:21.135Z",
       "mentions": [
         {
           "title": "Marysville Police: Man Fired at Drone Before 1-Mile Shelter Alert",
@@ -241,7 +241,7 @@
       "title": "Building the Next Generation of Drone Professionals Starts in High School",
       "published": "2026-12-26T21:36:14.000Z",
       "first_seen": "2026-12-26T21:44:54.765Z",
-      "last_seen": "2026-12-30T06:12:31.064Z",
+      "last_seen": "2026-12-30T14:14:21.135Z",
       "mentions": [
         {
           "title": "Building the Next Generation of Drone Professionals Starts in High School",
@@ -281,7 +281,7 @@
       "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
       "published": "2026-12-23T14:32:00.000Z",
       "first_seen": "2026-12-23T22:52:47.275Z",
-      "last_seen": "2026-12-30T06:12:31.064Z",
+      "last_seen": "2026-12-30T14:14:21.135Z",
       "mentions": [
         {
           "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
@@ -987,7 +987,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-30T06:12:31.064Z",
+      "last_seen": "2026-12-30T14:14:21.135Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
