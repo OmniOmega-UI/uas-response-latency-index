@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-30T14:14:21.135Z",
+  "updated_at": "2026-12-30T23:35:08.816Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 4,
+    "calls": 5,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,7 +11,7 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -23,13 +23,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 33
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 20
+      "items": 21
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,55 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 28
+      "items": 27
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 14
+      "items": 15
     }
   ],
-  "articles_scanned": 190,
+  "articles_scanned": 212,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-hSbj9vYz01",
+      "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZjdhY2M2eHRrb1F1RWkwQmtVdWhHeDBmNENqUWo3R1Vfcndlb0V1VEdJNllLdFA3U3Y1bDl4QkZkSUVyTzFYMl9QeloxUFJMZnlLOVNOV3pfb0RTckRlYlA3S1g2dktVRWRHQ3cwOFpEX0RRdXpBSUZURXg0bFR5dHRn?oc=5",
+      "direct": false,
+      "outlet": "AOL.com",
+      "source": "Google News",
+      "published": "2026-12-30T15:24:54.000Z",
+      "first_seen": "2026-12-30T23:35:08.816Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "florida",
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article title reports that the FAA issued an airspace warning over Florida after drone sightings following a Cuba strike, but the body text is missing, so no timing, date, or precise location can be coded.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-30T23:35:08.816Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-ZXJhdGVkLw",
       "title": "Putnam Sheriff Closes Complaint Over Drones Logged Above 400 Feet",
@@ -1198,6 +1235,40 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-hSbj9vYz01",
+      "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZjdhY2M2eHRrb1F1RWkwQmtVdWhHeDBmNENqUWo3R1Vfcndlb0V1VEdJNllLdFA3U3Y1bDl4QkZkSUVyTzFYMl9QeloxUFJMZnlLOVNOV3pfb0RTckRlYlA3S1g2dktVRWRHQ3cwOFpEX0RRdXpBSUZURXg0bFR5dHRn?oc=5",
+      "direct": false,
+      "outlet": "AOL.com",
+      "source": "Google News",
+      "published": "2026-12-30T15:24:54.000Z",
+      "first_seen": "2026-12-30T23:35:08.816Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": true,
+        "domain": "civilian",
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article title reports that the FAA issued an airspace warning over Florida after drone sightings following a Cuba strike, but the body text is missing, so no timing, date, or precise location can be coded.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2026-12-30T23:35:08.816Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-ZXJhdGVkLw",
       "title": "Putnam Sheriff Closes Complaint Over Drones Logged Above 400 Feet",
