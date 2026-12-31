@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:35:08.816Z",
+  "updated_at": "2026-12-31T06:11:13.000Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 5,
@@ -23,13 +23,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 33
+      "ok": false,
+      "error": "HTTP 429"
     },
     {
       "source": "DroneLife",
@@ -104,7 +104,7 @@
       "items": 15
     }
   ],
-  "articles_scanned": 212,
+  "articles_scanned": 189,
   "new_this_run": 0,
   "programs": [
     {
@@ -120,7 +120,7 @@
       "title": "Apple Valley Police to Fly Their Own Drones Instead of Borrowing",
       "published": "2026-12-29T20:50:00.000Z",
       "first_seen": "2026-12-29T23:31:07.181Z",
-      "last_seen": "2026-12-30T23:35:08.816Z",
+      "last_seen": "2026-12-31T06:11:13.000Z",
       "mentions": [
         {
           "title": "Apple Valley Police to Fly Their Own Drones Instead of Borrowing",
@@ -281,7 +281,7 @@
       "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
       "published": "2026-12-23T14:32:00.000Z",
       "first_seen": "2026-12-23T22:52:47.275Z",
-      "last_seen": "2026-12-30T23:35:08.816Z",
+      "last_seen": "2026-12-31T06:11:13.000Z",
       "mentions": [
         {
           "title": "Warren Police Drone Finds Stabbing Suspect Hiding Under a Deck",
@@ -987,7 +987,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2026-12-30T23:35:08.816Z",
+      "last_seen": "2026-12-31T06:11:13.000Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
