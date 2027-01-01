@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:45:35.039Z",
+  "updated_at": "2027-01-01T19:47:14.280Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
     "calls": 7,
@@ -11,13 +11,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": true,
-      "items": 39
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 19
+      "items": 18
     },
     {
       "source": "Breaking Defense",
@@ -95,16 +95,16 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 23
+      "items": 22
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 17
+      "items": 16
     }
   ],
-  "articles_scanned": 214,
+  "articles_scanned": 183,
   "new_this_run": 0,
   "programs": [
     {
@@ -120,7 +120,7 @@
       "title": "Buena Park Votes 3-2 to Tie Its Police Drones to Axon Until 2037",
       "published": "2026-12-31T17:20:00.000Z",
       "first_seen": "2026-12-31T23:31:42.953Z",
-      "last_seen": "2027-01-01T06:45:35.039Z",
+      "last_seen": "2027-01-01T19:47:14.280Z",
       "mentions": [
         {
           "title": "Buena Park Votes 3-2 to Tie Its Police Drones to Axon Until 2037",
@@ -160,7 +160,7 @@
       "title": "Aurora Police Drone Helps Find Missing Boy Near Active Train Tracks",
       "published": "2026-12-31T15:40:00.000Z",
       "first_seen": "2026-12-31T23:31:42.953Z",
-      "last_seen": "2027-01-01T06:45:35.039Z",
+      "last_seen": "2027-01-01T19:47:14.280Z",
       "mentions": [
         {
           "title": "Aurora Police Drone Helps Find Missing Boy Near Active Train Tracks",
@@ -200,7 +200,7 @@
       "title": "Honolulu Police Drone Program Sends Aircraft Ahead of Patrol Units",
       "published": "2026-12-31T16:43:52.000Z",
       "first_seen": "2026-12-31T23:31:42.953Z",
-      "last_seen": "2027-01-01T06:45:35.039Z",
+      "last_seen": "2027-01-01T19:47:14.280Z",
       "mentions": [
         {
           "title": "Honolulu Police Drone Program Sends Aircraft Ahead of Patrol Units",
@@ -221,9 +221,9 @@
         "response_quote": null,
         "summary": "The headline says the Honolulu Police drone program sends aircraft ahead of patrol units, but the article has no body text, so no response time is reported.",
         "model": "claude-haiku-5-5",
-        "coded_at": "2027-01-01T06:45:35.039Z",
+        "coded_at": "2027-01-01T19:47:14.280Z",
         "had_article_text": false,
-        "attempts": 2
+        "attempts": 3
       },
       "hidden": false
     },
@@ -1107,7 +1107,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2027-01-01T06:45:35.039Z",
+      "last_seen": "2027-01-01T19:47:14.280Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
