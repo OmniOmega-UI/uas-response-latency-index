@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-31T23:31:42.953Z",
+  "updated_at": "2027-01-01T06:45:35.039Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 8,
+    "calls": 7,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -28,8 +28,8 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 39
     },
     {
       "source": "DroneLife",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 20
+      "items": 19
     },
     {
       "source": "Breaking Defense",
@@ -101,12 +101,49 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 15
+      "items": 17
     }
   ],
-  "articles_scanned": 184,
+  "articles_scanned": 214,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-mtFP29jPTU",
+      "title": "Russian drones, AI threat and mystery sightings: Why US is deploying laser weapons to guard nuclear convo",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQQTJwRmNwbEtvWWZsVXFPbk5jbDFlcFN6djFCdzQ1OXd2SVNnZU1QRjBEY1FiRl9fUkQ1YjcxUXJ4cS0wMU1iSFVBMVNka1JzYTlqYnJjU1ZiLUpvcTlyNll1ZUNEa2dQejY4RG95UmNUYnhRVWVJMzViQjA4NTNQQ21KaEdCbzc5bERNRUNaRDdXcTRtQUVyMnhwOTZsM3lyUm9SR1FGY244RDE1bWtJR3dBdXdvdW5BM3pWd3BMVlBNX1I5R0RBcFdCYXFGMEV2WkMtajBFbEVKcmw0TDl1N1drU29xMWNGS2JxZjBGWHgxYWVOUlFFUWtGTWxOdy1kYXppOFBqd3d6ZVBEMmV3eGtVUmJvVHli0gGeAkFVX3lxTE9YY25pTUtkeVJZeExnbnIzUWVYZGk0cVF2ZGFDbVB6d3Q0cUwxbXoyOUxXaUV2bTc3Y1A0OVBxS3BmWG9jVjVuenhPWU1OZXNzYXNQWmNiV3dFTkdwV0ZRZHJpRnRrRy0xQ0ZmOHhQWldkbjF5akpzNDFES0t6YU51ek9NbHF3ZVN2blMxRFE3UWpsWGdvemVrLTJabUV2SVhWOUhKUnc0U3B5bkd6M1Uza3d6NVdQWXJvcEh2Wm51THVqYzF4YVdCUEEyQnU1SU5Pd00zVzUyU2dxSVVLaWdXQmtSTm42NExVRWFSRk1WMVRRZXRSVkRYbl9ORy1kd3VrTGlmRWltdHBmR2dhRktGeThpcVJtU1ZqSGpmbkE?oc=5",
+      "direct": false,
+      "outlet": "The Times of India",
+      "source": "Google News",
+      "published": "2026-12-31T14:31:00.000Z",
+      "first_seen": "2027-01-01T06:45:35.039Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": null,
+      "reports": 1,
+      "related": [],
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article has no body text, and its title alone refers only generally to Russian drones, AI threats, mystery sightings, and US laser weapons for guarding a nuclear convoy, without describing a specific incident with timing.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2027-01-01T06:45:35.039Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-hSbj9vYz01",
       "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
@@ -1235,6 +1272,40 @@
     }
   ],
   "raw": [
+    {
+      "id": "CAND-mtFP29jPTU",
+      "title": "Russian drones, AI threat and mystery sightings: Why US is deploying laser weapons to guard nuclear convo",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQQTJwRmNwbEtvWWZsVXFPbk5jbDFlcFN6djFCdzQ1OXd2SVNnZU1QRjBEY1FiRl9fUkQ1YjcxUXJ4cS0wMU1iSFVBMVNka1JzYTlqYnJjU1ZiLUpvcTlyNll1ZUNEa2dQejY4RG95UmNUYnhRVWVJMzViQjA4NTNQQ21KaEdCbzc5bERNRUNaRDdXcTRtQUVyMnhwOTZsM3lyUm9SR1FGY244RDE1bWtJR3dBdXdvdW5BM3pWd3BMVlBNX1I5R0RBcFdCYXFGMEV2WkMtajBFbEVKcmw0TDl1N1drU29xMWNGS2JxZjBGWHgxYWVOUlFFUWtGTWxOdy1kYXppOFBqd3d6ZVBEMmV3eGtVUmJvVHli0gGeAkFVX3lxTE9YY25pTUtkeVJZeExnbnIzUWVYZGk0cVF2ZGFDbVB6d3Q0cUwxbXoyOUxXaUV2bTc3Y1A0OVBxS3BmWG9jVjVuenhPWU1OZXNzYXNQWmNiV3dFTkdwV0ZRZHJpRnRrRy0xQ0ZmOHhQWldkbjF5akpzNDFES0t6YU51ek9NbHF3ZVN2blMxRFE3UWpsWGdvemVrLTJabUV2SVhWOUhKUnc0U3B5bkd6M1Uza3d6NVdQWXJvcEh2Wm51THVqYzF4YVdCUEEyQnU1SU5Pd00zVzUyU2dxSVVLaWdXQmtSTm42NExVRWFSRk1WMVRRZXRSVkRYbl9ORy1kd3VrTGlmRWltdHBmR2dhRktGeThpcVJtU1ZqSGpmbkE?oc=5",
+      "direct": false,
+      "outlet": "The Times of India",
+      "source": "Google News",
+      "published": "2026-12-31T14:31:00.000Z",
+      "first_seen": "2027-01-01T06:45:35.039Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "ai": {
+        "is_uas_incident": false,
+        "domain": null,
+        "place": null,
+        "event_date": null,
+        "t0": null,
+        "t1": null,
+        "resolution": null,
+        "t0_to_t1_seconds": null,
+        "t0_to_resolution_seconds": null,
+        "suggested_band": null,
+        "band_basis": null,
+        "evidence_quote": null,
+        "summary": "The article has no body text, and its title alone refers only generally to Russian drones, AI threats, mystery sightings, and US laser weapons for guarding a nuclear convoy, without describing a specific incident with timing.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2027-01-01T06:45:35.039Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "id": "CAND-hSbj9vYz01",
       "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
