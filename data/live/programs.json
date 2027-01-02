@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T19:47:14.280Z",
+  "updated_at": "2027-01-02T06:00:22.540Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 7,
+    "calls": 6,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -11,13 +11,13 @@
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22drone%20as%20first%20responder%22%20OR%20%22drone%20first%20responder%22%20OR%20%22DFR%20program%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "HTTP 429"
+      "error": "fetch failed"
     },
     {
       "source": "GDELT",
@@ -65,7 +65,7 @@
       "source": "The War Zone",
       "url": "https://www.twz.com/feed",
       "ok": true,
-      "items": 18
+      "items": 19
     },
     {
       "source": "Breaking Defense",
@@ -95,18 +95,58 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 22
+      "items": 25
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 16
+      "items": 14
     }
   ],
   "articles_scanned": 183,
-  "new_this_run": 0,
+  "new_this_run": 1,
   "programs": [
+    {
+      "city": "Henderson",
+      "state": "NV",
+      "lat": 36.0397,
+      "lon": -114.9819,
+      "agency": "Police Department",
+      "program_type": "DFR",
+      "source_name": "Las Vegas Review-Journal",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVXdFY3pqNHYwR0VHMlJzZHV1bFFHaHR5S3pFNVVvYkJuMWI0MmNURWxVMHk1X1BrZ19xbVBDb2diUVRBX0MydTBNc3ZzeTZZTmVNSFctQWZ2Tm44bFAtTThjNjR0OHY4WFJtelpvU0R3SW0yNTVfQWxpdmZpb0dneWY0ZzY3Zk1Lc0g2Z1NfV0xyWHFwUmFEUlJKMWFERndjVEthUkVuV0Y5eE12NmpKWEtOQ1dGR0FQeEYw?oc=5",
+      "direct": false,
+      "title": "Henderson police to launch drone first responder program in 2027",
+      "published": "2027-01-01T20:22:00.000Z",
+      "first_seen": "2027-01-02T06:00:22.540Z",
+      "last_seen": "2027-01-02T06:00:22.540Z",
+      "mentions": [
+        {
+          "title": "Henderson police to launch drone first responder program in 2027",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVXdFY3pqNHYwR0VHMlJzZHV1bFFHaHR5S3pFNVVvYkJuMWI0MmNURWxVMHk1X1BrZ19xbVBDb2diUVRBX0MydTBNc3ZzeTZZTmVNSFctQWZ2Tm44bFAtTThjNjR0OHY4WFJtelpvU0R3SW0yNTVfQWxpdmZpb0dneWY0ZzY3Zk1Lc0g2Z1NfV0xyWHFwUmFEUlJKMWFERndjVEthUkVuV0Y5eE12NmpKWEtOQ1dGR0FQeEYw?oc=5",
+          "outlet": "Las Vegas Review-Journal",
+          "published": "2027-01-01T20:22:00.000Z",
+          "direct": false
+        }
+      ],
+      "ai": {
+        "is_us_public_safety_drone_program": true,
+        "city": "Henderson",
+        "state": "NV",
+        "agency": "Police Department",
+        "program_type": "DFR",
+        "status": "launching",
+        "reported_response_seconds": null,
+        "response_quote": null,
+        "summary": "Henderson police plan to launch a drone first responder program in 2027, but the article body is unavailable, so no response time is reported.",
+        "model": "claude-haiku-5-5",
+        "coded_at": "2027-01-02T06:00:22.540Z",
+        "had_article_text": false,
+        "attempts": 1
+      },
+      "hidden": false
+    },
     {
       "city": "Buena Park",
       "state": "CA",
@@ -120,7 +160,7 @@
       "title": "Buena Park Votes 3-2 to Tie Its Police Drones to Axon Until 2037",
       "published": "2026-12-31T17:20:00.000Z",
       "first_seen": "2026-12-31T23:31:42.953Z",
-      "last_seen": "2027-01-01T19:47:14.280Z",
+      "last_seen": "2027-01-02T06:00:22.540Z",
       "mentions": [
         {
           "title": "Buena Park Votes 3-2 to Tie Its Police Drones to Axon Until 2037",
@@ -160,7 +200,7 @@
       "title": "Aurora Police Drone Helps Find Missing Boy Near Active Train Tracks",
       "published": "2026-12-31T15:40:00.000Z",
       "first_seen": "2026-12-31T23:31:42.953Z",
-      "last_seen": "2027-01-01T19:47:14.280Z",
+      "last_seen": "2027-01-02T06:00:22.540Z",
       "mentions": [
         {
           "title": "Aurora Police Drone Helps Find Missing Boy Near Active Train Tracks",
@@ -200,7 +240,7 @@
       "title": "Honolulu Police Drone Program Sends Aircraft Ahead of Patrol Units",
       "published": "2026-12-31T16:43:52.000Z",
       "first_seen": "2026-12-31T23:31:42.953Z",
-      "last_seen": "2027-01-01T19:47:14.280Z",
+      "last_seen": "2027-01-02T06:00:22.540Z",
       "mentions": [
         {
           "title": "Honolulu Police Drone Program Sends Aircraft Ahead of Patrol Units",
@@ -320,8 +360,15 @@
       "title": "Redmond, WA Police Drone Calls Up 25% as Outcome Data Looks Incomplete",
       "published": "2026-12-28T19:30:00.000Z",
       "first_seen": "2026-12-29T01:49:15.247Z",
-      "last_seen": "2026-12-30T06:12:31.064Z",
+      "last_seen": "2027-01-02T06:00:22.540Z",
       "mentions": [
+        {
+          "title": "Redmond, WA Police Drone Calls Up 25% as Outcome Data Looks Incomplete",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcjR4RE03V21pT0hrbHIydjc0cGh5RnpCQXdBLVQzMkp1cFlfQVNZNEJxRTE0bVJOS3ZGeFlCelJXdnozREZqR0lDMU5tOGI1RXJHT0FyWEtlNm95bXNqM29kZk5CencySjlOQ1h1a3JtUzltMUxfZWdBLVRZX3dzYmttRjJFRFBm?oc=5",
+          "outlet": "DroneXL",
+          "published": "2026-12-28T19:30:00.000Z",
+          "direct": false
+        },
         {
           "title": "Redmond, WA Police Drone Calls Up 25% as Outcome Data Looks Incomplete",
           "url": "https://dronexl.co/2026/12/28/redmond-washington-police-drone-dashboard-data-gap/",
@@ -1107,7 +1154,7 @@
       "title": "Killeen PD adopts TASER 10 and Axon Drone as First Responder program",
       "published": "2026-12-10T20:16:37.000Z",
       "first_seen": "2026-12-12T05:37:45.397Z",
-      "last_seen": "2027-01-01T19:47:14.280Z",
+      "last_seen": "2027-01-02T06:00:22.540Z",
       "mentions": [
         {
           "title": "Killeen Police Department to launch new ‘Drone as First Responder’ program",
