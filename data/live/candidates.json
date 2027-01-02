@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-02T06:00:22.540Z",
+  "updated_at": "2027-01-02T13:36:28.853Z",
   "method": "keyword rules + U.S. city gazetteer; new items read by claude-haiku-5-5 (AI-suggested, unverified)",
   "ai": {
-    "calls": 6,
+    "calls": 7,
     "errors": 0,
     "model": "claude-haiku-5-5"
   },
@@ -16,20 +16,20 @@
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(police%20OR%20sheriff%20OR%20%22fire%20department%22)%20(%22drone%20program%22%20OR%20%22drone%20unit%22%20OR%20%22drone%20team%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "items": 75
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(drone%20OR%20drones)%20(airport%20OR%20runway%20OR%20airspace)%20(closed%20OR%20halted%20OR%20suspended%20OR%20diverted%20OR%20sighting%20OR%20sightings)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "GDELT",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22counter-drone%22%20OR%20%22counter-UAS%22%20OR%20%22C-UAS%22)%20(intercepted%20OR%20%22shot%20down%22%20OR%20jammed%20OR%20incursion%20OR%20attack)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc",
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 429"
     },
     {
       "source": "DroneLife",
@@ -95,18 +95,35 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22drone%20as%20first%20responder%22+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 25
+      "items": 24
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=drone%20sightings%20airport%20closed+when:14d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "items": 14
+      "items": 26
     }
   ],
-  "articles_scanned": 183,
+  "articles_scanned": 223,
   "note": "Possible incidents found in public news, grouped by event. Not part of the graded index until verified.",
   "candidates": [
+    {
+      "id": "CAND-RUQT9vYz01",
+      "title": "Drone Sightings at Tan Son Nhat Airport Disrupt Over 100 Flights in Two Waves on August 11",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nZ2pqanBjcmdBY0ptZS0tLUk4X2VvMEhHV05oeFlhNHZMczg2T0FaRzZyWE11SnhuY2hrRmo3S1JJazNhWFByVk45U0tXVFlhaXVDUm5sMm5kS3Z3bzN3clpSMmU4Sy1VekRxbjNHdWZuTTA?oc=5",
+      "direct": false,
+      "outlet": "Avi-Go",
+      "source": "Google News",
+      "published": "2027-01-02T05:26:32.000Z",
+      "first_seen": "2027-01-02T13:36:28.853Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review",
+      "key": "tan",
+      "reports": 1,
+      "related": []
+    },
     {
       "id": "CAND-mtFP29jPTU",
       "title": "Russian drones, AI threat and mystery sightings: Why US is deploying laser weapons to guard nuclear convo",
@@ -145,41 +162,27 @@
       "related": []
     },
     {
-      "id": "CAND-hSbj9vYz01",
+      "id": "CAND-VTA_b2M9NQ",
       "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZjdhY2M2eHRrb1F1RWkwQmtVdWhHeDBmNENqUWo3R1Vfcndlb0V1VEdJNllLdFA3U3Y1bDl4QkZkSUVyTzFYMl9QeloxUFJMZnlLOVNOV3pfb0RTckRlYlA3S1g2dktVRWRHQ3cwOFpEX0RRdXpBSUZURXg0bFR5dHRn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOVlJwMzlUNE5iczJwN2RvRWpzd1FtVldoNXNld1NsUjYxRTIyeVFlWXFhN00yOGpPRzdXSElCOGNVZk5WWFlCc2lkQWVaV3ZDZXRRMFJhQlhhMkkyeDVOeWc2TGt0eE5TU3hMdHFwR0NZaGVvMmFNalpidzNsS2IzLUxMaXdIUlNIN29Sd2oyeDhtaEYxQ1g5VUxMdTZvLWxmYjNnRlBhR2o4VC10bzNRenZOOG9wcURhczBseElDTnhCaDFTUmVCQ0wxS1BwRlpvUVItSWFOV2tFVUZpOXU0?oc=5",
       "direct": false,
-      "outlet": "AOL.com",
+      "outlet": "NewsBreak: Local News & Alerts",
       "source": "Google News",
-      "published": "2026-12-30T15:24:54.000Z",
-      "first_seen": "2026-12-30T23:35:08.816Z",
+      "published": "2026-12-30T23:24:31.000Z",
+      "first_seen": "2027-01-02T13:36:28.853Z",
       "place": null,
       "lat": null,
       "lon": null,
       "status": "pending_review",
-      "ai": {
-        "is_uas_incident": true,
-        "domain": null,
-        "place": "Florida, USA",
-        "event_date": null,
-        "t0": "Drone sightings reported over Florida, time not stated",
-        "t1": "FAA issued an airspace warning over Florida, time not stated",
-        "resolution": null,
-        "t0_to_t1_seconds": null,
-        "t0_to_resolution_seconds": null,
-        "suggested_band": null,
-        "band_basis": "No timestamps are given for the sightings, the FAA warning, or any resolution, so no interval can be measured.",
-        "evidence_quote": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
-        "summary": "The article title reports that the FAA issued an airspace warning over Florida after drone sightings following a Cuba strike, but the article body is unavailable and gives no times or domain details.",
-        "model": "claude-haiku-5-5",
-        "coded_at": "2027-01-01T19:47:14.280Z",
-        "had_article_text": false,
-        "attempts": 3
-      },
-      "hidden": false,
       "key": "florida",
-      "reports": 1,
-      "related": []
+      "reports": 2,
+      "related": [
+        {
+          "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZjdhY2M2eHRrb1F1RWkwQmtVdWhHeDBmNENqUWo3R1Vfcndlb0V1VEdJNllLdFA3U3Y1bDl4QkZkSUVyTzFYMl9QeloxUFJMZnlLOVNOV3pfb0RTckRlYlA3S1g2dktVRWRHQ3cwOFpEX0RRdXpBSUZURXg0bFR5dHRn?oc=5",
+          "outlet": "AOL.com"
+        }
+      ]
     },
     {
       "id": "CAND-ZXJhdGVkLw",
@@ -1273,6 +1276,20 @@
   ],
   "raw": [
     {
+      "id": "CAND-RUQT9vYz01",
+      "title": "Drone Sightings at Tan Son Nhat Airport Disrupt Over 100 Flights in Two Waves on August 11",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nZ2pqanBjcmdBY0ptZS0tLUk4X2VvMEhHV05oeFlhNHZMczg2T0FaRzZyWE11SnhuY2hrRmo3S1JJazNhWFByVk45U0tXVFlhaXVDUm5sMm5kS3Z3bzN3clpSMmU4Sy1VekRxbjNHdWZuTTA?oc=5",
+      "direct": false,
+      "outlet": "Avi-Go",
+      "source": "Google News",
+      "published": "2027-01-02T05:26:32.000Z",
+      "first_seen": "2027-01-02T13:36:28.853Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
+    },
+    {
       "id": "CAND-mtFP29jPTU",
       "title": "Russian drones, AI threat and mystery sightings: Why US is deploying laser weapons to guard nuclear convo",
       "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQQTJwRmNwbEtvWWZsVXFPbk5jbDFlcFN6djFCdzQ1OXd2SVNnZU1QRjBEY1FiRl9fUkQ1YjcxUXJ4cS0wMU1iSFVBMVNka1JzYTlqYnJjU1ZiLUpvcTlyNll1ZUNEa2dQejY4RG95UmNUYnhRVWVJMzViQjA4NTNQQ21KaEdCbzc5bERNRUNaRDdXcTRtQUVyMnhwOTZsM3lyUm9SR1FGY244RDE1bWtJR3dBdXdvdW5BM3pWd3BMVlBNX1I5R0RBcFdCYXFGMEV2WkMtajBFbEVKcmw0TDl1N1drU29xMWNGS2JxZjBGWHgxYWVOUlFFUWtGTWxOdy1kYXppOFBqd3d6ZVBEMmV3eGtVUmJvVHli0gGeAkFVX3lxTE9YY25pTUtkeVJZeExnbnIzUWVYZGk0cVF2ZGFDbVB6d3Q0cUwxbXoyOUxXaUV2bTc3Y1A0OVBxS3BmWG9jVjVuenhPWU1OZXNzYXNQWmNiV3dFTkdwV0ZRZHJpRnRrRy0xQ0ZmOHhQWldkbjF5akpzNDFES0t6YU51ek9NbHF3ZVN2blMxRFE3UWpsWGdvemVrLTJabUV2SVhWOUhKUnc0U3B5bkd6M1Uza3d6NVdQWXJvcEh2Wm51THVqYzF4YVdCUEEyQnU1SU5Pd00zVzUyU2dxSVVLaWdXQmtSTm42NExVRWFSRk1WMVRRZXRSVkRYbl9ORy1kd3VrTGlmRWltdHBmR2dhRktGeThpcVJtU1ZqSGpmbkE?oc=5",
@@ -1305,6 +1322,20 @@
         "attempts": 3
       },
       "hidden": false
+    },
+    {
+      "id": "CAND-VTA_b2M9NQ",
+      "title": "FAA issues airspace warning over Florida over sightings of drones after Cuba strike",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOVlJwMzlUNE5iczJwN2RvRWpzd1FtVldoNXNld1NsUjYxRTIyeVFlWXFhN00yOGpPRzdXSElCOGNVZk5WWFlCc2lkQWVaV3ZDZXRRMFJhQlhhMkkyeDVOeWc2TGt0eE5TU3hMdHFwR0NZaGVvMmFNalpidzNsS2IzLUxMaXdIUlNIN29Sd2oyeDhtaEYxQ1g5VUxMdTZvLWxmYjNnRlBhR2o4VC10bzNRenZOOG9wcURhczBseElDTnhCaDFTUmVCQ0wxS1BwRlpvUVItSWFOV2tFVUZpOXU0?oc=5",
+      "direct": false,
+      "outlet": "NewsBreak: Local News & Alerts",
+      "source": "Google News",
+      "published": "2026-12-30T23:24:31.000Z",
+      "first_seen": "2027-01-02T13:36:28.853Z",
+      "place": null,
+      "lat": null,
+      "lon": null,
+      "status": "pending_review"
     },
     {
       "id": "CAND-hSbj9vYz01",
